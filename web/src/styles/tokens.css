@@ -18,8 +18,8 @@
   --color-alert-wash: color-mix(in srgb, var(--color-alert) 12%, transparent);
 
   /* ---- type ---- */
-  --font-mono: "Index Mono", "SF Mono", "JetBrains Mono", "IBM Plex Mono", Menlo, Consolas, "Courier New", monospace;
-  --font-sans: "Atlas", system-ui, -apple-system, "Segoe UI", "Noto Sans Hebrew", Arial, sans-serif;
+  --font-mono: "Index Mono", "Cousine", "SF Mono", "JetBrains Mono", "IBM Plex Mono", Menlo, Consolas, "Courier New", monospace;
+  --font-sans: "Atlas", "Heebo", system-ui, -apple-system, "Segoe UI", "Noto Sans Hebrew", Arial, sans-serif;
   --text-2xs: 10px;
   --text-xs: 12px;
   --text-sm: 14px;

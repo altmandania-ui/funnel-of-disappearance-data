@@ -182,7 +182,7 @@ addEventListener("keydown", (e) => {
 
 // ---- go
 // the canvas can only draw with fonts that have finished loading
-await Promise.allSettled(["400 12px \"Index Mono\"", "300 24px Atlas", "500 16px Atlas"].map((f) => document.fonts.load(f, "אA1")));
+await Promise.allSettled(["400 12px \"Index Mono\"", "300 24px Atlas", "500 16px Atlas", "400 12px Cousine", "300 24px Heebo", "500 16px Heebo"].map((f) => document.fonts.load(f, "אA1")));
 renderChrome();
 await refresh();
 setInterval(refresh, REFRESH_MS);

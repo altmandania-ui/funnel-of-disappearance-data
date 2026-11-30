@@ -6,3 +6,5 @@ cache/
 dist/
 web/src/assets/fonts/*.otf
 web/public/sounds/*.mp3
+web/dist-pages/
+web/public/data/

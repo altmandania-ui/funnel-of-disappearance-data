@@ -102,6 +102,18 @@ web/src/i18n/                  Hebrew and English text, incl. every scene's expl
 web/src/ui/                    HUD, progress ticks, explanation panel
 ```
 
+### Public copy on GitHub Pages
+
+```sh
+npm run build:pages   # snapshot the API from the local cache and build web/dist-pages
+```
+
+GitHub Pages cannot run the data server, so the public copy is a **snapshot**: it reads the API
+responses saved at build time (`web/public/data`, git-ignored) and does not update until it is built
+and published again. It uses open-licence fonts (Cousine and Heebo, in `web/src/assets/fonts-open`)
+instead of the licensed ones, and includes the sound recordings. The built folder is published by
+pushing it to the `gh-pages` branch.
+
 ## API
 
 Every response includes `sources: [{id, name, url, fetchedAt, stale}]`, `caveats: string[]`

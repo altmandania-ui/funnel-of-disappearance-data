@@ -10,7 +10,8 @@
     "typecheck": "tsc --noEmit && tsc --noEmit -p web",
     "build": "vite build web",
     "web:dev": "vite web",
-    "exhibit": "npm run build && npm start"
+    "exhibit": "npm run build && npm start",
+    "build:pages": "sh scripts/build-pages.sh"
   },
   "private": true,
   "type": "module",

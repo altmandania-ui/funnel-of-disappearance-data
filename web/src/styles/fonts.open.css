@@ -1,0 +1,8 @@
+/*
+ * Typefaces for the public build (`vite build --mode pages`): open-licence stand-ins for the
+ * licensed fonts in fonts.css. tokens.css lists them as the next choice after Index Mono and
+ * Atlas, so nothing else changes.
+ */
+@font-face { font-family: "Cousine"; font-weight: 400; font-display: swap; src: url("../assets/fonts-open/Cousine-Regular.ttf") format("truetype"); }
+@font-face { font-family: "Cousine"; font-weight: 500 700; font-display: swap; src: url("../assets/fonts-open/Cousine-Bold.ttf") format("truetype"); }
+@font-face { font-family: "Heebo"; font-weight: 100 900; font-display: swap; src: url("../assets/fonts-open/Heebo-Variable.ttf") format("truetype"); }
