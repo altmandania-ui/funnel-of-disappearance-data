@@ -5,3 +5,4 @@ cache/
 .playwright-mcp/
 dist/
 web/src/assets/fonts/*.otf
+web/public/sounds/*.mp3

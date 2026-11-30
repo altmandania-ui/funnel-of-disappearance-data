@@ -132,6 +132,7 @@ export class Timeline {
     this.waited = 0;
     if (this.paused) this.setPaused(false);
     this.audio.hush();
+    this.audio.setBed("static"); // every scene sits on the static
     this.stage.clear(this.palette.css("void"));
     this.events.readout("");
     this.current!.enter(this.env);
@@ -150,7 +151,6 @@ export class Timeline {
         this.waited += dt;
         this.audio.sub(0.14, 38);
         this.audio.heart(50);
-        this.audio.breath(0.35);
         this.events.onProgress(this.index, 0);
         if (this.autoStartSeconds != null && this.waited >= this.autoStartSeconds) this.play();
       } else if (!this.paused || this.redraw) {

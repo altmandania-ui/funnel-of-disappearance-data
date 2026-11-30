@@ -48,6 +48,7 @@ export class Prologue {
     if (!this.slides.length) return this.finish();
     this.active = true;
     this.root.hidden = false;
+    this.audio.setBed("opening"); // the drone belongs to the statements
     this.go(0);
   }
 
@@ -60,7 +61,6 @@ export class Prologue {
     this.audio.sub(0.3 + 0.5 * depth, 38 - 6 * depth); // lower and heavier with every statement
     this.audio.tone(0.05 + 0.12 * depth, 200);
     this.audio.heart(46 + this.index * 4);             // and the pulse quickens
-    this.audio.breath(0.25 + 0.4 * depth);
     this.render(true);
   }
 

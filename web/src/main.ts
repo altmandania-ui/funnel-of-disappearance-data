@@ -103,7 +103,7 @@ function closing() {
   const seconds = (performance.now() - enteredAt) / 1000;
   voiceCard.hide();
   prologue.setContent(dict.epilogue(data, { seconds, dollars: perSecond() * seconds, heard: heard.size, voices: data.survivors.length }), { ...prologueLabels(), begin: dict.ui.again });
-  prologue.start(() => { byId("meter").hidden = true; byId("title").classList.remove("c-title--hidden"); }); // back to the entrance for the next viewer
+  prologue.start(() => { audio.setBed("none"); byId("meter").hidden = true; byId("title").classList.remove("c-title--hidden"); }); // back to the entrance for the next viewer
 }
 setInterval(() => {
   byId("meter-clock").textContent = new Date().toLocaleTimeString("en-GB"); // the real time, now: this is the present
