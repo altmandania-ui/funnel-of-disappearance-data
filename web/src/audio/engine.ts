@@ -8,6 +8,7 @@
  *  - sub:    a synthesized sub-bass drone with a tritone inside it (felt more than heard)
  *  - tone:   a quiet low cluster a semitone apart, far in the background
  *  - impact: a recorded cinematic hit plus a synthesized sub drop
+ *  - children: a recording of children playing, used once, in the opening, and then taken away
  * Everything runs into a dark reverb and a limiter, so it can be played loud.
  *
  * If a recording is missing (the files are not in git), that part falls back to synthesis:
@@ -18,9 +19,9 @@
  */
 
 export type Bed = "opening" | "static" | "none";
-type SampleName = "opening" | "static" | "impact";
+type SampleName = "opening" | "static" | "impact" | "children";
 
-const SAMPLES: SampleName[] = ["opening", "static", "impact"];
+const SAMPLES: SampleName[] = ["opening", "static", "impact", "children"];
 /** Every recording is brought to this loudness before its own mix level is applied. */
 const TARGET_RMS = 0.16;
 /** The static never fully stops while a scene is on: silence here is an empty channel. */
@@ -37,6 +38,9 @@ export class AudioEngine {
   private bed: Bed = "none";
   private openingGain!: GainNode;
   private staticGain!: GainNode;
+  private childrenGain!: GainNode;
+  private childrenFilter!: BiquadFilterNode;
+  private childrenWant = { presence: 0, clarity: 1 };
   private subOsc!: [OscillatorNode, OscillatorNode, OscillatorNode];
   private subGain!: GainNode;
   private noiseGain!: GainNode;   // synthesized fallback for the static
@@ -89,6 +93,18 @@ export class AudioEngine {
     this.toneGain.gain.setTargetAtTime(clamp(level, 0, 0.3) * 0.6, t, 0.2);
     this.toneOsc[0].frequency.setTargetAtTime(f, t, 0.25);
     this.toneOsc[1].frequency.setTargetAtTime(f * 1.0595, t, 0.25);
+  }
+
+  /**
+   * Children playing. presence 0..1 is how loud; clarity 1 is as recorded (close, bright),
+   * 0 is as if heard through a wall. There is no synthesized fallback: without the file it is silent.
+   */
+  children(presence: number, clarity = 1, seconds = 0.5) {
+    this.childrenWant = { presence: clamp(presence, 0, 1), clarity: clamp(clarity, 0, 1) };
+    if (!this.ac) return;
+    const t = this.ac.currentTime, k = Math.max(0.02, seconds / 3);
+    this.childrenGain.gain.setTargetAtTime(this.buffers.children ? this.childrenWant.presence * 0.85 : 0, t, k);
+    this.childrenFilter.frequency.setTargetAtTime(220 * Math.pow(40, this.childrenWant.clarity), t, k); // 220 Hz .. 8.8 kHz
   }
 
   /** Let the synthesized layers fall away. The bed (drone or static floor) stays. */
@@ -200,6 +216,8 @@ export class AudioEngine {
     };
     loop("opening", this.openingGain);
     loop("static", this.staticGain);
+    loop("children", this.childrenFilter);
+    this.children(this.childrenWant.presence, this.childrenWant.clarity);
     this.setBed(this.bed);
   }
 
@@ -222,6 +240,10 @@ export class AudioEngine {
     // recorded beds; the static goes straight to the master so the reverb does not smear it into a wash
     this.openingGain = ac.createGain(); this.openingGain.gain.value = 0; this.openingGain.connect(this.bus);
     this.staticGain = ac.createGain(); this.staticGain.gain.value = 0; this.staticGain.connect(this.master);
+
+    this.childrenFilter = ac.createBiquadFilter(); this.childrenFilter.type = "lowpass"; this.childrenFilter.frequency.value = 8800;
+    this.childrenGain = ac.createGain(); this.childrenGain.gain.value = 0;
+    this.childrenFilter.connect(this.childrenGain).connect(this.bus);
 
     // sub: two near-unison sines and a quiet tritone above, lightly saturated so small speakers still carry it
     const drive = ac.createWaveShaper();

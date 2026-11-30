@@ -15,6 +15,11 @@ export interface PrologueSlide {
   source?: string;
   /** the figure keeps counting up, one per second, for as long as the viewer stays on the slide */
   tick?: boolean;
+  /**
+   * children playing under this slide: "near" starts clear and is swallowed while the slide is up,
+   * "far" is what is left of it, behind a wall. Absent = silence where they were.
+   */
+  children?: "near" | "far";
   /** floods the screen behind the text with this many marks (e.g. one per classroom of children) */
   field?: number;
 }

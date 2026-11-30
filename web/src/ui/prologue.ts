@@ -61,6 +61,12 @@ export class Prologue {
     this.audio.sub(0.3 + 0.5 * depth, 38 - 6 * depth); // lower and heavier with every statement
     this.audio.tone(0.05 + 0.12 * depth, 200);
     this.render(true);
+    // children playing: close and clear when the slide opens, swallowed while the viewer reads; then only
+    // a trace behind a wall; then nothing
+    const kids = this.slides[this.index]?.children;
+    if (kids === "near") { this.audio.children(1, 1, 0.3); this.timers.push(window.setTimeout(() => this.audio.children(0.55, 0.12, FIELD_MS / 1000), 3500)); }
+    else if (kids === "far") this.audio.children(0.4, 0.08, 1.5);
+    else this.audio.children(0, 0, 0.15);
   }
 
   private finish() {
@@ -68,6 +74,7 @@ export class Prologue {
     this.active = false;
     this.root.hidden = true;
     this.canvas.hidden = true;
+    this.audio.children(0, 0, 0.15);
     this.audio.hush();
     this.onDone();
   }
