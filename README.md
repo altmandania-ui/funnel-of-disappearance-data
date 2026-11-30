@@ -2,8 +2,7 @@
 
 Server + JSON API for an awareness piece about human trafficking and people held in
 slavery-like conditions. The visualization is a funnel in which fewer and fewer people stay
-visible at each stage. This repo is **only the data layer** and a plain debug page; the
-visualization is designed elsewhere.
+visible at each stage. This repo holds the data layer (`src/`), a plain debug page, and the installation itself (`web/`).
 
 | Stage | What | Source | Refresh |
 |---|---|---|---|
@@ -29,6 +28,77 @@ npm run dev       # server + in-process scheduler on http://localhost:3000 (PORT
 
 The browser only ever talks to this server. No source API is called from the frontend.
 
+## The installation — `web/` → `/story/`
+
+A generative audio-visual piece driven by the live API: the numbers are drawn and played, not
+printed. Every scene starts with its explanation alone on a dark stage and waits, with no timer,
+until the viewer clicks; then the scene plays with the explanation still beside it: what the picture encodes, the real figures, the
+caveat and the source. The **Explanation** button hides the panel for a full-screen, art-only run.
+
+It opens with a short sequence of facts, one per screen, that the viewer clicks through before any
+data is drawn (`?intro=0` skips it). The figures there come from the live API where we have them
+(the estimate, the profit, the detected total, and the share of children among detected victims —
+`headlineAge` in `/api/detected`, summed only over countries that reported both age groups). The
+rest are published ILO findings kept in `web/src/data/facts.ts` with the sentence they come from and
+the date they were checked against the source; they do not update by themselves.
+
+Three things run across the whole visit to keep the pressure on: a counter at the top showing the
+profit made from forced labour since this viewer walked in (the annual ILO figure as a per-second
+rate); figures in the Voices scene that fade away the longer nobody presses them; and a closing
+account after the last scene (how long the viewer stayed, what was earned meanwhile, how many of the
+voices they listened to) before it returns to the entrance for the next viewer.
+
+`data/survivors.json` also holds a few historical authors of published slave narratives
+(`trafficking_type: "slavery"`, Equiano 1789, Douglass 1845, Northup 1853). Their quotes were read
+in the linked editions; `review_notes` records which edition and what the full sentence is. Voices
+are shown oldest first.
+
+Typefaces are Index Mono and Atlas (AlefAlefAlef). The files are licensed, so they are git-ignored:
+copy `index-mono-{regular,medium}-aaa.otf` and `atlas-{light,regular,medium,bold}-aaa.otf` into
+`web/src/assets/fonts/` before building on another machine.
+
+```sh
+npm run exhibit    # build the site and start the server → http://localhost:3000/story/
+npm run web:dev    # front-end dev server with hot reload (needs `npm run dev` running for /api)
+npm run build      # build web/ into web/dist (served by the server under /story/)
+```
+
+- `?lang=he|en` sets the language; `?auto=1` starts without a click (kiosk). Browsers only allow
+  sound after a click, so in kiosk mode press **Sound** once, or launch Chrome with
+  `--autoplay-policy=no-user-gesture-required`.
+- The viewer can pause, jump back 10 seconds, or click anywhere on the progress line to move inside
+  a scene. Keys: `←` `→` scenes, `Space` start / pause, `↓` `↑` 10 s back / forward, `i` show / hide
+  the explanation, `s` sound.
+- `?auto=1` (kiosk) starts each scene by itself after 20 s if nobody clicks.
+- It re-reads the API every 5 minutes; a scene with no data is skipped (e.g. *Voices* until a
+  survivor entry is approved).
+- **Loud, with deep sub-bass and flicker.** Output goes through a limiter; the news scene changes
+  at most twice a second. Post a warning at the entrance.
+
+| Scene | What is drawn | Data |
+|---|---|---|
+| 01 Estimated / Detected | White noise, one pixel per N people; a scan line erases all but the detected | `/api/funnel` |
+| 02 Countries × Years | Barcode matrix; countries silent in the headline year light up red | `/api/detected` |
+| 03 Purpose | Four oscilloscope traces, amplitude = victims per purpose | `/api/detected` |
+| 04 USA | A fall through nested squares, area = each stage | `/api/funnel?country=USA` |
+| 05 Federal cases | Seismograph: one line per DOJ release, height = sentence | `/api/cases` |
+| 06 News | Strips of the press's own images; headline matches turn red | `/api/news` |
+| 07 Profit | One pixel per dollar at the real rate per second | `/api/funnel` |
+| 08 Voices | One figure per survivor, built from the bits of their name. Press one: a machine voice reads their quote, and a card shows their story, the type of trafficking and their photo if the source published one | `/api/survivors` |
+
+```
+web/src/styles/fonts.css       @font-face for the two typefaces
+web/src/styles/tokens.css      design tokens (color, type, space, motion) — the canvas reads the colors too
+web/src/styles/components.css  UI components (button, bar, HUD, panel, title), BEM, tokens only
+web/src/data/                  API client, response types, derived numbers
+web/src/engine/                stage (canvas), timeline, palette, scene contract
+web/src/audio/engine.ts        Web Audio synth: sub-bass with a tritone, low rumble, semitone cluster, deep impacts, heartbeat, dark reverb
+web/src/audio/speech.ts        machine voice (browser speech synthesis) that reads survivors' quotes
+web/src/scenes/                one file per scene
+web/src/i18n/                  Hebrew and English text, incl. every scene's explanation
+web/src/ui/                    HUD, progress ticks, explanation panel
+```
+
 ## API
 
 Every response includes `sources: [{id, name, url, fetchedAt, stale}]`, `caveats: string[]`
@@ -42,6 +112,8 @@ and a top-level `stale` boolean.
 | `GET /api/cases` | DOJ cases, newest first. `?type=sex\|labor` (`both` matches either), `?since=YYYY-MM-DD`, `?confidence=high\|medium\|low`, `?limit=N` |
 | `GET /api/news` | GDELT articles, deduplicated, newest first. `?hours=24` (1–168), `?limit=N` |
 | `GET /api/news/timeline` | 3-month daily volume curve |
+| `GET /api/funnel?country=USA` | Curated static US funnel (`data/us_funnel.json`) with computed ratios and per-stage years |
+| `GET /api/survivors` | Public survivor stories (`data/survivors.json`) — only entries approved by hand (`needs_review: false`) |
 | `GET /api/health` | Last success / last error / stale per source |
 | `GET /api/countries` | The M49 → ISO3 → name mapping table |
 | `GET /` | Debug page: funnel numbers, 20 latest cases, 30 latest news items with thumbnails, health. Reloads every 60 s |
@@ -145,6 +217,63 @@ merged by `uuid`. Initial backfill 3 years (rolling); later refreshes re-read th
 - GDELT rate-limits aggressively (HTTP 429 when requests are < 5 s apart, and for a while after).
   If the exhibition network shares an IP with other GDELT users, expect occasional stale periods.
 
+## Curated datasets — `data/`
+
+Two hand-entered files sit next to the API caches. They are **not** fetched by the server and never
+change unless someone edits them.
+
+### `data/us_funnel.json` → `GET /api/funnel?country=USA`
+
+Static US numbers, one entry per stage: `{ stage, value, unit, year, period, label_he, source_name,
+source_url, caveat }`, plus `related` / `breakdown` where a stage has a second figure, and
+`checked_against_source`.
+
+| Stage | Value | Period | Source |
+|---|---|---|---|
+| estimated | 1,091,000 people in modern slavery | 2021 | Walk Free, Global Slavery Index 2023 |
+| reported | 21,865 potential victims (11,999 potential cases) | 2024 | National Human Trafficking Hotline via US DOT |
+| investigated | 3,171 federal investigations | FY2025 | 2026 Trafficking in Persons Report: United States |
+| prosecuted | 163 federal prosecutions (302 defendants charged) | FY2025 | same |
+| convicted | 293 traffickers (263 sex, 30 labor) | FY2025 | same |
+
+- The response adds `computed.reported_share` (21,865 / 1,091,000) and
+  `computed.convictions_per_estimated` (293 / 1,091,000). Each carries its numerator and denominator
+  with their own `year` / `period` and `mixed_years: true`, and `years` maps every stage to its period,
+  so the frontend can show that the stages come from 2021, 2024 and FY2025.
+- These ratios compare different years, units and populations. They show an order of magnitude, not a rate.
+- The hotline figures could not be re-read from transportation.gov (it refuses automated access), so
+  that entry has `checked_against_source: false`. The other four were checked against the source pages.
+
+### `data/survivors.json` → `GET /api/survivors`
+
+Public survivor stories from the US.
+
+**Consent rule.** Only people who chose to speak publicly about their own experience under their own
+full name. Nobody presented with a pseudonym, initials, first name only, a blurred face or "name
+changed"; nobody named only through a raid or a court case. Every entry is created with
+`needs_review: true`, and `/api/survivors` returns **only** entries where a person (Dania) has set
+`needs_review: false` and `verified_public` is `true`. Until then the route returns an empty list and
+a `pendingReview` count.
+
+Where each field comes from:
+
+| Field | Origin |
+|---|---|
+| `id` | slug of the name |
+| `name` | exactly as the source page writes it |
+| `trafficking_type` | `sex` or `labor`, from the source's own description; `null` when the source does not say (blocks going live) |
+| `one_line_he` | one Hebrew sentence written for this project, using only facts stated on the source page. It is a summary, not a translation of a quote |
+| `quote_en` | the survivor's own words, verbatim from the source page, at most 15 words; `null` if the page has no suitable quote. Never paraphrased |
+| `source_title`, `source_url`, `source_publisher`, `source_date` | the page the entry was built from; date is the publication date shown by the page |
+| `image_url` | only an image the source itself published and identifies as this person (caption, alt text or filename). Otherwise `null`. Never raid, court, stock or "illustration" images; group photos are withheld |
+| `image_rights_note` | who owns or is credited for the image. Images are linked or embedded from the source, never downloaded, rehosted or edited |
+| `verified_public` | the source shows them speaking publicly under their real name |
+| `needs_review` | `true` until approved by hand |
+| `review_notes` | internal notes for the reviewer (doubts, replaced sources, withheld images). Stripped from the API response |
+
+Each name, quote and image URL was checked by script as a literal match in the downloaded source page.
+The images themselves were not viewed, and source pages can change or disappear, so re-open the link when approving.
+
 ## Ethics rules built into the code
 
 - Victim names are never stored or displayed; release bodies are discarded after extraction.
@@ -166,5 +295,6 @@ src/runner.ts        refresh with health bookkeeping; in-process scheduler
 src/refresh.ts       `npm run refresh`
 src/server.ts        Hono server, /api/* routes
 src/debug.html       debug page served at /
+data/                curated static datasets (us_funnel.json, survivors.json), hand-edited
 cache/               generated, git-ignored
 ```

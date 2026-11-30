@@ -1,0 +1,11 @@
+/*
+ * Typefaces. Index Mono and Atlas (AlefAlefAlef) cover Hebrew and Latin, so both languages share
+ * one voice. The font files are licensed and are NOT committed (see .gitignore): copy them into
+ * src/assets/fonts/ on the machine that builds the site.
+ */
+@font-face { font-family: "Index Mono"; font-weight: 400; font-display: swap; src: url("../assets/fonts/index-mono-regular-aaa.otf") format("opentype"); }
+@font-face { font-family: "Index Mono"; font-weight: 500; font-display: swap; src: url("../assets/fonts/index-mono-medium-aaa.otf") format("opentype"); }
+@font-face { font-family: "Atlas"; font-weight: 300; font-display: swap; src: url("../assets/fonts/atlas-light-aaa.otf") format("opentype"); }
+@font-face { font-family: "Atlas"; font-weight: 400; font-display: swap; src: url("../assets/fonts/atlas-regular-aaa.otf") format("opentype"); }
+@font-face { font-family: "Atlas"; font-weight: 500; font-display: swap; src: url("../assets/fonts/atlas-medium-aaa.otf") format("opentype"); }
+@font-face { font-family: "Atlas"; font-weight: 700; font-display: swap; src: url("../assets/fonts/atlas-bold-aaa.otf") format("opentype"); }

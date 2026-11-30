@@ -1,0 +1,68 @@
+/*
+ * Design tokens — the single source of truth for the installation's look.
+ * The canvas renderer reads the color tokens at startup (see engine/palette.ts),
+ * so changing a color here changes it in both the UI and the artwork.
+ */
+:root {
+  /* ---- color: a light-on-void palette with one alarm color ---- */
+  --color-void: #000000;        /* background, absence */
+  --color-signal: #ffffff;      /* data that is present */
+  --color-alert: #ff2a2a;       /* what is seen / what matters */
+  --color-cold: #6ec8ff;        /* secondary series */
+  --color-muted: #666666;       /* tertiary marks, axes */
+  --color-line: #2a2a2a;        /* hairlines, borders */
+  --color-text: #f2f2f2;
+  --color-text-dim: #9a9a9a;
+  --color-text-faint: #6b6b6b;
+  --color-scrim: rgba(0, 0, 0, 0.92);
+  --color-alert-wash: rgba(255, 42, 42, 0.12);
+
+  /* ---- type ---- */
+  --font-mono: "Index Mono", "SF Mono", "JetBrains Mono", "IBM Plex Mono", Menlo, Consolas, "Courier New", monospace;
+  --font-sans: "Atlas", system-ui, -apple-system, "Segoe UI", "Noto Sans Hebrew", Arial, sans-serif;
+  --text-2xs: 10px;
+  --text-xs: 12px;
+  --text-sm: 14px;
+  --text-md: 17px;
+  --text-lg: 22px;
+  --text-xl: 30px;
+  --text-display: clamp(22px, 3vw, 40px);
+  --text-statement: clamp(26px, 3.6vw, 56px); /* the opening facts */
+  --leading-tight: 1.25;
+  --leading-body: 1.55;
+  --tracking-wide: 0.14em;
+  --tracking-wider: 0.3em;
+  --tracking-widest: 0.5em;
+
+  /* ---- space (4px scale) ---- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-14: 56px;
+
+  /* ---- size ---- */
+  --size-bar: 44px;
+  --size-control: 28px;
+  --size-control-large: 48px;
+  --size-panel: 440px;
+  --size-swatch: 10px;
+  --border-hair: 1px;
+  --border-accent: 2px;
+
+  /* ---- motion ---- */
+  --duration-fast: 0.2s;
+  --duration-base: 0.35s;
+  --duration-slow: 1.2s;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* ---- layers ---- */
+  --z-canvas: 0;
+  --z-title: 20;
+  --z-hud: 5;
+  --z-panel: 9;
+  --z-bar: 10;
+}

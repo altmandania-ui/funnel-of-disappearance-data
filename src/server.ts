@@ -1,7 +1,10 @@
 // HTTP server: one JSON API for the frontend + a plain debug page. The browser never calls a source API.
 
 import { readFileSync } from "node:fs";
+import { relative } from "node:path";
+import { fileURLToPath } from "node:url";
 import { serve } from "@hono/node-server";
+import { serveStatic } from "@hono/node-server/serve-static";
 import { Hono, type Context } from "hono";
 import { isStale, readHealth } from "./cache.ts";
 import { CAVEATS, DOJ_BACKFILL_YEARS, ESTIMATES, REFRESH_MS, SOURCE_INFO, type SourceId } from "./constants.ts";
@@ -33,9 +36,87 @@ function intParam(v: string | undefined, fallback: number, min: number, max: num
 
 const countable = (c: DojCase) => c.stage !== null && c.confidence !== "low";
 
+// ---------------------------------------------------------------- curated data (./data, hand-entered)
+
+function readData<T>(name: string): T | null {
+  try {
+    return JSON.parse(readFileSync(new URL(`../data/${name}.json`, import.meta.url), "utf8")) as T;
+  } catch (err) {
+    console.error(`[data] cannot read data/${name}.json:`, (err as Error).message);
+    return null;
+  }
+}
+
+interface UsStage { stage: string; value: number; year: number; period: string; source_name: string; source_url: string; caveat: string }
+interface UsFunnel { country: string; note: string; stages: UsStage[] }
+
+/** /api/funnel?country=USA — static curated national funnel with computed ratios. Years differ per stage and are marked. */
+function countryFunnel(c: Context, country: string) {
+  const data = country === "USA" ? readData<UsFunnel>("us_funnel") : null;
+  if (!data) {
+    return c.json({ error: "no curated funnel for this country; only ?country=USA is available", available: ["USA"], sources: [], caveats: [] }, 404);
+  }
+  const by = (id: string) => data.stages.find((s) => s.stage === id);
+  const ratio = (num: UsStage | undefined, den: UsStage | undefined, note: string) =>
+    num && den && den.value > 0
+      ? {
+          value: num.value / den.value,
+          per_100000: Math.round((num.value / den.value) * 100_000 * 10) / 10,
+          numerator: { stage: num.stage, value: num.value, year: num.year, period: num.period },
+          denominator: { stage: den.stage, value: den.value, year: den.year, period: den.period },
+          mixed_years: num.year !== den.year,
+          note,
+        }
+      : null;
+  const estimated = by("estimated");
+  const sources = [...new Map(data.stages.map((s) => [s.source_url, { name: s.source_name, url: s.source_url, fetchedAt: null, stale: false, note: "curated static figure" }])).values()];
+  const years = Object.fromEntries(data.stages.map((s) => [s.stage, s.period]));
+  return c.json({
+    country: data.country,
+    stages: data.stages,
+    years,
+    mixed_years: new Set(data.stages.map((s) => s.year)).size > 1,
+    computed: {
+      reported_share: ratio(by("reported"), estimated, "Potential victims reported to the hotline (2024) divided by the estimated number of people in modern slavery (2021). Different years and different populations: an order of magnitude, not a rate."),
+      convictions_per_estimated: ratio(by("convicted"), estimated, "Federal convictions (FY2025) divided by the estimated number of people in modern slavery (2021). Counts traffickers against victims and mixes years: an order of magnitude, not a rate."),
+    },
+    stale: false,
+    sources,
+    caveats: [
+      data.note,
+      "The stages are not the same unit or population (people, potential victims, investigations, prosecutions, convicted traffickers) and come from different years (2021, 2024, FY2025).",
+      ...new Set(data.stages.map((s) => `${s.stage} (${s.period}): ${s.caveat}`)),
+    ],
+  });
+}
+
+interface Survivor { id: string; needs_review: boolean; verified_public: boolean; [k: string]: unknown }
+
+/**
+ * Public survivor stories. Only entries a human has approved (needs_review: false) and that are
+ * confirmed public (verified_public: true) are ever returned. Internal review_notes are stripped.
+ */
+app.get("/api/survivors", (c) => {
+  const all = readData<{ survivors: Survivor[] }>("survivors")?.survivors ?? [];
+  const live = all.filter((s) => s.needs_review === false && s.verified_public === true).map(({ review_notes: _notes, ...rest }) => rest);
+  return c.json({
+    total: live.length,
+    pendingReview: all.length - live.length,
+    survivors: live,
+    stale: false,
+    sources: [...new Map(live.map((s) => [s.source_url, { name: s.source_publisher, url: s.source_url, fetchedAt: null, stale: false }])).values()],
+    caveats: [
+      "Only people who chose to speak publicly under their own name are included. Each entry is approved by a person before it appears here.",
+      "Quotes are verbatim from the linked source. Images are linked from the source, never downloaded or edited; rights remain with the owner named in image_rights_note.",
+    ],
+  });
+});
+
 // ---------------------------------------------------------------- /api/funnel
 
 app.get("/api/funnel", (c) => {
+  const country = c.req.query("country")?.toUpperCase();
+  if (country) return countryFunnel(c, country);
   const health = readHealth();
   const detected = getDetected();
   const doj = getCases();
@@ -161,6 +242,7 @@ app.get("/api/detected", (c) => {
     {
       latestYear: detected?.latestYear ?? null,
       headlineYear: detected?.headlineYear ?? null,
+      headlineAge: detected?.headlineAge ?? null,
       byYear: detected?.byYear ?? [],
       countries: (detected?.countries ?? []).map((x) => ({
         iso3: x.iso3,
@@ -251,6 +333,13 @@ app.get("/api/countries", (c) =>
 );
 
 app.get("/", (c) => c.html(readFileSync(new URL("./debug.html", import.meta.url), "utf8")));
+
+// The exhibition site (./web, built by `npm run build` into ./web/dist) is served under /story/.
+// `?lang=en|he`, `?auto=1` for kiosk mode.
+const WEB_DIST = relative(process.cwd(), fileURLToPath(new URL("../web/dist", import.meta.url))) || ".";
+app.get("/story", (c) => c.redirect("/story/"));
+app.use("/story/*", serveStatic({ root: WEB_DIST, rewriteRequestPath: (path) => path.replace(/^\/story/, "") }));
+app.get("/story/*", (c) => c.text("The site has not been built yet. Run: npm run build", 503));
 
 app.notFound((c) => c.json({ error: "not found", sources: [], caveats: [] }, 404));
 app.onError((err, c) => {

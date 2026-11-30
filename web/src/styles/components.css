@@ -1,0 +1,283 @@
+/* Components. BEM naming: .c-block__element--modifier. Only tokens, no raw values. */
+
+/* ---- Title card ---- */
+.c-title {
+  position: fixed;
+  background: var(--color-void);
+  inset: 0;
+  z-index: var(--z-title);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  text-align: center;
+  pointer-events: none;
+  transition: opacity var(--duration-slow) ease;
+}
+.c-title--hidden { opacity: 0; pointer-events: none; }
+.c-title__main {
+  font-size: var(--text-display);
+  font-weight: 300;
+  letter-spacing: var(--tracking-wider);
+}
+.c-title__sub {
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  color: var(--color-text-dim);
+}
+
+/* ---- HUD: instrument-style readouts in the corners of the artwork ---- */
+.c-hud {
+  position: absolute;
+  z-index: var(--z-hud);
+  padding: var(--space-1) var(--space-2);
+  font-size: var(--text-xs);
+  line-height: 1.6;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  white-space: pre;
+  color: var(--color-text-dim);
+  background: var(--color-scrim);
+  pointer-events: none;
+}
+.c-hud:empty { display: none; }
+.c-hud--scene { top: var(--space-4); inset-inline-start: var(--space-4); color: var(--color-text); }
+.c-hud--status { top: var(--space-4); inset-inline-end: var(--space-4); text-align: end; }
+.c-hud--readout { bottom: var(--space-4); inset-inline-start: var(--space-4); }
+
+/* ---- Button ---- */
+.c-button {
+  height: var(--size-control);
+  padding: 0 var(--space-3);
+  border: var(--border-hair) solid var(--color-line);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--color-text-dim);
+  background: var(--color-void);
+  white-space: nowrap;
+  transition: color var(--duration-fast), border-color var(--duration-fast), background var(--duration-fast);
+}
+.c-button:hover,
+.c-button:focus-visible { color: var(--color-text); border-color: var(--color-text-faint); outline: none; }
+.c-button[aria-pressed="true"] { background: var(--color-signal); color: var(--color-void); border-color: var(--color-signal); }
+.c-button--primary { border-color: var(--color-alert); background: linear-gradient(var(--color-alert-wash), var(--color-alert-wash)), var(--color-void); color: var(--color-text); }
+.c-button--primary[aria-pressed="true"] { background: var(--color-alert); border-color: var(--color-alert); color: var(--color-void); }
+
+/* ---- Control bar ---- */
+.c-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: var(--z-bar);
+  height: var(--size-bar);
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 0 var(--space-3);
+  direction: ltr;
+  background: var(--color-void);
+  border-top: var(--border-hair) solid var(--color-line);
+}
+
+/* ---- Scene progress ---- */
+.c-ticks { flex: 1; display: flex; gap: 3px; height: 100%; align-items: center; }
+.c-ticks__item {
+  position: relative;
+  flex: 1;
+  height: 4px;
+  /* a taller invisible hit area: the line is for scrubbing */
+  border-block: var(--space-4) solid transparent;
+  box-sizing: content-box;
+  background-clip: padding-box;
+  overflow: hidden;
+  background: var(--color-line);
+  cursor: pointer;
+}
+.c-ticks__fill {
+  position: absolute;
+  inset: 0;
+  background: var(--color-signal);
+  transform-origin: left;
+  transform: scaleX(0);
+}
+
+/* ---- Explanation panel: always beside the artwork ---- */
+.c-panel {
+  z-index: var(--z-panel);
+  overflow: auto;
+  padding: var(--space-8) var(--space-6);
+  background: var(--color-void);
+  border-inline-end: var(--border-hair) solid var(--color-line);
+  border-top: var(--border-accent) solid var(--color-alert);
+  font-family: var(--font-sans);
+}
+.c-panel__kicker {
+  margin: 0 0 var(--space-1);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 400;
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  color: var(--color-alert);
+}
+.c-panel__title { margin: 0 0 var(--space-5); font-size: var(--text-xl); font-weight: 500; line-height: var(--leading-tight); }
+.c-panel__text { margin: 0 0 var(--space-3); font-size: var(--text-md); font-weight: 300; line-height: var(--leading-body); color: var(--color-text); }
+.c-panel__key { display: flex; flex-wrap: wrap; gap: var(--space-4); margin: var(--space-2) 0 var(--space-3); font-size: var(--text-sm); color: var(--color-text-dim); }
+.c-panel__swatch { display: inline-block; width: var(--size-swatch); height: var(--size-swatch); margin-inline-end: var(--space-2); vertical-align: -1px; }
+.c-panel__figures { display: grid; grid-template-columns: auto 1fr; gap: var(--space-2) var(--space-4); margin: var(--space-4) 0; font-size: var(--text-md); }
+.c-panel__figure { font-family: var(--font-mono); font-weight: 500; text-align: end; direction: ltr; unicode-bidi: isolate; }
+.c-panel__label { color: var(--color-text-dim); }
+.c-panel__caveat { margin: 0 0 var(--space-3); padding-inline-start: var(--space-3); border-inline-start: var(--border-accent) solid var(--color-line); font-size: var(--text-sm); color: var(--color-text-dim); }
+.c-panel__source { margin: 0; font-size: var(--text-xs); color: var(--color-text-faint); }
+
+/* ---- Title card: entry gate ---- */
+.c-title__enter { margin-top: var(--space-8); pointer-events: auto; }
+.c-title--hidden .c-title__enter { pointer-events: none; }
+.c-title__warning {
+  max-width: 44ch;
+  font-size: var(--text-2xs);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--color-text-faint);
+}
+
+/* ---- Script-specific adjustments: Hebrew has no capitals and should not be letter-spaced like Latin caps ---- */
+:lang(he) .c-button,
+:lang(he) .c-hud,
+:lang(he) .c-panel__kicker,
+:lang(he) .c-title__warning { letter-spacing: 0.02em; font-size: var(--text-sm); }
+:lang(he) .c-title__main { letter-spacing: 0.08em; font-weight: 400; }
+:lang(he) .c-title__sub { letter-spacing: 0.06em; font-size: var(--text-sm); }
+.c-panel__start { margin-top: var(--space-6); width: 100%; }
+.c-panel__start[hidden] { display: none; }
+.c-button--large { height: var(--size-control-large); font-size: var(--text-md); }
+:lang(he) .c-button--large { font-size: var(--text-md); }
+
+/* ---- Stage prompt: the dark stage invites a click when the scene is waiting ---- */
+.c-prompt {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-hud);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  font-size: var(--text-md);
+  letter-spacing: var(--tracking-wide);
+  color: var(--color-text-dim);
+  transition: color var(--duration-fast);
+}
+.c-prompt:hover { color: var(--color-text); }
+.c-prompt[hidden] { display: none; }
+.c-prompt__mark { display: inline-block; margin-inline-end: var(--space-3); color: var(--color-alert); animation: c-prompt-pulse 1.8s ease-in-out infinite; }
+@keyframes c-prompt-pulse { 50% { opacity: 0.25; } }
+.c-ticks__item { background-clip: padding-box; } /* after the background shorthand, which resets it */
+
+/* ---- Prologue: statements, one per screen. --depth (0..1) is how far in the viewer is ---- */
+.c-prologue {
+  --depth: 0;
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-title);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: var(--space-14) 10vw;
+  /* the room closes in and reddens with every statement */
+  background:
+    radial-gradient(ellipse at center, transparent calc(70% - 45% * var(--depth)), rgba(255, 42, 42, calc(0.3 * var(--depth))) 130%),
+    var(--color-void);
+  font-family: var(--font-sans);
+  cursor: pointer;
+  transition: background var(--duration-slow);
+}
+.c-prologue[hidden] { display: none; }
+.c-prologue__slide { max-width: 26em; font-size: var(--text-statement); }
+.c-prologue__slide--in { animation: c-prologue-in var(--duration-slow) var(--ease-out); }
+@keyframes c-prologue-in { from { opacity: 0; transform: translateY(var(--space-4)); } }
+.c-prologue__lead { margin: 0 0 var(--space-4); font-size: 0.5em; font-weight: 300; color: var(--color-text-dim); }
+.c-prologue__figure { margin: 0; font-family: var(--font-mono); font-size: 2.1em; font-weight: 500; line-height: 1; color: var(--color-alert); font-variant-numeric: tabular-nums; }
+[dir="rtl"] .c-prologue__figure { text-align: right; }
+.c-prologue__text { margin: var(--space-5) 0 0; font-weight: 300; line-height: var(--leading-tight); text-wrap: balance; }
+.c-prologue__after { margin: var(--space-6) 0 0; font-weight: 500; line-height: var(--leading-tight); text-wrap: balance; transition: opacity var(--duration-fast); }
+.c-prologue__after--pending { opacity: 0; }
+.c-prologue__source { margin: var(--space-8) 0 0; font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: 0.04em; color: var(--color-text-faint); }
+.c-prologue__nav { position: absolute; inset: auto 10vw var(--space-14); display: flex; align-items: center; gap: var(--space-3); }
+.c-prologue__count { font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: var(--tracking-wide); color: var(--color-text-faint); direction: ltr; }
+.c-prologue__next { padding: 0 var(--space-8); }
+.c-prologue__skip { margin-inline-start: auto; height: var(--size-control-large); border-color: transparent; background: none; }
+.c-prologue__back { height: var(--size-control-large); width: var(--size-control-large); }
+.c-prologue [hidden] { display: none; }
+
+/* ---- Meter: what was earned from forced labour since this viewer walked in. It never stops. ---- */
+.c-meter {
+  position: fixed;
+  top: var(--space-4);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: calc(var(--z-title) + 1);
+  padding: var(--space-1) var(--space-3);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  color: var(--color-text-dim);
+  background: var(--color-scrim);
+  pointer-events: none;
+}
+.c-meter[hidden] { display: none; }
+.c-meter__value { color: var(--color-alert); font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; }
+
+/* ---- Voice card: the person behind a pressed figure (Voices scene) ---- */
+.c-voice {
+  position: absolute;
+  inset: auto 0 0 0;
+  z-index: var(--z-hud);
+  height: 44%;
+  display: flex;
+  gap: var(--space-8);
+  padding: var(--space-6) var(--space-8);
+  overflow: auto;
+  background: var(--color-void);
+  border-top: var(--border-hair) solid var(--color-line);
+  font-family: var(--font-sans);
+}
+.c-voice[hidden] { display: none; }
+.c-voice__hint { margin: auto; font-family: var(--font-mono); font-size: var(--text-md); letter-spacing: var(--tracking-wide); color: var(--color-text-dim); animation: c-prompt-pulse 2.4s ease-in-out infinite; }
+:lang(he) .c-voice__hint { letter-spacing: 0.04em; }
+.c-voice__portrait { flex: none; margin: 0; height: 100%; max-width: 34%; display: flex; flex-direction: column; gap: var(--space-2); }
+.c-voice__image { flex: 1; min-height: 0; width: 100%; object-fit: cover; filter: grayscale(1) contrast(1.1); }
+.c-voice__rights { font-size: var(--text-2xs); line-height: 1.3; color: var(--color-text-faint); }
+.c-voice__body { flex: 1; min-width: 0; }
+.c-voice__type { margin: 0 0 var(--space-1); font-family: var(--font-mono); font-size: var(--text-sm); letter-spacing: 0.04em; color: var(--color-alert); }
+.c-voice__name { margin: 0 0 var(--space-4); font-size: var(--text-lg); font-weight: 500; }
+.c-voice__quote { margin: 0 0 var(--space-4); font-size: var(--text-xl); font-weight: 300; line-height: var(--leading-tight); text-align: start; text-wrap: balance; }
+[dir="rtl"] .c-voice__quote { text-align: left; }
+.c-voice__story { margin: 0 0 var(--space-4); font-size: var(--text-md); font-weight: 300; line-height: var(--leading-body); color: var(--color-text-dim); }
+.c-voice__meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-4); margin: 0; font-size: var(--text-xs); color: var(--color-text-faint); }
+
+/* ---- Prologue field: marks that flood the screen behind a statement ---- */
+.c-prologue-field { position: fixed; inset: 0; z-index: var(--z-title); width: 100vw; height: 100vh; background: var(--color-void); image-rendering: pixelated; }
+.c-prologue-field[hidden] { display: none; }
+.c-prologue-field:not([hidden]) + .c-prologue { background: radial-gradient(ellipse at center, transparent 30%, rgba(255, 42, 42, calc(0.3 * var(--depth))) 130%); }
+.c-prologue__slide--over-field { padding: var(--space-8); margin-inline-start: calc(-1 * var(--space-8)); background: var(--color-scrim); box-shadow: 0 0 var(--space-14) var(--space-8) var(--color-scrim); }
+
+/* ---- Unease: nothing here is quite still. The statement creeps closer; the figure slips now and then ---- */
+.c-prologue__slide { transform-origin: 50% 60%; animation: c-creep 40s linear forwards; }
+.c-prologue__slide--in { animation: c-prologue-in var(--duration-slow) var(--ease-out), c-creep 40s linear forwards; }
+@keyframes c-creep { to { transform: scale(1.07); } }
+.c-prologue__figure { animation: c-slip 9s steps(1) infinite; }
+@keyframes c-slip {
+  0%, 100% { transform: none; clip-path: none; opacity: 1; }
+  41% { transform: translateX(-0.06em) skewX(-6deg); clip-path: inset(0 0 55% 0); }
+  42% { transform: translateX(0.05em); clip-path: inset(40% 0 0 0); opacity: 0.7; }
+  43% { transform: none; clip-path: none; opacity: 1; }
+  78% { transform: translateY(0.03em); opacity: 0.55; }
+  79% { transform: none; opacity: 1; }
+}
+.c-meter__clock { color: var(--color-text); font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; }
+@media (prefers-reduced-motion: reduce) { .c-prologue__slide, .c-prologue__figure { animation: none; } }

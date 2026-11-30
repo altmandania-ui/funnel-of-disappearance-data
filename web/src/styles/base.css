@@ -1,0 +1,53 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: var(--color-void);
+  color: var(--color-text);
+  font-family: var(--font-mono);
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+}
+
+/* ---- Layout: explanation beside the artwork, control bar underneath ---- */
+.l-app {
+  position: fixed;
+  inset: 0 0 var(--size-bar) 0;
+  display: grid;
+  grid-template-columns: var(--size-panel) minmax(0, 1fr); /* follows page direction: panel on the right in Hebrew */
+}
+.l-app--solo { grid-template-columns: minmax(0, 1fr); }
+.l-app--solo .c-panel { display: none; }
+.l-stage { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+.l-stage__canvas { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
+
+@media (max-width: 900px) {
+  .l-app { grid-template-columns: minmax(0, 1fr); grid-template-rows: 42vh minmax(0, 1fr); }
+  .l-app--solo { grid-template-rows: minmax(0, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0s !important;
+  }
+}

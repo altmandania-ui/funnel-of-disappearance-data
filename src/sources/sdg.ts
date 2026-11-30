@@ -190,8 +190,40 @@ export interface Detected {
   /** most recent year whose coverage is at least 75% of the best-covered year */
   headlineYear: YearCoverage;
   byYear: YearCoverage[];
+  /** children / adults among detected victims in the headline year, over the countries that reported both */
+  headlineAge: AgeSplit;
   countries: CountryDetected[];
   cache: SdgCache;
+}
+
+export interface AgeSplit {
+  year: number;
+  /** countries that reported both an under-18 and an adult figure that year */
+  countries: number;
+  children: number;
+  adults: number;
+}
+
+/** Sum under-18 and adult victims (both sexes) for one year, only over countries that reported both. */
+function ageSplit(records: SdgRecord[], year: number): AgeSplit {
+  const best = new Map<string, { child: number | null; adult: number | null }>();
+  for (const r of records) {
+    if (!r.iso3 || r.series !== "VC_HTF_DETV" || r.year !== year || r.sex !== "BOTHSEX" || r.value === null) continue;
+    if (r.age !== "<18Y" && r.age !== "18+") continue;
+    let c = best.get(r.iso3);
+    if (!c) best.set(r.iso3, (c = { child: null, adult: null }));
+    // several rows per country-year can exist (different sources): keep the largest, as for totals
+    if (r.age === "<18Y") c.child = Math.max(c.child ?? -1, r.value);
+    else c.adult = Math.max(c.adult ?? -1, r.value);
+  }
+  const out: AgeSplit = { year, countries: 0, children: 0, adults: 0 };
+  for (const c of best.values()) {
+    if (c.child === null || c.adult === null) continue;
+    out.countries++;
+    out.children += c.child;
+    out.adults += c.adult;
+  }
+  return out;
 }
 
 let derivedFor: string | null = null;
@@ -264,6 +296,7 @@ export function getDetected(): Detected | null {
     latestYear,
     headlineYear,
     byYear,
+    headlineAge: ageSplit(cache.records, headlineYear.year),
     countries: [...countries.values()].sort((a, b) => a.country.localeCompare(b.country)),
     cache,
   };

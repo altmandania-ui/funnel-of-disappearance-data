@@ -1,0 +1,224 @@
+/**
+ * Sound is synthesized live and driven by the same numbers as the image. No audio files.
+ *
+ * The palette is deliberately dark, not shrill: the unease should come from depth and
+ * dissonance, never from irritation.
+ *  - sub:    a sub-bass drone with a tritone hidden inside it (the interval that never resolves)
+ *  - noise:  low-passed rumble, like pressure in a room, not hiss
+ *  - tone:   a low cluster a semitone apart, which beats against itself
+ *  - impact: a slow, deep body hit with a long tail
+ *  - heart:  a slow heartbeat for the moments of waiting
+ * Everything runs into a large dark reverb and then a limiter, so it can be played loud.
+ *
+ * Scenes describe intent in the same units as before (level 0..1, a frequency); this engine
+ * decides how dark that becomes. Browsers only allow sound after a click, so it starts from
+ * the entry button.
+ */
+export class AudioEngine {
+  enabled = false;
+  private ac: AudioContext | null = null;
+  private master!: GainNode;
+  private bus!: GainNode;
+  private subOsc!: [OscillatorNode, OscillatorNode, OscillatorNode];
+  private subGain!: GainNode;
+  private noiseGain!: GainNode;
+  private noiseFilter!: BiquadFilterNode;
+  private toneOsc!: [OscillatorNode, OscillatorNode];
+  private toneGain!: GainNode;
+  private noiseBuffer!: AudioBuffer;
+  private heartTimer = 0;
+  private heartBpm = 0;
+
+  /** Must be called from a user gesture. */
+  start() {
+    if (!this.ac) this.build();
+    void this.ac!.resume();
+    this.setEnabled(true);
+  }
+
+  setEnabled(on: boolean) {
+    this.enabled = on && !!this.ac;
+    if (this.ac) this.master.gain.setTargetAtTime(on ? 0.9 : 0, this.ac.currentTime, 0.05);
+  }
+
+  /** Continuous sub-bass drone. level 0..1, freq in Hz (30–60 is felt more than heard). */
+  sub(level: number, freq = 41) {
+    if (!this.ac) return;
+    const t = this.ac.currentTime, f = clamp(freq, 28, 70);
+    this.subGain.gain.setTargetAtTime(clamp(level, 0, 1.2) * 0.85, t, 0.25);
+    this.subOsc[0].frequency.setTargetAtTime(f, t, 0.3);
+    this.subOsc[1].frequency.setTargetAtTime(f * 1.007, t, 0.3);      // a slow swell, like breathing
+    this.subOsc[2].frequency.setTargetAtTime(f * 2 * Math.SQRT2, t, 0.3); // octave + tritone: something is wrong
+  }
+
+  /**
+   * Continuous rumble. level 0..1. `cutoff` keeps its old meaning (a higher number = a brighter
+   * request) but is folded down into a dark range: this never becomes hiss.
+   */
+  noise(level: number, cutoff = 1800) {
+    if (!this.ac) return;
+    const t = this.ac.currentTime;
+    this.noiseGain.gain.setTargetAtTime(clamp(level, 0, 1.5) * 0.5, t, 0.15);
+    this.noiseFilter.frequency.setTargetAtTime(clamp(90 + cutoff / 9, 90, 700), t, 0.2);
+  }
+
+  /**
+   * Continuous dissonant cluster. Scenes pass any frequency (they think in "higher = more tense");
+   * it is folded into 55–220 Hz, and a second voice sits a semitone above so the two beat.
+   */
+  tone(level: number, freq = 8000) {
+    if (!this.ac) return;
+    const t = this.ac.currentTime;
+    const f = 55 * Math.pow(2, clamp(Math.log2(Math.max(40, freq) / 40) / 4.2, 0, 2));
+    this.toneGain.gain.setTargetAtTime(clamp(level, 0, 0.3) * 1.6, t, 0.2);
+    this.toneOsc[0].frequency.setTargetAtTime(f, t, 0.25);
+    this.toneOsc[1].frequency.setTargetAtTime(f * 1.0595, t, 0.25);
+  }
+
+  /** A slow heartbeat (two soft thumps). bpm = 0 stops it. */
+  heart(bpm: number) {
+    if (bpm === this.heartBpm) return;
+    this.heartBpm = bpm;
+    clearInterval(this.heartTimer);
+    if (bpm <= 0) return;
+    const beat = () => { this.thump(52, 0.5, 0.22); setTimeout(() => this.thump(44, 0.36, 0.3), 190); };
+    beat();
+    this.heartTimer = window.setInterval(beat, 60_000 / bpm);
+  }
+
+  /** Let every continuous layer fall away: the silence is part of the piece. */
+  hush() { this.sub(0); this.noise(0); this.tone(0); this.heart(0); }
+
+  /** A body hit: a deep sine falling into the sub range, with a dull thud of air and a long tail. */
+  impact(strength = 1) {
+    if (!this.enabled || !this.ac) return;
+    const ac = this.ac, t = ac.currentTime;
+    const osc = ac.createOscillator(), gain = ac.createGain();
+    osc.frequency.setValueAtTime(96, t);
+    osc.frequency.exponentialRampToValueAtTime(27, t + 0.35);
+    gain.gain.setValueAtTime(0.0001, t);
+    gain.gain.exponentialRampToValueAtTime(strength, t + 0.012); // no click at the front
+    gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.8 + strength * 1.6);
+    osc.connect(gain).connect(this.bus);
+    osc.start(t); osc.stop(t + 2.6);
+    this.burst(0.18, strength * 0.5, 160);
+  }
+
+  /** A small dull tick (a relay, a stamp), not a sharp click. */
+  click(volume = 0.35) { this.thump(120, volume * 0.5, 0.05); }
+
+  /** A short puff of dark noise. `cutoff` is folded into a low range like noise(). */
+  burst(seconds: number, volume: number, cutoff: number) {
+    if (!this.enabled || !this.ac) return;
+    const ac = this.ac, t = ac.currentTime;
+    const src = ac.createBufferSource(), lp = ac.createBiquadFilter(), gain = ac.createGain();
+    src.buffer = this.noiseBuffer;
+    lp.type = "lowpass"; lp.frequency.value = clamp(90 + cutoff / 9, 90, 700);
+    gain.gain.setValueAtTime(0.0001, t);
+    gain.gain.exponentialRampToValueAtTime(Math.max(0.0002, volume), t + 0.01);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t + Math.max(0.12, seconds * 2));
+    src.connect(lp).connect(gain).connect(this.bus);
+    src.start(t, Math.random()); src.stop(t + Math.max(0.14, seconds * 2) + 0.02);
+  }
+
+  /** A short pitched note. Anything high is folded down into a low, soft, bell-like range. */
+  blip(freq: number, seconds = 0.04, volume = 0.12, _type: OscillatorType = "sine") {
+    if (!this.enabled || !this.ac) return;
+    const ac = this.ac, t = ac.currentTime;
+    const f = freq > 300 ? 150 * Math.pow(2, clamp(Math.log2(freq / 300) / 3, 0, 1.2)) : freq;
+    const length = Math.max(0.5, seconds * 6);
+    const osc = ac.createOscillator(), gain = ac.createGain();
+    osc.type = "sine"; osc.frequency.value = f;
+    gain.gain.setValueAtTime(0.0001, t);
+    gain.gain.exponentialRampToValueAtTime(Math.max(0.0002, volume), t + 0.015);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t + length);
+    osc.connect(gain).connect(this.bus);
+    osc.start(t); osc.stop(t + length + 0.05);
+  }
+
+  private thump(freq: number, volume: number, seconds: number) {
+    if (!this.enabled || !this.ac) return;
+    const ac = this.ac, t = ac.currentTime;
+    const osc = ac.createOscillator(), gain = ac.createGain();
+    osc.frequency.setValueAtTime(freq, t);
+    osc.frequency.exponentialRampToValueAtTime(freq * 0.55, t + seconds);
+    gain.gain.setValueAtTime(0.0001, t);
+    gain.gain.exponentialRampToValueAtTime(Math.max(0.0002, volume), t + 0.008);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t + seconds + 0.12);
+    osc.connect(gain).connect(this.bus);
+    osc.start(t); osc.stop(t + seconds + 0.2);
+  }
+
+  private build() {
+    const ac = (this.ac = new AudioContext());
+
+    // bus -> (dry + dark reverb) -> master -> limiter -> speakers
+    const limiter = ac.createDynamicsCompressor();
+    limiter.threshold.value = -10; limiter.knee.value = 6; limiter.ratio.value = 16; limiter.attack.value = 0.004; limiter.release.value = 0.25;
+    this.master = ac.createGain(); this.master.gain.value = 0;
+    this.master.connect(limiter).connect(ac.destination);
+    this.bus = ac.createGain();
+    this.bus.connect(this.master);
+    const reverb = ac.createConvolver(), wet = ac.createGain(), wetTone = ac.createBiquadFilter();
+    reverb.buffer = this.impulse(ac, 4.5);
+    wetTone.type = "lowpass"; wetTone.frequency.value = 900; // the room itself is dark
+    wet.gain.value = 0.45;
+    this.bus.connect(reverb).connect(wetTone).connect(wet).connect(this.master);
+
+    // sub: two near-unison sines and a quiet tritone above, lightly saturated so small speakers still carry it
+    const drive = ac.createWaveShaper();
+    drive.curve = Float32Array.from({ length: 1024 }, (_, i) => Math.tanh(((i / 1023) * 2 - 1) * 1.8));
+    this.subGain = ac.createGain(); this.subGain.gain.value = 0;
+    this.subOsc = [ac.createOscillator(), ac.createOscillator(), ac.createOscillator()];
+    this.subOsc.forEach((o, i) => {
+      const g = ac.createGain(); g.gain.value = i === 2 ? 0.1 : 0.5;
+      o.type = "sine"; o.frequency.value = 41; o.connect(g).connect(this.subGain); o.start();
+    });
+    this.subGain.connect(drive).connect(this.bus);
+
+    // rumble: looped noise through a steep low-pass
+    this.noiseBuffer = ac.createBuffer(1, ac.sampleRate * 3, ac.sampleRate);
+    const samples = this.noiseBuffer.getChannelData(0);
+    let last = 0;
+    for (let i = 0; i < samples.length; i++) { last = (last + 0.04 * (Math.random() * 2 - 1)) / 1.04; samples[i] = last * 4; } // brown noise
+    const src = ac.createBufferSource(); src.buffer = this.noiseBuffer; src.loop = true;
+    this.noiseFilter = ac.createBiquadFilter(); this.noiseFilter.type = "lowpass"; this.noiseFilter.frequency.value = 200; this.noiseFilter.Q.value = 0.7;
+    this.noiseGain = ac.createGain(); this.noiseGain.gain.value = 0;
+    src.connect(this.noiseFilter).connect(this.noiseGain).connect(this.bus); src.start();
+
+    // cluster: two soft voices a semitone apart
+    const toneFilter = ac.createBiquadFilter(); toneFilter.type = "lowpass"; toneFilter.frequency.value = 520;
+    this.toneGain = ac.createGain(); this.toneGain.gain.value = 0;
+    this.toneOsc = [ac.createOscillator(), ac.createOscillator()];
+    for (const o of this.toneOsc) { o.type = "triangle"; o.frequency.value = 110; o.connect(toneFilter); o.start(); }
+    toneFilter.connect(this.toneGain).connect(this.bus);
+
+    // nothing holds its pitch: two very slow, unrelated drifts pull the drone and the cluster
+    // a little flat and back, so the ear never finds a place to rest
+    const drift = (hz: number, cents: number, targets: AudioParam[]) => {
+      const lfo = ac.createOscillator(), depth = ac.createGain();
+      lfo.frequency.value = hz; depth.gain.value = cents;
+      lfo.connect(depth); targets.forEach((t) => depth.connect(t)); lfo.start();
+    };
+    drift(0.043, 22, [this.subOsc[1].detune, this.subOsc[2].detune]);
+    drift(0.071, 35, [this.toneOsc[1].detune]);
+    drift(0.029, 18, [this.toneOsc[0].detune]);
+  }
+
+  /** A synthetic room: decaying noise, darker towards the end. */
+  private impulse(ac: AudioContext, seconds: number): AudioBuffer {
+    const length = Math.floor(ac.sampleRate * seconds), buffer = ac.createBuffer(2, length, ac.sampleRate);
+    for (let ch = 0; ch < 2; ch++) {
+      const data = buffer.getChannelData(ch);
+      let smooth = 0;
+      for (let i = 0; i < length; i++) {
+        const k = i / length;
+        smooth += (Math.random() * 2 - 1 - smooth) * (0.5 - 0.42 * k); // low-pass that closes over time
+        data[i] = smooth * Math.pow(1 - k, 2.6);
+      }
+    }
+    return buffer;
+  }
+}
+
+const clamp = (x: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, x));

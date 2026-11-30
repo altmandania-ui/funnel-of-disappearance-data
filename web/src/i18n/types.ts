@@ -1,0 +1,87 @@
+import type { Derived, PurposeId } from "../data/derive";
+import type { UsStage } from "../data/types";
+import type { SceneId } from "../engine/scene";
+import type { ColorName } from "../engine/palette";
+
+export type Lang = "he" | "en";
+
+/** One screen of the opening sequence. */
+export interface PrologueSlide {
+  lead?: string;
+  figure?: string;
+  text: string;
+  /** a second line that lands a moment later */
+  after?: string;
+  source?: string;
+  /** floods the screen behind the text with this many marks (e.g. one per classroom of children) */
+  field?: number;
+}
+
+/** What this viewer did during their visit, for the closing account. */
+export interface Visit { seconds: number; dollars: number; heard: number; voices: number }
+
+/** The content of the "What am I seeing?" panel for one scene. */
+export interface Explanation {
+  title: string;
+  body: string[];
+  legend: { color: ColorName; label: string }[];
+  figures: { value: string; label: string }[];
+  caveat: string;
+  source: string;
+}
+
+export interface Dictionary {
+  lang: Lang;
+  dir: "rtl" | "ltr";
+  ui: {
+    title: string;
+    subtitle: string;
+    enter: string;
+    warning: string;
+    explain: string;
+    start: string;
+    prompt: string;
+    pause: string;
+    resume: string;
+    back: string;
+    prologueNext: string;
+    prologueBegin: string;
+    prologueSkip: string;
+    meter: string;
+    now: string;
+    again: string;
+    sound: string;
+    source: string;
+  };
+  /** The opening facts, in order. Slides whose data is missing are left out. */
+  prologue(d: Derived): PrologueSlide[];
+  /** The closing account, after the last scene. */
+  epilogue(d: Derived, v: Visit): PrologueSlide[];
+  /** The card under the figures in the Voices scene. */
+  voice: { hint: string; typeSex: string; typeLabor: string; typeSlavery: string; machine: string; replay: string };
+  /** Scene names, shown in the corner of the artwork and above each explanation. */
+  sceneName: Record<SceneId, string>;
+  /** Names of the US funnel stages, drawn on the canvas. */
+  usStage: Record<string, string>;
+  /** The small readouts in the corner of the artwork. */
+  hud: {
+    status(x: { stale: boolean; time: string }): string;
+    static(x: { pixelUnit: number; field: number; left: number | null }): string;
+    matrix(x: { rows: number; cols: number; year: number; silent: number | null }): string;
+    signal(purposes: Record<PurposeId, number>): string;
+    zoom(x: { zoom: number; stages: UsStage[] }): string;
+    justice(x: { count: number; total: number; date: string; stage: string | null }): string;
+    press(x: { articles: number; headline: number; caption: string }): string;
+    profit(x: { dollarsPerPixel: number; dollars: number; share: number }): string;
+  };
+  scenes: {
+    static(d: Derived, x: { pixelUnit: number }): Explanation;
+    matrix(d: Derived): Explanation;
+    signal(d: Derived): Explanation;
+    zoom(d: Derived): Explanation;
+    justice(d: Derived): Explanation;
+    press(d: Derived): Explanation;
+    profit(d: Derived, x: { dollarsPerPixel: number; perSecond: number; secondsToFill: number }): Explanation;
+    voices(d: Derived): Explanation;
+  };
+}

@@ -1,0 +1,75 @@
+{
+  "country": "USA",
+  "note": "Curated static figures, entered by hand from the sources below. Not fetched by the server. Stages come from different years and different counting methods; see each caveat.",
+  "stages": [
+    {
+      "stage": "estimated",
+      "value": 1091000,
+      "unit": "people",
+      "year": 2021,
+      "period": "2021",
+      "label_he": "אנשים החיים בעבדות מודרנית בארצות הברית (אומדן)",
+      "source_name": "Walk Free — Global Slavery Index 2023, United States country study",
+      "source_url": "https://walkfree.org/global-slavery-index/country-studies/united-states/",
+      "caveat": "Estimate, not a count. Modern slavery here includes forced marriage as well as forced labour and trafficking.",
+      "checked_against_source": true
+    },
+    {
+      "stage": "reported",
+      "value": 21865,
+      "unit": "potential victims",
+      "year": 2024,
+      "period": "2024",
+      "label_he": "קורבנות פוטנציאליים שדווחו לקו החם הלאומי לסחר בבני אדם",
+      "related": [
+        { "value": 11999, "unit": "potential trafficking cases", "label_he": "מקרי סחר פוטנציאליים שזוהו בקו החם" }
+      ],
+      "source_name": "National Human Trafficking Hotline, via US Department of Transportation — Human Trafficking 101",
+      "source_url": "https://www.transportation.gov/stop-human-trafficking/human-trafficking-101",
+      "caveat": "Hotline only; not all reports go through it. 'Potential' cases and victims are not confirmed ones.",
+      "checked_against_source": false,
+      "check_note": "transportation.gov refused automated access (HTTP 403), so these two figures are as supplied and were not re-read from the page."
+    },
+    {
+      "stage": "investigated",
+      "value": 3171,
+      "unit": "federal investigations",
+      "year": 2025,
+      "period": "FY2025",
+      "label_he": "חקירות פדרליות של חשד לסחר בבני אדם",
+      "source_name": "US Department of State — 2026 Trafficking in Persons Report: United States",
+      "source_url": "https://www.ecoi.net/de/dokument/2146993.html",
+      "caveat": "Federal only (DOJ, DHS, State, DoW, DOL); cases 'potentially involving' trafficking at the time of opening. State and local investigations are not included. US fiscal year, not calendar year.",
+      "checked_against_source": true
+    },
+    {
+      "stage": "prosecuted",
+      "value": 163,
+      "unit": "federal prosecutions initiated",
+      "year": 2025,
+      "period": "FY2025",
+      "label_he": "תיקי אישום פדרליים שנפתחו בגין סחר בבני אדם",
+      "related": [
+        { "value": 302, "unit": "defendants charged", "label_he": "נאשמים שהוגשו נגדם כתבי אישום" }
+      ],
+      "breakdown": { "sex": 149, "labor": 14 },
+      "source_name": "US Department of State — 2026 Trafficking in Persons Report: United States",
+      "source_url": "https://www.ecoi.net/de/dokument/2146993.html",
+      "caveat": "Federal prosecutions only; state and local prosecutions are not included. Charged is not convicted. US fiscal year.",
+      "checked_against_source": true
+    },
+    {
+      "stage": "convicted",
+      "value": 293,
+      "unit": "traffickers convicted",
+      "year": 2025,
+      "period": "FY2025",
+      "label_he": "סוחרי אדם שהורשעו בבתי משפט פדרליים",
+      "breakdown": { "sex": 263, "labor": 30 },
+      "source_name": "US Department of State — 2026 Trafficking in Persons Report: United States",
+      "source_url": "https://www.ecoi.net/de/dokument/2146993.html",
+      "caveat": "Federal convictions only. 'Predominantly' sex or labor trafficking as classified by DOJ. Convictions in FY2025 mostly relate to cases opened in earlier years. US fiscal year.",
+      "checked_against_source": true
+    }
+  ]
+}
