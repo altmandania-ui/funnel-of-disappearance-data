@@ -281,3 +281,12 @@
 }
 .c-meter__clock { color: var(--color-text); font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; }
 @media (prefers-reduced-motion: reduce) { .c-prologue__slide, .c-prologue__figure { animation: none; } }
+
+/* ---- Gate: the viewer has to decide to leave people unheard ---- */
+.c-gate { position: fixed; inset: 0; z-index: var(--z-title); display: flex; align-items: center; justify-content: center; padding: var(--space-8); background: var(--color-scrim); font-family: var(--font-sans); animation: c-prologue-in var(--duration-base) var(--ease-out); }
+.c-gate[hidden] { display: none; }
+.c-gate__box { max-width: 34em; }
+.c-gate__title { margin: 0 0 var(--space-5); font-size: var(--text-statement); font-weight: 500; line-height: var(--leading-tight); color: var(--color-alert); text-wrap: balance; }
+.c-gate__text { margin: 0 0 var(--space-8); font-size: var(--text-lg); font-weight: 300; line-height: var(--leading-body); }
+.c-gate__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.c-gate__actions .c-button { padding: 0 var(--space-8); }

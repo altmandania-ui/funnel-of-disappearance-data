@@ -110,6 +110,21 @@ setInterval(() => {
   if (enteredAt) byId("meter-value").textContent = "$" + Math.floor((perSecond() * (performance.now() - enteredAt)) / 1000).toLocaleString("en-US");
 }, 100);
 
+// ---- leaving the Voices scene with people still unheard is a decision the viewer has to make
+function advance() {
+  const left = data ? data.survivors.length - heard.size : 0;
+  if (timeline.current?.id !== "voices" || timeline.isWaiting || left <= 0 || params.get("auto") === "1") return timeline.next();
+  byId("gate-title").textContent = dict.gate.title(left);
+  byId("gate-text").textContent = dict.gate.text;
+  byId("gate-stay").textContent = dict.gate.stay;
+  byId("gate-leave").textContent = dict.gate.leave;
+  byId("gate").hidden = false;
+  narrator.stop();
+  audio.impact(1);
+}
+byId("gate-stay").addEventListener("click", () => (byId("gate").hidden = true));
+byId("gate-leave").addEventListener("click", () => { byId("gate").hidden = true; timeline.next(); });
+
 // ---- actions
 function setExplanation(shown: boolean) {
   explanationShown = shown;
@@ -145,11 +160,12 @@ byId("sound").addEventListener("click", () => { if (audio.enabled) { audio.setEn
 byId("pause").addEventListener("click", () => timeline.setPaused(!timeline.isPaused));
 byId("back").addEventListener("click", () => timeline.nudge(-10));
 byId("prev").addEventListener("click", () => timeline.prev());
-byId("next").addEventListener("click", () => timeline.next());
+byId("next").addEventListener("click", advance);
 document.querySelectorAll<HTMLElement>("[data-lang]").forEach((el) =>
   el.addEventListener("click", () => { dict = dictionary(el.dataset.lang as Lang); timeline.dict = dict; renderChrome(); }),
 );
 addEventListener("keydown", (e) => {
+  if (!byId("gate").hidden) return; // the choice has to be made with the buttons
   if (prologue.active) {
     if (e.key === "Enter" || e.key === " " || e.key === (dict.dir === "rtl" ? "ArrowLeft" : "ArrowRight")) { e.preventDefault(); prologue.next(); }
     else if (e.key === (dict.dir === "rtl" ? "ArrowRight" : "ArrowLeft")) prologue.back();
@@ -158,8 +174,8 @@ addEventListener("keydown", (e) => {
   if (e.key === "Enter" || e.key === " ") { e.preventDefault(); if (!begin(true)) { if (timeline.isWaiting) timeline.play(); else timeline.setPaused(!timeline.isPaused); } }
   else if (e.key === "ArrowDown") timeline.nudge(-10);
   else if (e.key === "ArrowUp") timeline.nudge(10);
-  else if (e.key === "ArrowRight") dict.dir === "rtl" ? timeline.prev() : timeline.next();
-  else if (e.key === "ArrowLeft") dict.dir === "rtl" ? timeline.next() : timeline.prev();
+  else if (e.key === "ArrowRight") dict.dir === "rtl" ? timeline.prev() : advance();
+  else if (e.key === "ArrowLeft") dict.dir === "rtl" ? advance() : timeline.prev();
   else if (e.key === "i") setExplanation(!explanationShown);
   else if (e.key === "s") byId("sound").click();
 });

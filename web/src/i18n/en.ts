@@ -36,10 +36,13 @@ export const en: Dictionary = {
     const perDay = Math.round(ILO.increaseSince2016 / (5 * 365.25) / 100) * 100;
     const unseen = d.detected ? Math.round(d.estimated / d.detected) - 1 : 0;
     const classrooms = Math.round(ILO.childrenInForcedLabour / CLASS_SIZE);
+    const countingDays = d.estimated / 86400, years = Math.floor(countingDays / 365.25), months = Math.round((countingDays - years * 365.25) / 30.44);
     const oldest = d.survivors.find((s) => s.trafficking_type === "slavery" && s.source_date);
     const oldestYear = oldest ? Number(oldest.source_date!.slice(0, 4)) : null;
     const slides: (PrologueSlide | null)[] = [
+      { text: "What you are about to see is not a story and not history.", after: "It is happening to real people, now, while you read these words. You cannot skip it." },
       { lead: `Today, ${today.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}. Not once upon a time, not in the history books`, figure: n(d.estimated), text: "people belong to someone else.", after: "They are worked, sold and married by force. They cannot leave.", source: ilo },
+      { lead: "Let us try to count them. One person every second", figure: "1", tick: true, text: "Without stopping. Without sleeping.", after: `We will finish in ${n(years)} year${years === 1 ? "" : "s"} and ${n(months)} months. Will you stay to count?`, source: `our arithmetic: ${n(d.estimated)} seconds` },
       oldestYear ? { lead: `In ${oldestYear}, ${oldest!.name}, a man who was kidnapped and sold, published his story`, figure: n(today.getFullYear() - oldestYear), text: "years have passed.", after: "It did not end. It is happening in almost every country in the world. Now.", source: `${oldest!.source_publisher}, ${oldestYear} · ${ilo}` } : null,
       { lead: "And it is not shrinking", figure: `+${n(ILO.increaseSince2016)}`, text: "were added in just five years.", after: `On average, about ${n(perDay)} more people every day. Today too.`, source: `${ilo} · daily average is computed: 10 million over five years` },
       { lead: "Now think of a child you know", figure: n(ILO.childrenInForcedLabour), text: "children are in forced labour.", after: `Every dot flooding this screen is a whole classroom: ${n(CLASS_SIZE)} children. ${n(classrooms)} classrooms.`, source: `${ilo} · the classrooms are our arithmetic: ${n(ILO.childrenInForcedLabour)} divided by ${n(CLASS_SIZE)}`, field: classrooms },
@@ -58,9 +61,11 @@ export const en: Dictionary = {
       { lead: "While you were here", figure: `$${n(Math.round(v.dollars))}`, text: "was made from forced labour.", after: "It goes on after you leave.", source: "ILO — Profits and Poverty, 2024 · a rate derived from the annual estimate" },
       v.voices ? { lead: "Of the people who waited for you to listen", figure: `${n(v.heard)} / ${n(v.voices)}`, text: v.heard === 0 ? "you heard no one." : v.heard >= v.voices ? "you heard them all." : "you heard only some.", after: v.heard >= v.voices ? "And these are only the ones who got out and spoke." : `${n(v.voices - v.heard)} were left with no one listening. And these are only the ones who got out and spoke.` } : null,
       { lead: "And outside", figure: n(d.estimated), text: "are still there.", after: "Now you know." },
+      { text: "You can walk out of this room.", after: "They cannot." },
     ];
     return slides.filter((s): s is PrologueSlide => s !== null);
   },
+  gate: { title: (left) => left === 1 ? "One person is still waiting for you to listen." : `${n(left)} people are still waiting for you to listen.`, text: "They got out alive and chose to speak, under their own names. If you go on now, they disappear unheard.", stay: "Stay and listen", leave: "Leave them" },
   voice: { hint: "Press a figure to hear them. Whoever is not heard disappears.", typeSex: "Trafficked for sexual exploitation", typeLabor: "Trafficked for forced labour", typeSlavery: "Enslaved", machine: "A machine voice reads their words, verbatim", replay: "Play again" },
   sceneName: {
     static: "Estimated / detected",

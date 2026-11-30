@@ -42,7 +42,9 @@ data is drawn (`?intro=0` skips it). The figures there come from the live API wh
 rest are published ILO findings kept in `web/src/data/facts.ts` with the sentence they come from and
 the date they were checked against the source; they do not update by themselves.
 
-Three things run across the whole visit to keep the pressure on: a counter at the top showing the
+The opening cannot be skipped from the screen (`?intro=0` still skips it for testing). Leaving the
+Voices scene while people are still unheard asks the viewer to choose between staying and leaving
+them. Three things run across the whole visit to keep the pressure on: a counter at the top showing the
 profit made from forced labour since this viewer walked in (the annual ILO figure as a per-second
 rate); figures in the Voices scene that fade away the longer nobody presses them; and a closing
 account after the last scene (how long the viewer stayed, what was earned meanwhile, how many of the

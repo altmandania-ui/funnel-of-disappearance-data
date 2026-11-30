@@ -20,6 +20,7 @@ export class Prologue {
   private labels = { next: "", begin: "", skip: "" };
   private index = 0;
   private timers: number[] = [];
+  private ticker = 0;
   private frame = 0;
   private onDone: () => void = () => {};
   active = false;
@@ -30,8 +31,7 @@ export class Prologue {
   constructor(private audio: AudioEngine) {
     this.root.addEventListener("click", (ev) => {
       const target = ev.target as HTMLElement;
-      if (target.closest(".c-prologue__skip")) this.finish();
-      else if (target.closest(".c-prologue__back")) this.go(this.index - 1);
+      if (target.closest(".c-prologue__back")) this.go(this.index - 1);
       else this.next();
     });
   }
@@ -60,6 +60,7 @@ export class Prologue {
     this.audio.sub(0.3 + 0.5 * depth, 38 - 6 * depth); // lower and heavier with every statement
     this.audio.tone(0.05 + 0.12 * depth, 200);
     this.audio.heart(46 + this.index * 4);             // and the pulse quickens
+    this.audio.breath(0.25 + 0.4 * depth);
     this.render(true);
   }
 
@@ -75,6 +76,7 @@ export class Prologue {
   private clear() {
     this.timers.forEach(clearTimeout);
     this.timers = [];
+    clearInterval(this.ticker);
     cancelAnimationFrame(this.frame);
     cancelAnimationFrame(this.fieldFrame);
   }
@@ -122,7 +124,6 @@ export class Prologue {
         <button class="c-button c-prologue__back" dir="auto" ${this.index === 0 ? "hidden" : ""}>‹</button>
         <span class="c-prologue__count">${this.index + 1} / ${this.slides.length}</span>
         <button class="c-button c-button--primary c-button--large c-prologue__next" dir="auto">${e(last ? this.labels.begin : this.labels.next)}</button>
-        <button class="c-button c-prologue__skip" dir="auto" ${last ? "hidden" : ""}>${e(this.labels.skip)}</button>
       </div>`;
     if (!animate) return;
     this.flood(s.field ?? 0);
@@ -136,7 +137,15 @@ export class Prologue {
         figure.textContent = [...final].map((ch, i) => (i < locked || !/\d/.test(ch) ? ch : String((Math.random() * 10) | 0))).join("");
         this.audio.noise(0.5 * (1 - p), 1200);
         if (p < 1) this.frame = requestAnimationFrame(tick);
-        else { this.audio.noise(0); this.audio.impact(0.75 + 0.25 * depth); }
+        else {
+          this.audio.noise(0);
+          this.audio.impact(0.75 + 0.25 * depth);
+          if (s.tick) {
+            // count them, one a second, with a dull tick each: the viewer feels how long a number is
+            let count = Number(final.replace(/\D/g, "")) || 1;
+            this.ticker = window.setInterval(() => { figure.textContent = (++count).toLocaleString("en-US"); this.audio.click(0.6); }, 1000);
+          }
+        }
       };
       this.frame = requestAnimationFrame(tick);
     } else this.audio.impact(0.75 + 0.25 * depth);

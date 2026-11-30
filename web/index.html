@@ -28,6 +28,16 @@
 
     <canvas class="c-prologue-field" id="prologue-field" hidden></canvas>
     <section class="c-prologue" id="prologue" hidden></section>
+    <div class="c-gate" id="gate" hidden>
+      <div class="c-gate__box">
+        <h2 class="c-gate__title" id="gate-title"></h2>
+        <p class="c-gate__text" id="gate-text"></p>
+        <div class="c-gate__actions">
+          <button class="c-button c-button--primary c-button--large" id="gate-stay" dir="auto"></button>
+          <button class="c-button c-button--large" id="gate-leave" dir="auto"></button>
+        </div>
+      </div>
+    </div>
     <div class="c-meter" id="meter" hidden><span data-t="now"></span> <span class="c-meter__clock" id="meter-clock"></span> · <span data-t="meter"></span> <span class="c-meter__value" id="meter-value"></span></div>
 
     <nav class="c-bar">

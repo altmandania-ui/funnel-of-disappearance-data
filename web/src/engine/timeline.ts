@@ -150,6 +150,7 @@ export class Timeline {
         this.waited += dt;
         this.audio.sub(0.14, 38);
         this.audio.heart(50);
+        this.audio.breath(0.35);
         this.events.onProgress(this.index, 0);
         if (this.autoStartSeconds != null && this.waited >= this.autoStartSeconds) this.play();
       } else if (!this.paused || this.redraw) {

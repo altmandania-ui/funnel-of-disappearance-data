@@ -26,6 +26,8 @@ export class AudioEngine {
   private toneOsc!: [OscillatorNode, OscillatorNode];
   private toneGain!: GainNode;
   private noiseBuffer!: AudioBuffer;
+  private breathBase!: GainNode;
+  private breathDepth!: GainNode;
   private heartTimer = 0;
   private heartBpm = 0;
 
@@ -75,6 +77,14 @@ export class AudioEngine {
     this.toneOsc[1].frequency.setTargetAtTime(f * 1.0595, t, 0.25);
   }
 
+  /** Slow breathing somewhere in the dark: air that rises and falls about 13 times a minute. level 0..1. */
+  breath(level: number) {
+    if (!this.ac) return;
+    const t = this.ac.currentTime, v = clamp(level, 0, 1) * 0.9;
+    this.breathBase.gain.setTargetAtTime(v, t, 0.6);
+    this.breathDepth.gain.setTargetAtTime(v, t, 0.6);
+  }
+
   /** A slow heartbeat (two soft thumps). bpm = 0 stops it. */
   heart(bpm: number) {
     if (bpm === this.heartBpm) return;
@@ -87,7 +97,7 @@ export class AudioEngine {
   }
 
   /** Let every continuous layer fall away: the silence is part of the piece. */
-  hush() { this.sub(0); this.noise(0); this.tone(0); this.heart(0); }
+  hush() { this.sub(0); this.noise(0); this.tone(0); this.heart(0); this.breath(0); }
 
   /** A body hit: a deep sine falling into the sub range, with a dull thud of air and a long tail. */
   impact(strength = 1) {
@@ -192,6 +202,18 @@ export class AudioEngine {
     this.toneOsc = [ac.createOscillator(), ac.createOscillator()];
     for (const o of this.toneOsc) { o.type = "triangle"; o.frequency.value = 110; o.connect(toneFilter); o.start(); }
     toneFilter.connect(this.toneGain).connect(this.bus);
+
+    // breath: band-passed air whose loudness swells and empties
+    const air = ac.createBufferSource(); air.buffer = this.noiseBuffer; air.loop = true;
+    const mouth = ac.createBiquadFilter(); mouth.type = "bandpass"; mouth.frequency.value = 520; mouth.Q.value = 0.9;
+    const breathOut = ac.createGain(); breathOut.gain.value = 0;
+    this.breathBase = ac.createGain(); this.breathBase.gain.value = 0;
+    this.breathDepth = ac.createGain(); this.breathDepth.gain.value = 0;
+    const one = ac.createConstantSource(); one.offset.value = 1; one.start();
+    const lung = ac.createOscillator(); lung.frequency.value = 0.21; lung.start();
+    one.connect(this.breathBase).connect(breathOut.gain);   // gain = level * (1 + sin) : from silence up to 2 × level
+    lung.connect(this.breathDepth).connect(breathOut.gain);
+    air.connect(mouth).connect(breathOut).connect(this.bus); air.start();
 
     // nothing holds its pitch: two very slow, unrelated drifts pull the drone and the cluster
     // a little flat and back, so the ear never finds a place to rest

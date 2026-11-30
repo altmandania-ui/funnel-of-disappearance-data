@@ -39,10 +39,13 @@ export const he: Dictionary = {
     const perDay = Math.round(ILO.increaseSince2016 / (5 * 365.25) / 100) * 100;
     const unseen = d.detected ? Math.round(d.estimated / d.detected) - 1 : 0;
     const classrooms = Math.round(ILO.childrenInForcedLabour / CLASS_SIZE);
+    const countingDays = d.estimated / 86400, years = Math.floor(countingDays / 365.25), months = Math.round((countingDays - years * 365.25) / 30.44);
     const oldest = d.survivors.find((s) => s.trafficking_type === "slavery" && s.source_date);
     const oldestYear = oldest ? Number(oldest.source_date!.slice(0, 4)) : null;
     const slides: (PrologueSlide | null)[] = [
+      { text: "מה שתראו כאן אינו סיפור ואינו היסטוריה.", after: "זה קורה לבני אדם אמיתיים, עכשיו, בזמן שאתם קוראים את המילים האלה. אי אפשר לדלג." },
       { lead: `היום, ${today.toLocaleDateString("he-IL", { day: "numeric", month: "long", year: "numeric" })}. לא פעם, לא בספרי ההיסטוריה`, figure: n(d.estimated), text: "בני אדם שייכים למישהו אחר.", after: "הם עובדים, נמכרים ומושאים בכפייה. הם לא יכולים ללכת.", source: ilo },
+      { lead: "ננסה לספור אותם. אדם אחד בכל שנייה", figure: "1", tick: true, text: "בלי לעצור. בלי לישון.", after: `נסיים בעוד ${years === 1 ? "שנה" : `${n(years)} שנים`} ו־${n(months)} חודשים. תישארו לספור?`, source: `חישוב שלנו: ${n(d.estimated)} שניות` },
       oldestYear ? { lead: `ב־${oldestYear} פרסם ${NAME_HE[oldest!.id] ?? oldest!.name}, אדם שנחטף ונמכר, את סיפורו`, figure: n(today.getFullYear() - oldestYear), text: "שנים עברו מאז.", after: "זה לא נגמר. זה קורה כמעט בכל מדינה בעולם. עכשיו.", source: `${oldest!.source_publisher}, ${oldestYear} · ${ilo}` } : null,
       { lead: "וזה לא הולך ופוחת", figure: `+${n(ILO.increaseSince2016)}`, text: "נוספו בתוך חמש שנים בלבד.", after: `בממוצע, עוד כ־${n(perDay)} בני אדם בכל יום. גם היום.`, source: `${ilo} · הממוצע היומי מחושב: 10 מיליון חלקי חמש שנים` },
       { lead: "עכשיו תחשבו על ילד שאתם מכירים", figure: n(ILO.childrenInForcedLabour), text: "ילדות וילדים נמצאים בעבודת כפייה.", after: `כל נקודה שמציפה את המסך היא כיתה שלמה: ${n(CLASS_SIZE)} ילדים. ${n(classrooms)} כיתות.`, source: `${ilo} · חישוב הכיתות שלנו: ${n(ILO.childrenInForcedLabour)} חלקי ${n(CLASS_SIZE)}`, field: classrooms },
@@ -61,9 +64,11 @@ export const he: Dictionary = {
       { lead: "בזמן שהייתם כאן", figure: `$${n(Math.round(v.dollars))}`, text: "הורווחו מעבודת כפייה.", after: "זה ממשיך גם כשתצאו.", source: "ILO — Profits and Poverty, 2024 · קצב מחושב מהאומדן השנתי" },
       v.voices ? { lead: "מתוך האנשים שחיכו שתקשיבו", figure: `${n(v.heard)} / ${n(v.voices)}`, text: v.heard === 0 ? "לא שמעתם אף אחד." : v.heard >= v.voices ? "שמעתם את כולם." : "שמעתם רק חלק.", after: v.heard >= v.voices ? "ואלה רק מי שהצליחו לצאת ולספר." : `${n(v.voices - v.heard)} נשארו בלי שאיש יקשיב. ואלה רק מי שהצליחו לצאת ולספר.` } : null,
       { lead: "ובחוץ", figure: n(d.estimated), text: "עדיין שם.", after: "עכשיו אתם יודעים." },
+      { text: "אתם יכולים לצאת מהחדר הזה.", after: "הם לא." },
     ];
     return slides.filter((s): s is PrologueSlide => s !== null);
   },
+  gate: { title: (left) => left === 1 ? "אדם אחד עוד מחכה שתקשיבו לו." : `${n(left)} בני אדם עוד מחכים שתקשיבו להם.`, text: "הם יצאו מזה בחיים ובחרו לספר, בשמם. אם תמשיכו עכשיו, הם ייעלמו בלי שמישהו שמע.", stay: "להישאר ולהקשיב", leave: "לעזוב אותם" },
   voice: { hint: "לחצו על דמות כדי לשמוע אותה. מי שלא שומעים — נעלם.", typeSex: "סחר למטרות ניצול מיני", typeLabor: "סחר לעבודת כפייה", typeSlavery: "עבדות", machine: "קול מכונה מקריא את דבריה או דבריו, מילה במילה", replay: "השמיעו שוב" },
   sceneName: {
     static: "האומדן מול מי שזוהו",

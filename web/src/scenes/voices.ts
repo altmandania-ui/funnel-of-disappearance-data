@@ -137,6 +137,7 @@ export function createVoicesScene(onSelect: (voice: Survivor | null) => void): S
       ctx.textBaseline = "alphabetic";
       audio.sub(selected >= 0 ? 0.05 : 0.16, 38); // the hum steps back while someone is being heard
       audio.heart(selected >= 0 ? 0 : 46);
+      audio.breath(selected >= 0 ? 0.15 : 0.55); // they are in the room with you
     },
 
     explain: ({ data, dict }) => dict.scenes.voices(data),

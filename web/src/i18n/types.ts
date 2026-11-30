@@ -13,6 +13,8 @@ export interface PrologueSlide {
   /** a second line that lands a moment later */
   after?: string;
   source?: string;
+  /** the figure keeps counting up, one per second, for as long as the viewer stays on the slide */
+  tick?: boolean;
   /** floods the screen behind the text with this many marks (e.g. one per classroom of children) */
   field?: number;
 }
@@ -57,6 +59,8 @@ export interface Dictionary {
   prologue(d: Derived): PrologueSlide[];
   /** The closing account, after the last scene. */
   epilogue(d: Derived, v: Visit): PrologueSlide[];
+  /** Asked when the viewer tries to leave the Voices scene with people still unheard. */
+  gate: { title(left: number): string; text: string; stay: string; leave: string };
   /** The card under the figures in the Voices scene. */
   voice: { hint: string; typeSex: string; typeLabor: string; typeSlavery: string; machine: string; replay: string };
   /** Scene names, shown in the corner of the artwork and above each explanation. */
