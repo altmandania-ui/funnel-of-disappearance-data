@@ -8,20 +8,19 @@
  *  - sub:    a synthesized sub-bass drone with a tritone inside it (felt more than heard)
  *  - tone:   a quiet low cluster a semitone apart, far in the background
  *  - impact: a recorded cinematic hit plus a synthesized sub drop
- *  - heart:  a recorded slow heartbeat for the waiting moments
  * Everything runs into a dark reverb and a limiter, so it can be played loud.
  *
  * If a recording is missing (the files are not in git), that part falls back to synthesis:
- * white noise for the static, a synthesized thump for the impact and the heartbeat.
+ * white noise for the static, a synthesized thump for the impact.
  *
  * Scenes describe intent (a level 0..1, a frequency); this engine decides how that sounds.
  * Browsers only allow sound after a click, so it starts from the entry button.
  */
 
 export type Bed = "opening" | "static" | "none";
-type SampleName = "opening" | "static" | "impact" | "heartbeat";
+type SampleName = "opening" | "static" | "impact";
 
-const SAMPLES: SampleName[] = ["opening", "static", "impact", "heartbeat"];
+const SAMPLES: SampleName[] = ["opening", "static", "impact"];
 /** Every recording is brought to this loudness before its own mix level is applied. */
 const TARGET_RMS = 0.16;
 /** The static never fully stops while a scene is on: silence here is an empty channel. */
@@ -38,7 +37,6 @@ export class AudioEngine {
   private bed: Bed = "none";
   private openingGain!: GainNode;
   private staticGain!: GainNode;
-  private heartGain!: GainNode;
   private subOsc!: [OscillatorNode, OscillatorNode, OscillatorNode];
   private subGain!: GainNode;
   private noiseGain!: GainNode;   // synthesized fallback for the static
@@ -46,8 +44,6 @@ export class AudioEngine {
   private toneOsc!: [OscillatorNode, OscillatorNode];
   private toneGain!: GainNode;
   private noiseLevel = 0;
-  private heartBpm = 0;
-  private heartTimer = 0;
 
   /** Must be called from a user gesture. */
   start() {
@@ -95,21 +91,8 @@ export class AudioEngine {
     this.toneOsc[1].frequency.setTargetAtTime(f * 1.0595, t, 0.25);
   }
 
-  /** A slow heartbeat. bpm = 0 stops it. */
-  heart(bpm: number) {
-    if (bpm === this.heartBpm) return;
-    this.heartBpm = bpm;
-    clearInterval(this.heartTimer);
-    if (this.ac) this.heartGain.gain.setTargetAtTime(bpm > 0 && this.buffers.heartbeat ? 0.9 : 0, this.ac.currentTime, 0.4);
-    if (bpm <= 0 || this.buffers.heartbeat) return;
-    // no recording: synthesize two soft thumps per beat
-    const beat = () => { this.thump(52, 0.5, 0.22); setTimeout(() => this.thump(44, 0.36, 0.3), 190); };
-    beat();
-    this.heartTimer = window.setInterval(beat, 60_000 / bpm);
-  }
-
-  /** Let the synthesized layers and the heartbeat fall away. The bed (drone or static floor) stays. */
-  hush() { this.sub(0); this.noise(0); this.tone(0); this.heart(0); }
+  /** Let the synthesized layers fall away. The bed (drone or static floor) stays. */
+  hush() { this.sub(0); this.noise(0); this.tone(0); }
 
   /** A body hit: the recorded boom (when present) over a sine that falls into the sub range. */
   impact(strength = 1) {
@@ -217,9 +200,7 @@ export class AudioEngine {
     };
     loop("opening", this.openingGain);
     loop("static", this.staticGain);
-    loop("heartbeat", this.heartGain);
     this.setBed(this.bed);
-    const bpm = this.heartBpm; this.heartBpm = -1; this.heart(bpm); // switch a running synthesized heartbeat to the recording
   }
 
   private build() {
@@ -241,7 +222,6 @@ export class AudioEngine {
     // recorded beds; the static goes straight to the master so the reverb does not smear it into a wash
     this.openingGain = ac.createGain(); this.openingGain.gain.value = 0; this.openingGain.connect(this.bus);
     this.staticGain = ac.createGain(); this.staticGain.gain.value = 0; this.staticGain.connect(this.master);
-    this.heartGain = ac.createGain(); this.heartGain.gain.value = 0; this.heartGain.connect(this.bus);
 
     // sub: two near-unison sines and a quiet tritone above, lightly saturated so small speakers still carry it
     const drive = ac.createWaveShaper();

@@ -60,7 +60,6 @@ export class Prologue {
     const depth = this.slides.length > 1 ? this.index / (this.slides.length - 1) : 0;
     this.audio.sub(0.3 + 0.5 * depth, 38 - 6 * depth); // lower and heavier with every statement
     this.audio.tone(0.05 + 0.12 * depth, 200);
-    this.audio.heart(46 + this.index * 4);             // and the pulse quickens
     this.render(true);
   }
 
