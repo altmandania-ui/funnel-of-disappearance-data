@@ -189,7 +189,7 @@
   padding: var(--space-14) 10vw;
   /* the room closes in and reddens with every statement */
   background:
-    radial-gradient(ellipse at center, transparent calc(70% - 45% * var(--depth)), rgba(255, 42, 42, calc(0.3 * var(--depth))) 130%),
+    radial-gradient(ellipse at center, transparent calc(70% - 45% * var(--depth)), color-mix(in srgb, var(--color-alert) calc(30% * var(--depth)), transparent) 130%),
     var(--color-void);
   font-family: var(--font-sans);
   cursor: pointer;
@@ -263,7 +263,7 @@
 /* ---- Prologue field: marks that flood the screen behind a statement ---- */
 .c-prologue-field { position: fixed; inset: 0; z-index: var(--z-title); width: 100vw; height: 100vh; background: var(--color-void); image-rendering: pixelated; }
 .c-prologue-field[hidden] { display: none; }
-.c-prologue-field:not([hidden]) + .c-prologue { background: radial-gradient(ellipse at center, transparent 30%, rgba(255, 42, 42, calc(0.3 * var(--depth))) 130%); }
+.c-prologue-field:not([hidden]) + .c-prologue { background: radial-gradient(ellipse at center, transparent 30%, color-mix(in srgb, var(--color-alert) calc(30% * var(--depth)), transparent) 130%); }
 .c-prologue__slide--over-field { padding: var(--space-8); margin-inline-start: calc(-1 * var(--space-8)); background: var(--color-scrim); box-shadow: 0 0 var(--space-14) var(--space-8) var(--color-scrim); }
 
 /* ---- Unease: nothing here is quite still. The statement creeps closer; the figure slips now and then ---- */

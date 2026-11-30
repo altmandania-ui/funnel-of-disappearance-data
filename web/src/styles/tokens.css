@@ -7,7 +7,7 @@
   /* ---- color: a light-on-void palette with one alarm color ---- */
   --color-void: #000000;        /* background, absence */
   --color-signal: #ffffff;      /* data that is present */
-  --color-alert: #ff2a2a;       /* what is seen / what matters */
+  --color-alert: #ff7a00;       /* what is seen / what matters: sodium orange, the colour of street lamps at night */
   --color-cold: #6ec8ff;        /* secondary series */
   --color-muted: #666666;       /* tertiary marks, axes */
   --color-line: #2a2a2a;        /* hairlines, borders */
@@ -15,7 +15,7 @@
   --color-text-dim: #9a9a9a;
   --color-text-faint: #6b6b6b;
   --color-scrim: rgba(0, 0, 0, 0.92);
-  --color-alert-wash: rgba(255, 42, 42, 0.12);
+  --color-alert-wash: color-mix(in srgb, var(--color-alert) 12%, transparent);
 
   /* ---- type ---- */
   --font-mono: "Index Mono", "SF Mono", "JetBrains Mono", "IBM Plex Mono", Menlo, Consolas, "Courier New", monospace;

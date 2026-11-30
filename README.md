@@ -94,7 +94,7 @@ web/src/styles/tokens.css      design tokens (color, type, space, motion) — th
 web/src/styles/components.css  UI components (button, bar, HUD, panel, title), BEM, tokens only
 web/src/data/                  API client, response types, derived numbers
 web/src/engine/                stage (canvas), timeline, palette, scene contract
-web/src/audio/engine.ts        Web Audio synth: sub-bass with a tritone, low rumble, semitone cluster, deep impacts, heartbeat, dark reverb
+web/src/audio/engine.ts        Web Audio synth: white noise as the main voice (with a constant faint floor), sub-bass, deep impacts, heartbeat, breath, dark reverb
 web/src/audio/speech.ts        machine voice (browser speech synthesis) that reads survivors' quotes
 web/src/scenes/                one file per scene
 web/src/i18n/                  Hebrew and English text, incl. every scene's explanation

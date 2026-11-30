@@ -34,6 +34,8 @@ export interface Explanation {
 
 export interface Dictionary {
   lang: Lang;
+  /** The name of the accent colour (styles/tokens.css --color-alert), as used inside the explanations. */
+  accent: string;
   dir: "rtl" | "ltr";
   ui: {
     title: string;

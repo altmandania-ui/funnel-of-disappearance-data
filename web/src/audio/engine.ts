@@ -1,11 +1,12 @@
 /**
  * Sound is synthesized live and driven by the same numbers as the image. No audio files.
  *
- * The palette is deliberately dark, not shrill: the unease should come from depth and
- * dissonance, never from irritation.
+ * The voice of the piece is white noise: static, the sound of a signal with nobody in it.
+ * It never fully stops (a faint floor of static is always there) and it swells with the data.
+ * Underneath sits the weight: the unease should come from depth, never from irritation.
+ *  - noise:  white noise, the main layer; it opens up (brighter) as scenes ask for more
  *  - sub:    a sub-bass drone with a tritone hidden inside it (the interval that never resolves)
- *  - noise:  low-passed rumble, like pressure in a room, not hiss
- *  - tone:   a low cluster a semitone apart, which beats against itself
+ *  - tone:   a quiet low cluster a semitone apart, far behind the static
  *  - impact: a slow, deep body hit with a long tail
  *  - heart:  a slow heartbeat for the moments of waiting
  * Everything runs into a large dark reverb and then a limiter, so it can be played loud.
@@ -54,14 +55,15 @@ export class AudioEngine {
   }
 
   /**
-   * Continuous rumble. level 0..1. `cutoff` keeps its old meaning (a higher number = a brighter
-   * request) but is folded down into a dark range: this never becomes hiss.
+   * Continuous white noise, the main layer. level 0..1; a higher `cutoff` opens it up. Even at
+   * level 0 a faint floor of static stays (NOISE_FLOOR), so "silence" here is an empty channel.
+   * The top end is rolled off so that it is a wall of static, not a hiss that hurts.
    */
   noise(level: number, cutoff = 1800) {
     if (!this.ac) return;
     const t = this.ac.currentTime;
-    this.noiseGain.gain.setTargetAtTime(clamp(level, 0, 1.5) * 0.5, t, 0.15);
-    this.noiseFilter.frequency.setTargetAtTime(clamp(90 + cutoff / 9, 90, 700), t, 0.2);
+    this.noiseGain.gain.setTargetAtTime(NOISE_FLOOR + clamp(level, 0, 1.5) * 0.34, t, 0.12);
+    this.noiseFilter.frequency.setTargetAtTime(clamp(2200 + cutoff * 1.6, 2200, 9000), t, 0.2);
   }
 
   /**
@@ -72,7 +74,7 @@ export class AudioEngine {
     if (!this.ac) return;
     const t = this.ac.currentTime;
     const f = 55 * Math.pow(2, clamp(Math.log2(Math.max(40, freq) / 40) / 4.2, 0, 2));
-    this.toneGain.gain.setTargetAtTime(clamp(level, 0, 0.3) * 1.6, t, 0.2);
+    this.toneGain.gain.setTargetAtTime(clamp(level, 0, 0.3) * 0.6, t, 0.2);
     this.toneOsc[0].frequency.setTargetAtTime(f, t, 0.25);
     this.toneOsc[1].frequency.setTargetAtTime(f * 1.0595, t, 0.25);
   }
@@ -117,15 +119,15 @@ export class AudioEngine {
   /** A small dull tick (a relay, a stamp), not a sharp click. */
   click(volume = 0.35) { this.thump(120, volume * 0.5, 0.05); }
 
-  /** A short puff of dark noise. `cutoff` is folded into a low range like noise(). */
+  /** A short burst of static. */
   burst(seconds: number, volume: number, cutoff: number) {
     if (!this.enabled || !this.ac) return;
     const ac = this.ac, t = ac.currentTime;
     const src = ac.createBufferSource(), lp = ac.createBiquadFilter(), gain = ac.createGain();
     src.buffer = this.noiseBuffer;
-    lp.type = "lowpass"; lp.frequency.value = clamp(90 + cutoff / 9, 90, 700);
+    lp.type = "lowpass"; lp.frequency.value = clamp(900 + cutoff * 2, 900, 8000);
     gain.gain.setValueAtTime(0.0001, t);
-    gain.gain.exponentialRampToValueAtTime(Math.max(0.0002, volume), t + 0.01);
+    gain.gain.exponentialRampToValueAtTime(Math.max(0.0002, volume * 0.6), t + 0.01);
     gain.gain.exponentialRampToValueAtTime(0.0001, t + Math.max(0.12, seconds * 2));
     src.connect(lp).connect(gain).connect(this.bus);
     src.start(t, Math.random()); src.stop(t + Math.max(0.14, seconds * 2) + 0.02);
@@ -186,14 +188,13 @@ export class AudioEngine {
     });
     this.subGain.connect(drive).connect(this.bus);
 
-    // rumble: looped noise through a steep low-pass
+    // static: looped white noise, top end rolled off
     this.noiseBuffer = ac.createBuffer(1, ac.sampleRate * 3, ac.sampleRate);
     const samples = this.noiseBuffer.getChannelData(0);
-    let last = 0;
-    for (let i = 0; i < samples.length; i++) { last = (last + 0.04 * (Math.random() * 2 - 1)) / 1.04; samples[i] = last * 4; } // brown noise
+    for (let i = 0; i < samples.length; i++) samples[i] = Math.random() * 2 - 1; // white noise
     const src = ac.createBufferSource(); src.buffer = this.noiseBuffer; src.loop = true;
-    this.noiseFilter = ac.createBiquadFilter(); this.noiseFilter.type = "lowpass"; this.noiseFilter.frequency.value = 200; this.noiseFilter.Q.value = 0.7;
-    this.noiseGain = ac.createGain(); this.noiseGain.gain.value = 0;
+    this.noiseFilter = ac.createBiquadFilter(); this.noiseFilter.type = "lowpass"; this.noiseFilter.frequency.value = 4000; this.noiseFilter.Q.value = 0.5;
+    this.noiseGain = ac.createGain(); this.noiseGain.gain.value = NOISE_FLOOR;
     src.connect(this.noiseFilter).connect(this.noiseGain).connect(this.bus); src.start();
 
     // cluster: two soft voices a semitone apart
@@ -207,13 +208,14 @@ export class AudioEngine {
     const air = ac.createBufferSource(); air.buffer = this.noiseBuffer; air.loop = true;
     const mouth = ac.createBiquadFilter(); mouth.type = "bandpass"; mouth.frequency.value = 520; mouth.Q.value = 0.9;
     const breathOut = ac.createGain(); breathOut.gain.value = 0;
+    const breathLevel = ac.createGain(); breathLevel.gain.value = 0.35; // white noise is far louder in this band than the old rumble was
     this.breathBase = ac.createGain(); this.breathBase.gain.value = 0;
     this.breathDepth = ac.createGain(); this.breathDepth.gain.value = 0;
     const one = ac.createConstantSource(); one.offset.value = 1; one.start();
     const lung = ac.createOscillator(); lung.frequency.value = 0.21; lung.start();
     one.connect(this.breathBase).connect(breathOut.gain);   // gain = level * (1 + sin) : from silence up to 2 × level
     lung.connect(this.breathDepth).connect(breathOut.gain);
-    air.connect(mouth).connect(breathOut).connect(this.bus); air.start();
+    air.connect(mouth).connect(breathOut).connect(breathLevel).connect(this.bus); air.start();
 
     // nothing holds its pitch: two very slow, unrelated drifts pull the drone and the cluster
     // a little flat and back, so the ear never finds a place to rest
@@ -242,5 +244,8 @@ export class AudioEngine {
     return buffer;
   }
 }
+
+/** The static that is always there once the piece is running. */
+const NOISE_FLOOR = 0.035;
 
 const clamp = (x: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, x));

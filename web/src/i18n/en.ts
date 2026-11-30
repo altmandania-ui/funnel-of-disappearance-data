@@ -9,6 +9,7 @@ const US_STAGE: Record<string, string> = { estimated: "people in modern slavery 
 const CLASS_SIZE = 30;
 export const en: Dictionary = {
   lang: "en",
+  accent: "orange",
   dir: "ltr",
   ui: {
     title: "THE FUNNEL OF DISAPPEARANCE",
@@ -93,7 +94,7 @@ export const en: Dictionary = {
       title: "50 million people. How many are seen?",
       body: [
         `Every pixel of the noise is ${n(pixelUnit)} people living in modern slavery — ${n(d.estimated)} in total (global estimate, ${d.estimatedYear}).`,
-        `The scan line erases everyone who is not seen. What stays lit, in red, are the ${n(d.detected)} people authorities identified as trafficking victims in ${d.year}. Then: silence.`,
+        `The scan line erases everyone who is not seen. What stays lit, in orange, are the ${n(d.detected)} people authorities identified as trafficking victims in ${d.year}. Then: silence.`,
       ],
       legend: [{ color: "signal", label: "forced labour" }, { color: "cold", label: "forced marriage" }, { color: "alert", label: "identified" }],
       figures: [
@@ -110,7 +111,7 @@ export const en: Dictionary = {
       title: "The silence",
       body: [
         `Each row is a country (${n(d.countries.length)}), each column a year (${d.firstYear}–${d.lastYear}). Each barcode is the number of victims that country detected that year: more lines, more detections. Black means nothing was reported.`,
-        `In red: ${n(d.silent)} countries and territories with no figure at all for ${d.year}. Silence in the data is not an absence of victims.`,
+        `In orange: ${n(d.silent)} countries and territories with no figure at all for ${d.year}. Silence in the data is not an absence of victims.`,
       ],
       legend: [{ color: "signal", label: "victims detected" }, { color: "alert", label: `silent in ${d.year}` }],
       figures: [{ value: n(d.countries.length), label: "countries and territories" }, { value: n(d.silent), label: `with no figure for ${d.year}` }],
@@ -131,7 +132,7 @@ export const en: Dictionary = {
     zoom: (d) => ({
       title: "United States: from estimate to conviction",
       body: [
-        "A fall through nested squares. Each square's area is proportional to its number. The outer square is everyone living in slavery in the United States; the red square that ends up filling the screen is the traffickers convicted.",
+        "A fall through nested squares. Each square's area is proportional to its number. The outer square is everyone living in slavery in the United States; the orange square that ends up filling the screen is the traffickers convicted.",
         d.peoplePerConviction ? `For every ${n(d.peoplePerConviction)} people in slavery, one trafficker was convicted.` : "",
       ],
       legend: [{ color: "signal", label: "stages" }, { color: "alert", label: "convicted" }],
@@ -143,7 +144,7 @@ export const en: Dictionary = {
       title: "Justice, one line at a time",
       body: [
         `Each line is one US Justice Department announcement on a federal trafficking case — ${n(d.cases.length)} of them, from ${d.cases[0]?.date ?? ""} to ${d.cases.at(-1)?.date ?? ""}. Time runs left to right.`,
-        "The height of a red line is the prison sentence (40 years or more, and life, reach the top), and the hit you hear gets harder the longer the sentence. A small mark under the baseline: the release mentions minors.",
+        "The height of an orange line is the prison sentence (40 years or more, and life, reach the top), and the hit you hear gets harder the longer the sentence. A small mark under the baseline: the release mentions minors.",
       ],
       legend: [{ color: "alert", label: "sentenced" }, { color: "signal", label: "convicted" }, { color: "muted", label: "charged / pleaded" }],
       figures: [{ value: n(d.cases.length), label: "announcements" }, { value: n(d.sentencedYears), label: "years of prison sentenced" }, { value: n(d.lifeSentences), label: "life sentences" }],
@@ -154,7 +155,7 @@ export const en: Dictionary = {
       title: "What the world sees",
       body: [
         `Strips cut from the images the press chose for ${n(d.articles.length)} articles in the last 24 hours that mentioned human trafficking or forced labour.`,
-        `Only ${n(d.headlineArticles)} of them put it in the headline — those turn red. Most of the images are logos, politicians and stock photos; almost never the people themselves.`,
+        `Only ${n(d.headlineArticles)} of them put it in the headline — those turn orange. Most of the images are logos, politicians and stock photos; almost never the people themselves.`,
       ],
       legend: [{ color: "alert", label: "in the headline" }, { color: "signal", label: "mentioned in the body" }],
       figures: [{ value: n(d.articles.length), label: "articles in 24 hours" }, { value: n(d.headlineArticles), label: "with it in the headline" }],
