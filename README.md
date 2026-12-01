@@ -1,114 +1,66 @@
 # 404: אדם לא נמצא · 404: Human Not Found
 
-**A data art installation about human trafficking, made for a school exhibition.**
+A data art installation on human trafficking, built for a school exhibition.
 
-▶ **See it:** https://altmandania-ui.github.io/funnel-of-disappearance-data/ (add `?lang=en` for English)
+**Live:** https://altmandania-ui.github.io/funnel-of-disappearance-data/ (`?lang=en` for English) · Contains loud sound and flicker.
 
-> ⚠️ Hard content, loud sound, deep bass and flickering images. It is meant to be hard to sit through.
-> Use Chrome, full screen, with speakers, and press "כניסה · עם צליל" to start.
+**בעברית:** מיצב אמנות נתונים על סחר בבני אדם. הנתונים מוצגים כתמונה וכצליל ולא כגרפים; המספרים
+והמקורות זמינים מאחורי כפתור "הסבר".
 
----
+## Concept
 
-## בעברית, בקצרה
+An estimated 50 million people are in modern slavery; a small fraction are ever identified, and fewer
+see a conviction. The piece treats this as a funnel in which people disappear at every stage.
 
-**404: אדם לא נמצא** היא יצירת אמנות נתונים על סחר בבני אדם. היא לא מציגה גרפים ומספרים גדולים:
-היא הופכת את הנתונים לתמונה ולצליל, כך שהצופה ירגיש את הגודל לפני שיקרא אותו. המספרים עצמם
-נמצאים מאחורי כפתור "הסבר", עם המקור של כל אחד מהם.
+Following Ryoji Ikeda, figures are encoded as image and sound rather than charts. Exact values,
+sources and caveats sit behind an **Explanation** panel beside each scene.
 
-הביקור: חמישה מסכים של עובדות → שש סצנות של נתונים → קולות של שורדים אמיתיים, שצריך ללחוץ עליהם
-כדי לשמוע → חשבון של מה שקרה בזמן שהייתם כאן → הבטחה לחתום עליה, וארבעה דברים אמיתיים שאפשר לעשות.
+## Structure
 
-כל מספר ביצירה מגיע ממקור שמצוין על המסך. משפטים שהם שלנו ולא של המקור מסומנים ככאלה.
+| Part | Content |
+|---|---|
+| Opening | Five sourced statements. Children: one 0/1 flower per 10,000 children in forced labour |
+| 01 Estimate vs. identified | 50 million as noise; a scan line removes everyone never identified |
+| 02 Countries × years | Detections per country and year; non-reporting countries marked |
+| 03 Origins | Citizenship → country of exploitation; 36% were exploited in their own country |
+| 04 Profit | Forced-labour profit, one pixel per dollar, in real time |
+| 05 Everything together | All figures on one scale inside the global estimate |
+| 06 Voices | Survivors who spoke publicly under their own name; their words read aloud on request |
+| Closing | The viewer's own visit in numbers, then a pledge and four verified actions |
 
----
+## Process
 
-## What it is
+Developed iteratively over a week, each version tested and revised:
 
-Fifty million people are in modern slavery today. Only a tiny fraction are ever found, and almost
-none of those see a conviction. Each step of that funnel loses people. That is the idea of the
-piece: a funnel in which people disappear.
+- **Form:** a chart-based first version was replaced by generative scenes, then restructured as a
+  multi-file app with a design system and Hebrew/English support.
+- **Pacing:** scenes wait for the viewer instead of a countdown; the piece was later cut from
+  eleven opening screens and ten scenes to five and six after feedback that it was too long.
+- **Sound:** moved from synthesis to field recordings (radio static, a schoolyard), removing
+  elements that read as clichéd or irritating.
+- **Content:** added historical testimony (1789–1853), country-of-origin data, a summary scene and
+  a closing call to action.
+- **Identity:** title changed to *404: Human Not Found*; accent changed from red to sodium orange.
 
-It is not a website of charts. Inspired by the Japanese artist **Ryoji Ikeda** (black and white,
-pixel noise, barcodes, scan lines), every number is turned into an image and a sound. The viewer
-feels the size of a number before reading it. The real figures live only behind the **Explanation**
-button, next to their source and a note on what the number cannot tell you.
+Full history: [commits](https://github.com/altmandania-ui/funnel-of-disappearance-data/commits/master).
 
-## A visit, step by step
+## Principles
 
-1. **The entrance.** A title, a warning, one button.
-2. **The facts (5 screens).** One sourced fact per screen, which the viewer clicks through at their
-   own pace. On the screen about children, a schoolyard is heard while flowers made of 0 and 1 fill
-   the screen, one flower for every 10,000 children in forced labour. When the screen is full, the
-   sound is cut off and every flower turns grey.
-3. **The data (6 scenes).** Each scene shows its explanation first and waits for a click.
-   | # | Scene | What you see |
-   |---|---|---|
-   | 01 | The estimate vs. who was found | 50 million people as white noise; a scan line erases everyone who was never identified |
-   | 02 | Countries × years | A barcode for every country and year; the countries that reported nothing glow orange |
-   | 03 | Where they come from | Countries of origin on one side, of exploitation on the other, and people moving between them. Orange marks never left their own country |
-   | 04 | The profit, in real time | One pixel per dollar earned from forced labour, at the real rate per second |
-   | 05 | Everything together | The whole screen is the 50 million; everything shown so far lights up inside it, at the same scale. What stays grey is everyone nobody counted |
-   | 06 | Voices | Survivors who chose to speak under their own name, drawn from the bits of their name. Press one and a machine voice reads their words. Those nobody presses fade away |
-4. **The account.** How much money was made from forced labour while you were watching, and how
-   many of the voices you listened to. Then: *"You can walk out of this room. They cannot."*
-5. **Do something.** A promise to sign (nothing is stored or sent), and four real actions, each
-   with a QR code: call 100 if someone is in danger, a real open petition, learning the signs,
-   and an Israeli organisation fighting trafficking.
-
-## The process
-
-The piece was built over about a week, in many rounds. Each round started from what I saw and felt
-when I tried it, and from what friends said.
-
-| Round | What I asked for | What changed |
-|---|---|---|
-| The data | A server that collects real data about trafficking from four sources and keeps it up to date | A data layer: ILO estimates, UN data on detected victims by country, US federal court cases, and live world news |
-| First version | "Use all the data so everyone will be shocked" | A scrolling page with big numbers and charts. **Rejected:** "it looks nothing like art from data" |
-| Data art | Take the numbers and make them a drawing, like Ryoji Ikeda; a button that explains the data, but the visual should give the feeling, not the number | Rebuilt from scratch as generative scenes on a canvas, with sound |
-| A real site | "It can't all be one HTML file" | Rebuilt as a proper project with a design system: design tokens, components, one file per scene, Hebrew and English |
-| Explanation first | Explanation before the show and kept beside it; real Hebrew everywhere; my own fonts | Each scene waits for a click instead of a countdown, so nobody feels rushed. The viewer can pause and go back |
-| Facts first | Start with facts that pull people in before they see the data | The opening sequence. Some facts I suggested were **not** used because no reliable source supports them (missing-persons numbers, an average age, "mostly third-world countries") |
-| Voices | People made of 0 and 1; press one to hear a robot read their words; their photo and story if there is one; old quotes too | The Voices scene, including published slave narratives from 1789, 1845 and 1853 |
-| Harder | "It isn't bad enough, make it worse." It's for school, so hard is the point | Stronger opening, a live profit counter, voices that fade if nobody listens, a choice when leaving them, and a closing account of your own visit |
-| Colour | The red was "too typical" | Sodium orange, the colour of street lamps at night |
-| Sound | Hard sound you feel in your gut, then "less annoying, more deep" | Many rounds: synthesized sub-bass → white noise → real recordings (a drone, AM radio static). The heartbeat was removed ("dumb"). The looping drone was replaced with a steady generated one. The children recording was replaced with a real schoolyard |
-| Children | The kids part wasn't hard enough; the dots couldn't be understood | Flowers made of 0 and 1, one per 10,000 children, with the schoolyard |
-| Name | The old title ("The Funnel of Disappearance") was ugly; make it darkly funny | **404: Human Not Found**, the error message of a missing web page, used for missing people |
-| Countries | Show where the people come from, and all the data together at the end | Two new scenes: origins (CTDC dataset) and everything together |
-| Action | Make people sign something or go do something | The final screen: a promise and four verified actions |
-| Length | A friend said it was too long | The opening went from 11 screens to 5 and scenes were cut to 14–22 seconds. Four scenes were taken out of the running order (the US funnel, US court cases, purposes of exploitation, the news); they are still in the code |
-| Class | Put it online so I can show it in class | Published on GitHub Pages |
-
-## Rules I kept
-
-- **Never invent a number.** Every figure has a source shown on screen. Where a sentence or a
-  calculation is ours (for example, "one flower = 10,000 children"), the screen says so.
-- **Only real people who chose to speak.** A survivor appears only if they spoke publicly under
-  their own name and I approved the entry by hand. No pseudonyms.
-- **Honest about the data.** Every explanation includes what the number *cannot* tell you: detected
-  victims are not all victims, a country with more cases may just be searching harder, the origins
-  data covers only people who were found and helped.
-- **No personal data.** The signature at the end is not saved or sent anywhere; only a count of
-  signatures is kept, on that computer.
-- **Credit every recording.** All sounds come from Pixabay, with credits in
-  [`web/public/sounds/CREDITS.md`](web/public/sounds/CREDITS.md).
+- No unsourced figures; derived numbers and editorial lines are labelled as such.
+- Survivors appear only if they spoke publicly under their own name and were approved manually.
+- Each scene states what its data cannot show (e.g. detections reflect enforcement, not prevalence).
+- No personal data is stored or sent.
 
 ## Sources
 
-- **ILO, Walk Free & IOM** — *Global Estimates of Modern Slavery* (2022): the 50 million estimate, children in forced labour
-- **ILO** — *Profits and Poverty* (2024): profits from forced labour
-- **UNODC, through the UN SDG API** (indicator 16.2.2): victims detected by authorities, by country and year
-- **CTDC (IOM, Polaris and others)** — Global Synthetic Dataset v2026: where identified victims come from and where they were exploited
-- **US Department of Justice** press releases (federal cases) and **GDELT** (world news), used in scenes that are currently not in the running order
-- **Survivor testimonies** from news outlets and organisations, each linked in [`data/survivors.json`](data/survivors.json); historical narratives by Olaudah Equiano, Frederick Douglass and Solomon Northup
+ILO, Walk Free & IOM, *Global Estimates of Modern Slavery* (2022) · ILO, *Profits and Poverty* (2024) ·
+UNODC via UN SDG indicator 16.2.2 · CTDC Global Synthetic Dataset v2026 · published survivor testimony
+([`data/survivors.json`](data/survivors.json)) · sound: Pixabay ([credits](web/public/sounds/CREDITS.md)).
 
-## How it was made
+## Built with
 
-Built with TypeScript, Vite and the HTML canvas, with sound from the Web Audio API and a data server
-in Hono. The code was written together with **Claude** (an AI by Anthropic), working in Claude Code:
-I directed the idea, the look, the sound and every decision about content, and tested each version;
-Claude wrote the code, checked the sources and proposed options. The full history of changes is in
-the [commits](https://github.com/altmandania-ui/funnel-of-disappearance-data/commits/master).
+TypeScript, Vite, Canvas, Web Audio API, Hono. Code written with Claude (Anthropic) in Claude Code;
+concept, art direction and content decisions by the author.
 
 ---
 
