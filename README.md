@@ -1,4 +1,118 @@
-# 404: Human Not Found (404: אדם לא נמצא) — data layer and installation
+# 404: אדם לא נמצא · 404: Human Not Found
+
+**A data art installation about human trafficking, made for a school exhibition.**
+
+▶ **See it:** https://altmandania-ui.github.io/funnel-of-disappearance-data/ (add `?lang=en` for English)
+
+> ⚠️ Hard content, loud sound, deep bass and flickering images. It is meant to be hard to sit through.
+> Use Chrome, full screen, with speakers, and press "כניסה · עם צליל" to start.
+
+---
+
+## בעברית, בקצרה
+
+**404: אדם לא נמצא** היא יצירת אמנות נתונים על סחר בבני אדם. היא לא מציגה גרפים ומספרים גדולים:
+היא הופכת את הנתונים לתמונה ולצליל, כך שהצופה ירגיש את הגודל לפני שיקרא אותו. המספרים עצמם
+נמצאים מאחורי כפתור "הסבר", עם המקור של כל אחד מהם.
+
+הביקור: חמישה מסכים של עובדות → שש סצנות של נתונים → קולות של שורדים אמיתיים, שצריך ללחוץ עליהם
+כדי לשמוע → חשבון של מה שקרה בזמן שהייתם כאן → הבטחה לחתום עליה, וארבעה דברים אמיתיים שאפשר לעשות.
+
+כל מספר ביצירה מגיע ממקור שמצוין על המסך. משפטים שהם שלנו ולא של המקור מסומנים ככאלה.
+
+---
+
+## What it is
+
+Fifty million people are in modern slavery today. Only a tiny fraction are ever found, and almost
+none of those see a conviction. Each step of that funnel loses people. That is the idea of the
+piece: a funnel in which people disappear.
+
+It is not a website of charts. Inspired by the Japanese artist **Ryoji Ikeda** (black and white,
+pixel noise, barcodes, scan lines), every number is turned into an image and a sound. The viewer
+feels the size of a number before reading it. The real figures live only behind the **Explanation**
+button, next to their source and a note on what the number cannot tell you.
+
+## A visit, step by step
+
+1. **The entrance.** A title, a warning, one button.
+2. **The facts (5 screens).** One sourced fact per screen, which the viewer clicks through at their
+   own pace. On the screen about children, a schoolyard is heard while flowers made of 0 and 1 fill
+   the screen, one flower for every 10,000 children in forced labour. When the screen is full, the
+   sound is cut off and every flower turns grey.
+3. **The data (6 scenes).** Each scene shows its explanation first and waits for a click.
+   | # | Scene | What you see |
+   |---|---|---|
+   | 01 | The estimate vs. who was found | 50 million people as white noise; a scan line erases everyone who was never identified |
+   | 02 | Countries × years | A barcode for every country and year; the countries that reported nothing glow orange |
+   | 03 | Where they come from | Countries of origin on one side, of exploitation on the other, and people moving between them. Orange marks never left their own country |
+   | 04 | The profit, in real time | One pixel per dollar earned from forced labour, at the real rate per second |
+   | 05 | Everything together | The whole screen is the 50 million; everything shown so far lights up inside it, at the same scale. What stays grey is everyone nobody counted |
+   | 06 | Voices | Survivors who chose to speak under their own name, drawn from the bits of their name. Press one and a machine voice reads their words. Those nobody presses fade away |
+4. **The account.** How much money was made from forced labour while you were watching, and how
+   many of the voices you listened to. Then: *"You can walk out of this room. They cannot."*
+5. **Do something.** A promise to sign (nothing is stored or sent), and four real actions, each
+   with a QR code: call 100 if someone is in danger, a real open petition, learning the signs,
+   and an Israeli organisation fighting trafficking.
+
+## The process
+
+The piece was built over about a week, in many rounds. Each round started from what I saw and felt
+when I tried it, and from what friends said.
+
+| Round | What I asked for | What changed |
+|---|---|---|
+| The data | A server that collects real data about trafficking from four sources and keeps it up to date | A data layer: ILO estimates, UN data on detected victims by country, US federal court cases, and live world news |
+| First version | "Use all the data so everyone will be shocked" | A scrolling page with big numbers and charts. **Rejected:** "it looks nothing like art from data" |
+| Data art | Take the numbers and make them a drawing, like Ryoji Ikeda; a button that explains the data, but the visual should give the feeling, not the number | Rebuilt from scratch as generative scenes on a canvas, with sound |
+| A real site | "It can't all be one HTML file" | Rebuilt as a proper project with a design system: design tokens, components, one file per scene, Hebrew and English |
+| Explanation first | Explanation before the show and kept beside it; real Hebrew everywhere; my own fonts | Each scene waits for a click instead of a countdown, so nobody feels rushed. The viewer can pause and go back |
+| Facts first | Start with facts that pull people in before they see the data | The opening sequence. Some facts I suggested were **not** used because no reliable source supports them (missing-persons numbers, an average age, "mostly third-world countries") |
+| Voices | People made of 0 and 1; press one to hear a robot read their words; their photo and story if there is one; old quotes too | The Voices scene, including published slave narratives from 1789, 1845 and 1853 |
+| Harder | "It isn't bad enough, make it worse." It's for school, so hard is the point | Stronger opening, a live profit counter, voices that fade if nobody listens, a choice when leaving them, and a closing account of your own visit |
+| Colour | The red was "too typical" | Sodium orange, the colour of street lamps at night |
+| Sound | Hard sound you feel in your gut, then "less annoying, more deep" | Many rounds: synthesized sub-bass → white noise → real recordings (a drone, AM radio static). The heartbeat was removed ("dumb"). The looping drone was replaced with a steady generated one. The children recording was replaced with a real schoolyard |
+| Children | The kids part wasn't hard enough; the dots couldn't be understood | Flowers made of 0 and 1, one per 10,000 children, with the schoolyard |
+| Name | The old title ("The Funnel of Disappearance") was ugly; make it darkly funny | **404: Human Not Found**, the error message of a missing web page, used for missing people |
+| Countries | Show where the people come from, and all the data together at the end | Two new scenes: origins (CTDC dataset) and everything together |
+| Action | Make people sign something or go do something | The final screen: a promise and four verified actions |
+| Length | A friend said it was too long | The opening went from 11 screens to 5 and scenes were cut to 14–22 seconds. Four scenes were taken out of the running order (the US funnel, US court cases, purposes of exploitation, the news); they are still in the code |
+| Class | Put it online so I can show it in class | Published on GitHub Pages |
+
+## Rules I kept
+
+- **Never invent a number.** Every figure has a source shown on screen. Where a sentence or a
+  calculation is ours (for example, "one flower = 10,000 children"), the screen says so.
+- **Only real people who chose to speak.** A survivor appears only if they spoke publicly under
+  their own name and I approved the entry by hand. No pseudonyms.
+- **Honest about the data.** Every explanation includes what the number *cannot* tell you: detected
+  victims are not all victims, a country with more cases may just be searching harder, the origins
+  data covers only people who were found and helped.
+- **No personal data.** The signature at the end is not saved or sent anywhere; only a count of
+  signatures is kept, on that computer.
+- **Credit every recording.** All sounds come from Pixabay, with credits in
+  [`web/public/sounds/CREDITS.md`](web/public/sounds/CREDITS.md).
+
+## Sources
+
+- **ILO, Walk Free & IOM** — *Global Estimates of Modern Slavery* (2022): the 50 million estimate, children in forced labour
+- **ILO** — *Profits and Poverty* (2024): profits from forced labour
+- **UNODC, through the UN SDG API** (indicator 16.2.2): victims detected by authorities, by country and year
+- **CTDC (IOM, Polaris and others)** — Global Synthetic Dataset v2026: where identified victims come from and where they were exploited
+- **US Department of Justice** press releases (federal cases) and **GDELT** (world news), used in scenes that are currently not in the running order
+- **Survivor testimonies** from news outlets and organisations, each linked in [`data/survivors.json`](data/survivors.json); historical narratives by Olaudah Equiano, Frederick Douglass and Solomon Northup
+
+## How it was made
+
+Built with TypeScript, Vite and the HTML canvas, with sound from the Web Audio API and a data server
+in Hono. The code was written together with **Claude** (an AI by Anthropic), working in Claude Code:
+I directed the idea, the look, the sound and every decision about content, and tested each version;
+Claude wrote the code, checked the sources and proposed options. The full history of changes is in
+the [commits](https://github.com/altmandania-ui/funnel-of-disappearance-data/commits/master).
+
+---
+
+# Technical documentation
 
 Server + JSON API for an awareness piece about human trafficking and people held in
 slavery-like conditions. The visualization is a funnel in which fewer and fewer people stay
@@ -77,18 +191,20 @@ npm run build      # build web/ into web/dist (served by the server under /story
 - **Loud, with deep sub-bass and flicker.** Output goes through a limiter; the news scene changes
   at most twice a second. Post a warning at the entrance.
 
+Running order (`web/src/scenes/index.ts`):
+
 | Scene | What is drawn | Data |
 |---|---|---|
 | 01 Estimated / Detected | White noise, one pixel per N people; a scan line erases all but the detected | `/api/funnel` |
-| 02 Countries × Years | Barcode matrix; countries silent in the headline year light up red | `/api/detected` |
-| 03 Purpose | Four oscilloscope traces, amplitude = victims per purpose | `/api/detected` |
-| 04 USA | A fall through nested squares, area = each stage | `/api/funnel?country=USA` |
-| 05 Federal cases | Seismograph: one line per DOJ release, height = sentence | `/api/cases` |
-| 06 News | Strips of the press's own images; headline matches turn red | `/api/news` |
-| 07 Profit | One pixel per dollar at the real rate per second | `/api/funnel` |
-| 08 Voices | One figure per survivor, built from the bits of their name. Press one: a machine voice reads their quote, and a card shows their story, the type of trafficking and their photo if the source published one | `/api/survivors` |
-| Where they come from (after 02) | Citizenship on the left, country of exploitation on the right; every moving mark is 25 identified victims. Orange marks never left their own country | `/api/origins` |
-| Everything together (before Voices) | The whole field is the global estimate; each thing the piece has shown lights up inside it at the same scale | all routes |
+| 02 Countries × Years | Barcode matrix; countries silent in the headline year light up orange | `/api/detected` |
+| 03 Where they come from | Citizenship on the left, country of exploitation on the right; every moving mark is 25 identified victims. Orange marks never left their own country | `/api/origins` |
+| 04 Profit | One pixel per dollar at the real rate per second | `/api/funnel` |
+| 05 Everything together | The whole field is the global estimate; each thing the piece has shown lights up inside it at the same scale | all routes |
+| 06 Voices | One figure per survivor, built from the bits of their name. Press one: a machine voice reads their quote, and a card shows their story, the type of trafficking and their photo if the source published one | `/api/survivors` |
+
+Not in the running order, but still in `web/src/scenes/` and ready to put back: Purpose (four
+oscilloscope traces, `signal.ts`), USA (a fall through nested squares, `zoom.ts`), Federal cases
+(a seismograph of DOJ releases, `justice.ts`), News (strips of the press's own images, `press.ts`).
 
 ```
 web/src/styles/fonts.css       @font-face for the two typefaces
@@ -101,7 +217,7 @@ web/public/sounds/             the recordings (git-ignored) and CREDITS.md with 
 web/src/audio/speech.ts        machine voice (browser speech synthesis) that reads survivors' quotes
 web/src/scenes/                one file per scene
 web/src/i18n/                  Hebrew and English text, incl. every scene's explanation
-web/src/ui/                    HUD, progress ticks, explanation panel
+web/src/ui/                    opening/closing statements, final action screen, HUD, progress ticks, explanation panel
 ```
 
 ### Public copy on GitHub Pages
