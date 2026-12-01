@@ -3,7 +3,7 @@ import type { Derived } from "../data/derive";
 import type { Dictionary, Explanation } from "../i18n/types";
 import type { Palette } from "./palette";
 
-export type SceneId = "static" | "matrix" | "signal" | "zoom" | "justice" | "press" | "profit" | "voices";
+export type SceneId = "static" | "matrix" | "signal" | "zoom" | "justice" | "press" | "profit" | "voices" | "origin" | "sum";
 
 /** What a scene is handed every frame. */
 export interface Env {

@@ -11,7 +11,7 @@ export function createJusticeScene(): Scene {
 
   return {
     id: "justice",
-    duration: 32,
+    duration: 18,
     enabled: (d) => d.cases.length > 0,
     enter() { shown = 0; },
 

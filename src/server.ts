@@ -112,6 +112,14 @@ app.get("/api/survivors", (c) => {
   });
 });
 
+// ---------------------------------------------------------------- /api/origins
+
+/** Where identified victims come from and where they were exploited: aggregates of the CTDC dataset (data/origins.json). */
+app.get("/api/origins", (c) => {
+  const origins = readData<Record<string, unknown>>("origins");
+  return origins ? c.json({ ...origins, stale: false }) : c.json({ error: "data/origins.json is missing" }, 404);
+});
+
 // ---------------------------------------------------------------- /api/funnel
 
 app.get("/api/funnel", (c) => {

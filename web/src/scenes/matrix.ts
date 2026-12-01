@@ -12,7 +12,7 @@ export function createMatrixScene(): Scene {
 
   return {
     id: "matrix",
-    duration: 30,
+    duration: 16,
     enabled: (d) => d.countries.length > 0,
     enter() { lastColumn = -1; },
 

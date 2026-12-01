@@ -1,4 +1,4 @@
-import type { AgeSplit, ApiSnapshot, Article, DojCase, Survivor, UsStage } from "./types";
+import type { AgeSplit, ApiSnapshot, Article, DojCase, OriginsResponse, Survivor, UsStage } from "./types";
 
 export const PURPOSES = ["forcedLabour", "sexualExploitation", "otherPurposes", "organRemoval"] as const;
 export type PurposeId = (typeof PURPOSES)[number];
@@ -31,6 +31,8 @@ export interface Derived {
   us: UsStage[];
   peoplePerConviction: number | null;
   survivors: Survivor[];
+  /** where identified victims come from (CTDC); null when the file is missing */
+  origins: OriginsResponse | null;
   stale: boolean;
   readAt: Date;
 }
@@ -92,6 +94,7 @@ export function derive(s: ApiSnapshot): Derived {
     peoplePerConviction: ratio ? Math.round(1 / ratio) : null,
     // oldest first: the same sentences, across more than two centuries
     survivors: (s.survivors?.survivors ?? []).filter((v) => v.quote_en).sort((a, b) => (a.source_date ?? "").localeCompare(b.source_date ?? "")),
+    origins: s.origins?.flows?.length ? s.origins : null,
     stale: [s.funnel, s.detected, s.cases, s.news].some((r) => !r || r.stale),
     readAt: s.readAt,
   };

@@ -1,0 +1,559 @@
+{
+ "source": {
+  "name": "Counter-Trafficking Data Collaborative (CTDC), Global Synthetic Dataset v2026",
+  "publisher": "IOM, with Polaris, A21, RecollectiV and OTSH",
+  "url": "https://www.ctdatacollaborative.org/page/global-synthetic-dataset",
+  "file": "ctdc_global_synthetic_data_v2026.csv",
+  "fetched": "2026-12-01"
+ },
+ "method": "Counted rows of the published CSV by `citizenship` and `CountryOfExploitation`. Only rows where both are present are used for origins, destinations and flows. The 18 largest origins and the 18 largest destinations are kept, and flows between them of at least 40 records.",
+ "caveats": [
+  "The records are synthetic: generated from real case records with differential privacy, so that no row is a real person while the statistics are preserved.",
+  "They describe people identified and assisted by CTDC partners between 2002 and 2024, not all victims: a country appears often when a partner works there (IOM in Ukraine and Moldova, the Polaris hotline in the United States).",
+  "Countries are suppressed in most rows to protect people; a missing country does not mean no trafficking."
+ ],
+ "years": [
+  2002,
+  2024
+ ],
+ "records": 268515,
+ "withBoth": 92672,
+ "abroad": 59025,
+ "home": 33647,
+ "origins": [
+  {
+   "iso3": "UKR",
+   "iso2": "UA",
+   "count": 14885
+  },
+  {
+   "iso3": "USA",
+   "iso2": "US",
+   "count": 11174
+  },
+  {
+   "iso3": "MDA",
+   "iso2": "MD",
+   "count": 7624
+  },
+  {
+   "iso3": "MEX",
+   "iso2": "MX",
+   "count": 7292
+  },
+  {
+   "iso3": "NGA",
+   "iso2": "NG",
+   "count": 5622
+  },
+  {
+   "iso3": "PHL",
+   "iso2": "PH",
+   "count": 4852
+  },
+  {
+   "iso3": "VNM",
+   "iso2": "VN",
+   "count": 2832
+  },
+  {
+   "iso3": "KHM",
+   "iso2": "KH",
+   "count": 2710
+  },
+  {
+   "iso3": "IDN",
+   "iso2": "ID",
+   "count": 2699
+  },
+  {
+   "iso3": "BLR",
+   "iso2": "BY",
+   "count": 2654
+  },
+  {
+   "iso3": "MMR",
+   "iso2": "MM",
+   "count": 2279
+  },
+  {
+   "iso3": "BGD",
+   "iso2": "BD",
+   "count": 1775
+  },
+  {
+   "iso3": "BDI",
+   "iso2": "BI",
+   "count": 1755
+  },
+  {
+   "iso3": "ROU",
+   "iso2": "RO",
+   "count": 1641
+  },
+  {
+   "iso3": "UZB",
+   "iso2": "UZ",
+   "count": 1349
+  },
+  {
+   "iso3": "KGZ",
+   "iso2": "KG",
+   "count": 1260
+  },
+  {
+   "iso3": "CHN",
+   "iso2": "CN",
+   "count": 1180
+  },
+  {
+   "iso3": "GTM",
+   "iso2": "GT",
+   "count": 1062
+  }
+ ],
+ "destinations": [
+  {
+   "iso3": "USA",
+   "iso2": "US",
+   "count": 25561
+  },
+  {
+   "iso3": "UKR",
+   "iso2": "UA",
+   "count": 8924
+  },
+  {
+   "iso3": "RUS",
+   "iso2": "RU",
+   "count": 6638
+  },
+  {
+   "iso3": "MDA",
+   "iso2": "MD",
+   "count": 6354
+  },
+  {
+   "iso3": "LBY",
+   "iso2": "LY",
+   "count": 4461
+  },
+  {
+   "iso3": "PHL",
+   "iso2": "PH",
+   "count": 2304
+  },
+  {
+   "iso3": "IDN",
+   "iso2": "ID",
+   "count": 2117
+  },
+  {
+   "iso3": "CHN",
+   "iso2": "CN",
+   "count": 1909
+  },
+  {
+   "iso3": "BGD",
+   "iso2": "BD",
+   "count": 1780
+  },
+  {
+   "iso3": "MYS",
+   "iso2": "MY",
+   "count": 1769
+  },
+  {
+   "iso3": "LBN",
+   "iso2": "LB",
+   "count": 1644
+  },
+  {
+   "iso3": "POL",
+   "iso2": "PL",
+   "count": 1482
+  },
+  {
+   "iso3": "TUR",
+   "iso2": "TR",
+   "count": 1460
+  },
+  {
+   "iso3": "MLI",
+   "iso2": "ML",
+   "count": 1436
+  },
+  {
+   "iso3": "SAU",
+   "iso2": "SA",
+   "count": 1434
+  },
+  {
+   "iso3": "KHM",
+   "iso2": "KH",
+   "count": 1292
+  },
+  {
+   "iso3": "KAZ",
+   "iso2": "KZ",
+   "count": 1062
+  },
+  {
+   "iso3": "BLR",
+   "iso2": "BY",
+   "count": 909
+  }
+ ],
+ "flows": [
+  {
+   "from": "USA",
+   "to": "USA",
+   "count": 10928
+  },
+  {
+   "from": "UKR",
+   "to": "UKR",
+   "count": 7796
+  },
+  {
+   "from": "MEX",
+   "to": "USA",
+   "count": 6877
+  },
+  {
+   "from": "MDA",
+   "to": "MDA",
+   "count": 5675
+  },
+  {
+   "from": "UKR",
+   "to": "RUS",
+   "count": 4071
+  },
+  {
+   "from": "NGA",
+   "to": "LBY",
+   "count": 2492
+  },
+  {
+   "from": "PHL",
+   "to": "PHL",
+   "count": 2020
+  },
+  {
+   "from": "NGA",
+   "to": "MLI",
+   "count": 1229
+  },
+  {
+   "from": "PHL",
+   "to": "USA",
+   "count": 1226
+  },
+  {
+   "from": "BLR",
+   "to": "RUS",
+   "count": 1159
+  },
+  {
+   "from": "VNM",
+   "to": "CHN",
+   "count": 1134
+  },
+  {
+   "from": "UKR",
+   "to": "POL",
+   "count": 1112
+  },
+  {
+   "from": "CHN",
+   "to": "USA",
+   "count": 1027
+  },
+  {
+   "from": "MMR",
+   "to": "BGD",
+   "count": 928
+  },
+  {
+   "from": "MMR",
+   "to": "IDN",
+   "count": 898
+  },
+  {
+   "from": "KHM",
+   "to": "KHM",
+   "count": 881
+  },
+  {
+   "from": "GTM",
+   "to": "USA",
+   "count": 819
+  },
+  {
+   "from": "BDI",
+   "to": "SAU",
+   "count": 749
+  },
+  {
+   "from": "BGD",
+   "to": "BGD",
+   "count": 721
+  },
+  {
+   "from": "KGZ",
+   "to": "RUS",
+   "count": 642
+  },
+  {
+   "from": "MDA",
+   "to": "UKR",
+   "count": 642
+  },
+  {
+   "from": "BLR",
+   "to": "BLR",
+   "count": 632
+  },
+  {
+   "from": "IDN",
+   "to": "MYS",
+   "count": 586
+  },
+  {
+   "from": "IDN",
+   "to": "IDN",
+   "count": 556
+  },
+  {
+   "from": "VNM",
+   "to": "USA",
+   "count": 393
+  },
+  {
+   "from": "KHM",
+   "to": "CHN",
+   "count": 390
+  },
+  {
+   "from": "UKR",
+   "to": "TUR",
+   "count": 384
+  },
+  {
+   "from": "KHM",
+   "to": "IDN",
+   "count": 343
+  },
+  {
+   "from": "UZB",
+   "to": "KAZ",
+   "count": 335
+  },
+  {
+   "from": "KHM",
+   "to": "MYS",
+   "count": 326
+  },
+  {
+   "from": "BGD",
+   "to": "LBY",
+   "count": 284
+  },
+  {
+   "from": "KGZ",
+   "to": "KAZ",
+   "count": 273
+  },
+  {
+   "from": "MDA",
+   "to": "TUR",
+   "count": 260
+  },
+  {
+   "from": "PHL",
+   "to": "MYS",
+   "count": 250
+  },
+  {
+   "from": "NGA",
+   "to": "USA",
+   "count": 214
+  },
+  {
+   "from": "MDA",
+   "to": "RUS",
+   "count": 183
+  },
+  {
+   "from": "IDN",
+   "to": "SAU",
+   "count": 178
+  },
+  {
+   "from": "VNM",
+   "to": "KHM",
+   "count": 173
+  },
+  {
+   "from": "UKR",
+   "to": "USA",
+   "count": 163
+  },
+  {
+   "from": "UZB",
+   "to": "RUS",
+   "count": 149
+  },
+  {
+   "from": "NGA",
+   "to": "LBN",
+   "count": 143
+  },
+  {
+   "from": "IDN",
+   "to": "USA",
+   "count": 136
+  },
+  {
+   "from": "UKR",
+   "to": "MDA",
+   "count": 136
+  },
+  {
+   "from": "KGZ",
+   "to": "TUR",
+   "count": 123
+  },
+  {
+   "from": "ROU",
+   "to": "USA",
+   "count": 116
+  },
+  {
+   "from": "BLR",
+   "to": "POL",
+   "count": 113
+  },
+  {
+   "from": "PHL",
+   "to": "SAU",
+   "count": 112
+  },
+  {
+   "from": "BGD",
+   "to": "MYS",
+   "count": 111
+  },
+  {
+   "from": "VNM",
+   "to": "MYS",
+   "count": 108
+  },
+  {
+   "from": "IDN",
+   "to": "CHN",
+   "count": 107
+  },
+  {
+   "from": "BLR",
+   "to": "TUR",
+   "count": 107
+  },
+  {
+   "from": "PHL",
+   "to": "LBN",
+   "count": 97
+  },
+  {
+   "from": "UZB",
+   "to": "TUR",
+   "count": 97
+  },
+  {
+   "from": "NGA",
+   "to": "RUS",
+   "count": 90
+  },
+  {
+   "from": "BGD",
+   "to": "USA",
+   "count": 88
+  },
+  {
+   "from": "BGD",
+   "to": "SAU",
+   "count": 86
+  },
+  {
+   "from": "BGD",
+   "to": "LBN",
+   "count": 73
+  },
+  {
+   "from": "UZB",
+   "to": "UKR",
+   "count": 69
+  },
+  {
+   "from": "PHL",
+   "to": "UKR",
+   "count": 67
+  },
+  {
+   "from": "IDN",
+   "to": "MDA",
+   "count": 58
+  },
+  {
+   "from": "MDA",
+   "to": "USA",
+   "count": 56
+  },
+  {
+   "from": "UKR",
+   "to": "KAZ",
+   "count": 55
+  },
+  {
+   "from": "UZB",
+   "to": "USA",
+   "count": 55
+  },
+  {
+   "from": "VNM",
+   "to": "UKR",
+   "count": 49
+  },
+  {
+   "from": "VNM",
+   "to": "RUS",
+   "count": 48
+  },
+  {
+   "from": "KHM",
+   "to": "USA",
+   "count": 47
+  },
+  {
+   "from": "BLR",
+   "to": "UKR",
+   "count": 45
+  },
+  {
+   "from": "IDN",
+   "to": "PHL",
+   "count": 42
+  },
+  {
+   "from": "PHL",
+   "to": "IDN",
+   "count": 41
+  },
+  {
+   "from": "KHM",
+   "to": "MDA",
+   "count": 41
+  }
+ ]
+}

@@ -2,6 +2,7 @@ import type { Derived, PurposeId } from "../data/derive";
 import type { UsStage } from "../data/types";
 import type { SceneId } from "../engine/scene";
 import type { ColorName } from "../engine/palette";
+import type { SumItemId } from "../scenes/sum";
 
 export type Lang = "he" | "en";
 
@@ -16,12 +17,14 @@ export interface PrologueSlide {
   /** the figure keeps counting up, one per second, for as long as the viewer stays on the slide */
   tick?: boolean;
   /**
-   * children playing under this slide: "near" starts clear and is swallowed while the slide is up,
+   * children playing under this slide: "near" is clear and in front until the flood ends and cuts it off,
    * "far" is what is left of it, behind a wall. Absent = silence where they were.
    */
   children?: "near" | "far";
-  /** floods the screen behind the text with this many marks (e.g. one per classroom of children) */
+  /** floods the screen behind the text with this many flowers made of 0 and 1 (the slide says how many children each one is) */
   field?: number;
+  /** how many flowers would fill the whole screen; a smaller `field` then fills only its share of it */
+  fieldOf?: number;
 }
 
 /** What this viewer did during their visit, for the closing account. */
@@ -68,10 +71,14 @@ export interface Dictionary {
   epilogue(d: Derived, v: Visit): PrologueSlide[];
   /** Asked when the viewer tries to leave the Voices scene with people still unheard. */
   gate: { title(left: number): string; text: string; stay: string; leave: string };
+  /** The last screen: a promise to sign, and real places to go from here (data/actions.ts). */
+  act: { enter: string; title: string; promises: string[]; name: string; sign: string; signed(name: string): string; note: string; count(n: number): string; actionsTitle: string; done: string };
   /** The card under the figures in the Voices scene. */
   voice: { hint: string; typeSex: string; typeLabor: string; typeSlavery: string; machine: string; replay: string };
   /** Scene names, shown in the corner of the artwork and above each explanation. */
   sceneName: Record<SceneId, string>;
+  /** The key drawn inside the last image: the field, and each thing lit inside it. */
+  sum: { field(estimated: number): string; item(id: SumItemId, count: number, lessThanOne: boolean): string };
   /** Names of the US funnel stages, drawn on the canvas. */
   usStage: Record<string, string>;
   /** The small readouts in the corner of the artwork. */
@@ -84,6 +91,8 @@ export interface Dictionary {
     justice(x: { count: number; total: number; date: string; stage: string | null }): string;
     press(x: { articles: number; headline: number; caption: string }): string;
     profit(x: { dollarsPerPixel: number; dollars: number; share: number }): string;
+    origin(x: { unit: number; moving: number; home: number }): string;
+    sum(x: { unit: number; cells: number }): string;
   };
   scenes: {
     static(d: Derived, x: { pixelUnit: number }): Explanation;
@@ -94,5 +103,7 @@ export interface Dictionary {
     press(d: Derived): Explanation;
     profit(d: Derived, x: { dollarsPerPixel: number; perSecond: number; secondsToFill: number }): Explanation;
     voices(d: Derived): Explanation;
+    origin(d: Derived, x: { unit: number }): Explanation;
+    sum(d: Derived): Explanation;
   };
 }

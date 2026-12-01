@@ -15,7 +15,7 @@ export function createStaticScene(): Scene {
 
   return {
     id: "static",
-    duration: 36,
+    duration: 20,
 
     enter({ ctx, width, height, data }) {
       // one pixel = `pixelUnit` people: the smallest round unit that keeps the field under 60% of the screen

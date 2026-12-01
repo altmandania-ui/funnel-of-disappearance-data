@@ -11,6 +11,7 @@ const ROUTES = {
   cases: "/api/cases?limit=2000",
   news: "/api/news?hours=24&limit=300",
   survivors: "/api/survivors",
+  origins: "/api/origins",
 } as const;
 
 async function getJSON<T>(path: string): Promise<T | null> {

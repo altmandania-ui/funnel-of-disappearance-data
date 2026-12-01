@@ -55,7 +55,22 @@ export interface Survivor {
 }
 export interface SurvivorsResponse { survivors: Survivor[] }
 
+export interface PlaceCount { iso3: string; iso2: string; count: number }
+/** Aggregates of the CTDC Global Synthetic Dataset: citizenship and country of exploitation of identified victims. */
+export interface OriginsResponse {
+  years: [number, number];
+  records: number;
+  /** records where both the citizenship and the country of exploitation are published */
+  withBoth: number;
+  abroad: number;
+  home: number;
+  origins: PlaceCount[];
+  destinations: PlaceCount[];
+  flows: { from: string; to: string; count: number }[];
+}
+
 export interface ApiSnapshot {
+  origins: OriginsResponse | null;
   funnel: FunnelResponse | null;
   us: UsFunnelResponse | null;
   detected: DetectedResponse | null;

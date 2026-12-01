@@ -6,13 +6,14 @@ const n = (v: number | null) => (v == null ? "—" : new Intl.NumberFormat("en-U
 const PURPOSE = { forcedLabour: "forced labour, servitude and slavery", sexualExploitation: "sexual exploitation", otherPurposes: "other purposes", organRemoval: "organ removal" };
 const US_STAGE: Record<string, string> = { estimated: "people in modern slavery (estimate)", reported: "potential victims reported to the hotline", investigated: "federal investigations", prosecuted: "federal prosecutions", convicted: "traffickers convicted" };
 
-const CLASS_SIZE = 30;
+/** One flower on the screens about children stands for this many children. */
+const PER_FLOWER = 10000;
 export const en: Dictionary = {
   lang: "en",
   accent: "orange",
   dir: "ltr",
   ui: {
-    title: "THE FUNNEL OF DISAPPEARANCE",
+    title: "404: HUMAN NOT FOUND",
     subtitle: "a live data installation on human trafficking",
     enter: "Enter · with sound",
     warning: "Contains loud sound, deep bass and flickering images",
@@ -36,21 +37,15 @@ export const en: Dictionary = {
     const today = new Date();
     const perDay = Math.round(ILO.increaseSince2016 / (5 * 365.25) / 100) * 100;
     const unseen = d.detected ? Math.round(d.estimated / d.detected) - 1 : 0;
-    const classrooms = Math.round(ILO.childrenInForcedLabour / CLASS_SIZE);
+    const flowers = Math.round(ILO.childrenInForcedLabour / PER_FLOWER);
     const countingDays = d.estimated / 86400, years = Math.floor(countingDays / 365.25), months = Math.round((countingDays - years * 365.25) / 30.44);
     const oldest = d.survivors.find((s) => s.trafficking_type === "slavery" && s.source_date);
     const oldestYear = oldest ? Number(oldest.source_date!.slice(0, 4)) : null;
     const slides: (PrologueSlide | null)[] = [
       { text: "What you are about to see is not a story and not history.", after: "It is happening to real people, now, while you read these words. You cannot skip it." },
       { lead: `Today, ${today.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}. Not once upon a time, not in the history books`, figure: n(d.estimated), text: "people belong to someone else.", after: "They are worked, sold and married by force. They cannot leave.", source: ilo },
-      { lead: "Let us try to count them. One person every second", figure: "1", tick: true, text: "Without stopping. Without sleeping.", after: `We will finish in ${n(years)} year${years === 1 ? "" : "s"} and ${n(months)} months. Will you stay to count?`, source: `our arithmetic: ${n(d.estimated)} seconds` },
-      oldestYear ? { lead: `In ${oldestYear}, ${oldest!.name}, a man who was kidnapped and sold, published his story`, figure: n(today.getFullYear() - oldestYear), text: "years have passed.", after: "It did not end. It is happening in almost every country in the world. Now.", source: `${oldest!.source_publisher}, ${oldestYear} · ${ilo}` } : null,
       { lead: "And it is not shrinking", figure: `+${n(ILO.increaseSince2016)}`, text: "were added in just five years.", after: `On average, about ${n(perDay)} more people every day. Today too.`, source: `${ilo} · daily average is computed: 10 million over five years` },
-      { lead: "Now think of a child you know", figure: n(ILO.childrenInForcedLabour), text: "children are in forced labour.", after: `Every dot flooding this screen is a whole classroom: ${n(CLASS_SIZE)} children. ${n(classrooms)} classrooms.`, source: `${ilo} · the classrooms are our arithmetic: ${n(ILO.childrenInForcedLabour)} divided by ${n(CLASS_SIZE)}`, field: classrooms, children: "near" },
-      { lead: "And more than half of those children", figure: `${n(Math.round(ILO.childrenInForcedLabour / 2))}+`, text: "are sold for sex.", after: "Children. Someone sells them. Someone pays. Tonight, again.", source: `${ilo}: "More than half of these are in commercial sexual exploitation" · the last sentence is ours`, field: Math.round(classrooms / 2), children: "far" },
-      d.age ? { lead: `And how many children did anyone find, in all of ${d.age.year}?`, figure: n(d.age.children), text: `children were identified by authorities, in ${n(d.age.countries)} countries.`, after: `For every child found, about ${n(Math.round(ILO.childrenInForcedLabour / d.age.children))} nobody is looking for. One in three identified victims is a child.`, source: "UN SDG 16.2.2 (UNODC) · the ratio compares the ILO global estimate with detections in countries reporting by age: an order of magnitude, not a rate" } : null,
-      { lead: "It is not happening somewhere else", figure: `${ILO.forcedLabourInRicherCountriesPct}%`, text: "of forced labour is in high-income and upper-middle-income countries.", after: "In clothes, in food, in phones. Perhaps in yours.", source: `${ilo} · the last sentence is ours, not a statistic` },
-      { lead: "And it goes on, because it pays", figure: `$${n(d.profitPerYear)}`, text: "in profit from forced labour, every year.", after: "The counter above shows what has been made since you walked in. It will not stop.", source: "ILO — Profits and Poverty, 2024" },
+      { lead: "Now think of a child you know", figure: n(ILO.childrenInForcedLabour), text: "children are in forced labour.", after: "More than half of them are sold for sex.", source: `${ilo} · every flower is ${n(PER_FLOWER)} children`, field: flowers, fieldOf: flowers, children: "near" },
       d.detected ? { lead: `And of all of them, in ${d.year}`, figure: n(d.detected), text: "were identified by authorities.", after: `For every person found, ${n(unseen)} nobody saw. Now watch them disappear.`, source: "UN SDG 16.2.2 (UNODC) · the ratio compares a global estimate with detections in reporting countries: an order of magnitude, not a rate" } : null,
     ];
     return slides.filter((s): s is PrologueSlide => s !== null);
@@ -67,6 +62,18 @@ export const en: Dictionary = {
     return slides.filter((s): s is PrologueSlide => s !== null);
   },
   gate: { title: (left) => left === 1 ? "One person is still waiting for you to listen." : `${n(left)} people are still waiting for you to listen.`, text: "They got out alive and chose to speak, under their own names. If you go on now, they disappear unheard.", stay: "Stay and listen", leave: "Leave them" },
+  act: {
+    enter: "And now what?",
+    title: "Now you know. What will you do with it?",
+    promises: ["I will not say “it doesn’t happen here”.", "I will tell at least one person what I saw here today.", "If I see something that looks wrong, I will not look away. I will report it."],
+    name: "Your name",
+    sign: "I sign",
+    signed: (name) => `${name}. It is in your name now.`,
+    note: "This is not a petition. It is your promise. Your name is not stored or sent anywhere",
+    count: (c) => c === 1 ? "1 person has already signed on this screen" : `${n(c)} people have already signed on this screen`,
+    actionsTitle: "And now something real. Scan with your phone.",
+    done: "Done",
+  },
   voice: { hint: "Press a figure to hear them. Whoever is not heard disappears.", typeSex: "Trafficked for sexual exploitation", typeLabor: "Trafficked for forced labour", typeSlavery: "Enslaved", machine: "A machine voice reads their words, verbatim", replay: "Play again" },
   sceneName: {
     static: "Estimated / detected",
@@ -76,7 +83,12 @@ export const en: Dictionary = {
     justice: "US federal cases",
     press: "News · last 24 hours",
     profit: "Profit, in real time",
-    voices: "Voices",
+    voices: "Voices",    origin: "Where they come from",
+    sum: "Everything together",
+  },
+  sum: {
+    field: (e) => `The whole field: ${n(e)} people in modern slavery (estimate)`,
+    item: (id, count, less) => `${({ children: "Children in forced labour", records: "Everyone on record in the CTDC dataset, in 23 years", detected: "Victims identified in one year", cases: "US federal cases", articles: "Articles in the last 24 hours", voices: "The people who speak here" })[id]} · ${n(count)}${less ? " · less than one square" : ""}`,
   },
   usStage: { estimated: "estimated", reported: "reported", investigated: "investigated", prosecuted: "prosecuted", convicted: "convicted" },
   hud: {
@@ -88,6 +100,8 @@ export const en: Dictionary = {
     justice: ({ count, total, date, stage }) => `releases ${n(count)} / ${n(total)}\n${date}` + (stage ? ` · ${stage}` : ""),
     press: ({ articles, headline, caption }) => `articles ${n(articles)}\nin headline ${n(headline)}\n${caption}`,
     profit: ({ dollarsPerPixel, dollars, share }) => `1 px = $${n(dollarsPerPixel)}\n$${n(dollars)}\nscreen ${(share * 100).toFixed(1)}% full`,
+    origin: ({ unit, moving }) => `one mark = ${n(unit)} people\non the way: ${n(moving)}`,
+    sum: ({ unit, cells }) => `one square = ${n(unit)} people\n${n(cells)} squares`,
   },
   scenes: {
     static: (d, { pixelUnit }) => ({
@@ -181,6 +195,32 @@ export const en: Dictionary = {
       figures: [{ value: n(d.survivors.length), label: "survivors speaking under their own name" }],
       caveat: "Only entries approved by hand are shown.",
       source: `${n(new Set(d.survivors.map((s) => s.source_publisher)).size)} news outlets and organisations; each source link is kept in data/survivors.json`,
+    }),
+    origin: (d, { unit }) => {
+      const o = d.origins!, pct = (x: number) => `${Math.round((x / o.withBoth) * 100)}%`;
+      return {
+        title: "Where they come from, and where to",
+        body: [
+          `On the left: the countries the identified victims are citizens of. On the right: the countries where they were exploited. Every moving mark is ${n(unit)} people on their way from one to the other, and the stream does not stop.`,
+          `White marks crossed a border. Orange marks never left: ${pct(o.home)} of the people on record were exploited in their own country. It does not only happen “over there”.`,
+        ],
+        legend: [{ color: "signal", label: "exploited in another country" }, { color: "alert", label: "exploited at home" }],
+        figures: [{ value: n(o.records), label: `records, ${o.years[0]}–${o.years[1]}` }, { value: pct(o.abroad), label: "exploited abroad" }, { value: pct(o.home), label: "exploited at home" }],
+        caveat: `The dataset only holds people who were identified and assisted by a partner organisation, so a country shows up often where a partner works (IOM in Ukraine and Moldova, the Polaris hotline in the US). The records are synthetic: they keep the statistics, but no row is a real person. Countries are hidden in most records; the percentages come from the ${n(o.withBoth)} records where both are known.`,
+        source: "CTDC — Global Synthetic Dataset v2026 (IOM, Polaris, A21, RecollectiV, OTSH)",
+      };
+    },
+    sum: (d) => ({
+      title: "Everything together, on one scale",
+      body: [
+        `The whole grey field is the global estimate: ${n(d.estimated)} people. Every square is the same number of people.`,
+        "Inside it, one after another and on that same scale, everything you have seen lights up: the children, everyone on record anywhere, those identified in one year, the cases, today's articles, and the people who speak here.",
+        "What stays grey is everyone nobody has counted.",
+      ],
+      legend: [{ color: "muted", label: "the global estimate" }, { color: "signal", label: "children in forced labour" }, { color: "alert", label: `identified in ${d.year}` }],
+      figures: [{ value: n(d.estimated), label: "the estimate" }, { value: n(d.detected), label: `identified in ${d.year}` }, { value: n(d.survivors.length), label: "speak here" }],
+      caveat: "The numbers come from different sources and years and do not add up: the children are part of the estimate, and cases and articles are not people. They are shown together only to compare size.",
+      source: "ILO / Walk Free / IOM (2022); UN SDG 16.2.2 (UNODC); CTDC; US DOJ; GDELT",
     }),
   },
 };

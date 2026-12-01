@@ -11,7 +11,7 @@ export function createZoomScene(): Scene {
 
   return {
     id: "zoom",
-    duration: 30,
+    duration: 18,
     enabled: (d) => d.us.length > 1,
     enter() { landed = false; },
 

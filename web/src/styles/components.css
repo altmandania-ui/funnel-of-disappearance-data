@@ -290,3 +290,30 @@
 .c-gate__text { margin: 0 0 var(--space-8); font-size: var(--text-lg); font-weight: 300; line-height: var(--leading-body); }
 .c-gate__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
 .c-gate__actions .c-button { padding: 0 var(--space-8); }
+
+/* ---- Act: the last screen. A promise to sign, and real places to go from here ---- */
+.c-act { position: fixed; inset: 0; z-index: var(--z-title); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-content: center; gap: var(--space-14); padding: var(--space-14) 8vw; overflow-y: auto; background: var(--color-void); font-family: var(--font-sans); animation: c-prologue-in var(--duration-slow) var(--ease-out); }
+.c-act[hidden] { display: none; }
+.c-act__title { margin: 0 0 var(--space-8); font-size: var(--text-display); font-weight: 500; line-height: var(--leading-tight); text-wrap: balance; }
+.c-act__promises { margin: 0 0 var(--space-8); padding: 0; list-style: none; counter-reset: promise; font-size: var(--text-lg); font-weight: 300; line-height: var(--leading-body); }
+.c-act__promises li { counter-increment: promise; padding: var(--space-3) 0; border-top: var(--border-hair) solid var(--color-line); }
+.c-act__promises li::before { content: "0" counter(promise); margin-inline-end: var(--space-4); font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-alert); }
+.c-act__form { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.c-act__form .c-button { padding: 0 var(--space-8); }
+.c-act__name { flex: 1 1 12em; height: var(--size-control-large); padding: 0 var(--space-4); border: 0; border-bottom: var(--border-accent) solid var(--color-alert); background: none; color: var(--color-text); font: 500 var(--text-lg) var(--font-sans); outline: none; }
+.c-act__name::placeholder { color: var(--color-text-faint); font-weight: 300; }
+.c-act__name:focus { background: var(--color-alert-wash); }
+.c-act__bits { margin: 0; font-family: var(--font-mono); font-size: var(--text-sm); line-height: var(--leading-body); letter-spacing: 0.06em; color: var(--color-alert); overflow-wrap: anywhere; }
+.c-act__signed { margin: var(--space-3) 0 0; font-size: var(--text-xl); font-weight: 500; }
+.c-act__note { margin: var(--space-5) 0 0; font-family: var(--font-mono); font-size: var(--text-xs); line-height: var(--leading-body); color: var(--color-text-faint); }
+.c-act__heading { margin: 0 0 var(--space-5); font-family: var(--font-mono); font-size: var(--text-xs); font-weight: 400; letter-spacing: var(--tracking-wide); color: var(--color-alert); }
+.c-act__list { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--space-5); }
+.c-act__item { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: var(--space-5); align-items: center; }
+.c-act__code { display: block; background: var(--color-signal); line-height: 0; }
+.c-act__code svg { display: block; width: 100%; height: auto; }
+.c-act__item-title { margin: 0; font-size: var(--text-md); font-weight: 500; }
+.c-act__item-text { margin: var(--space-1) 0 0; font-size: var(--text-sm); font-weight: 300; line-height: var(--leading-body); color: var(--color-text-dim); }
+.c-act__item-link { margin: var(--space-1) 0 0; font-family: var(--font-mono); font-size: var(--text-2xs); color: var(--color-text-faint); overflow-wrap: anywhere; }
+[dir="rtl"] .c-act__item-link, [dir="rtl"] .c-act__bits { text-align: right; }
+.c-act__done { grid-column: 1 / -1; justify-self: start; padding: 0 var(--space-8); }
+@media (max-width: 900px) { .c-act { grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--space-8); padding: var(--space-8) var(--space-6); } }

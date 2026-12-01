@@ -21,6 +21,7 @@ fetch detected  "/api/detected"
 fetch cases     "/api/cases?limit=2000"
 fetch news      "/api/news?hours=24&limit=300"
 fetch survivors "/api/survivors"
+fetch origins   "/api/origins"
 date -u +"%Y-%m-%dT%H:%M:%SZ" > "$OUT/snapshot.txt"
 
 npx vite build web --mode pages

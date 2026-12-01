@@ -1,4 +1,4 @@
-# Funnel of Disappearance — data layer
+# 404: Human Not Found (404: אדם לא נמצא) — data layer and installation
 
 Server + JSON API for an awareness piece about human trafficking and people held in
 slavery-like conditions. The visualization is a funnel in which fewer and fewer people stay
@@ -87,6 +87,8 @@ npm run build      # build web/ into web/dist (served by the server under /story
 | 06 News | Strips of the press's own images; headline matches turn red | `/api/news` |
 | 07 Profit | One pixel per dollar at the real rate per second | `/api/funnel` |
 | 08 Voices | One figure per survivor, built from the bits of their name. Press one: a machine voice reads their quote, and a card shows their story, the type of trafficking and their photo if the source published one | `/api/survivors` |
+| Where they come from (after 02) | Citizenship on the left, country of exploitation on the right; every moving mark is 25 identified victims. Orange marks never left their own country | `/api/origins` |
+| Everything together (before Voices) | The whole field is the global estimate; each thing the piece has shown lights up inside it at the same scale | all routes |
 
 ```
 web/src/styles/fonts.css       @font-face for the two typefaces
@@ -94,7 +96,7 @@ web/src/styles/tokens.css      design tokens (color, type, space, motion) — th
 web/src/styles/components.css  UI components (button, bar, HUD, panel, title), BEM, tokens only
 web/src/data/                  API client, response types, derived numbers
 web/src/engine/                stage (canvas), timeline, palette, scene contract
-web/src/audio/engine.ts        sound: recorded beds (a drone for the opening, AM radio static under the scenes) plus synthesized sub-bass and hits
+web/src/audio/engine.ts        sound: a synthesized drone for the opening, recorded AM radio static under the scenes, a schoolyard recording, synthesized sub-bass and hits
 web/public/sounds/             the recordings (git-ignored) and CREDITS.md with where each one comes from
 web/src/audio/speech.ts        machine voice (browser speech synthesis) that reads survivors' quotes
 web/src/scenes/                one file per scene
@@ -129,6 +131,7 @@ and a top-level `stale` boolean.
 | `GET /api/news/timeline` | 3-month daily volume curve |
 | `GET /api/funnel?country=USA` | Curated static US funnel (`data/us_funnel.json`) with computed ratios and per-stage years |
 | `GET /api/survivors` | Public survivor stories (`data/survivors.json`) — only entries approved by hand (`needs_review: false`) |
+| `GET /api/origins` | Where identified victims come from and where they were exploited: aggregates of the CTDC Global Synthetic Dataset v2026 (`data/origins.json`, with its method and caveats inside) |
 | `GET /api/health` | Last success / last error / stale per source |
 | `GET /api/countries` | The M49 → ISO3 → name mapping table |
 | `GET /` | Debug page: funnel numbers, 20 latest cases, 30 latest news items with thumbnails, health. Reloads every 60 s |

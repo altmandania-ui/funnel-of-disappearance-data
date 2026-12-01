@@ -9,7 +9,7 @@ import type { Scene } from "../engine/scene";
 export function createSignalScene(): Scene {
   return {
     id: "signal",
-    duration: 24,
+    duration: 14,
     enabled: (d) => PURPOSES.some((id) => d.purposes[id] > 0),
     enter() {},
 

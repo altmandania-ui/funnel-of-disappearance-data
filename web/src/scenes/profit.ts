@@ -12,7 +12,7 @@ export function createProfitScene(): Scene {
 
   return {
     id: "profit",
-    duration: 40,
+    duration: 22,
 
     enter({ ctx, width, height, palette }) {
       image = ctx.createImageData(width, height);

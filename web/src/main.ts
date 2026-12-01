@@ -14,6 +14,7 @@ import { dictionary, initialLang } from "./i18n";
 import type { Survivor } from "./data/types";
 import type { Lang } from "./i18n/types";
 import { createScenes } from "./scenes";
+import { Act } from "./ui/act";
 import { byId } from "./ui/dom";
 import { Hud } from "./ui/hud";
 import { ExplainPanel } from "./ui/panel";
@@ -45,7 +46,9 @@ const heard = new Set<string>();   // the voices this viewer listened to
 let enteredAt = 0;                 // when this viewer walked in
 const perSecond = () => (data ? data.profitPerYear / (365.25 * 86400) : 0);
 const prologueLabels = () => ({ next: dict.ui.prologueNext, begin: dict.ui.prologueBegin, skip: dict.ui.prologueSkip });
-if (params.get("auto") === "1") prologue.autoSeconds = 9;
+const act = new Act(audio);
+act.setContent(dict);
+if (params.get("auto") === "1") { prologue.autoSeconds = 9; act.autoSeconds = 30; }
 const ticks = new Ticks((i, fraction) => timeline.seek(i, fraction));
 const timeline = new Timeline(createScenes({ voice: (v) => { voice = v; if (v) heard.add(v.id); narrator.stop(); renderVoice(); speak(); } }), stage, audio, palette, dict, {
   onScene: () => renderScene(),
@@ -102,8 +105,9 @@ function closing() {
   if (!data) return void timeline.go(0);
   const seconds = (performance.now() - enteredAt) / 1000;
   voiceCard.hide();
-  prologue.setContent(dict.epilogue(data, { seconds, dollars: perSecond() * seconds, heard: heard.size, voices: data.survivors.length }), { ...prologueLabels(), begin: dict.ui.again });
-  prologue.start(() => { audio.setBed("none"); byId("meter").hidden = true; byId("title").classList.remove("c-title--hidden"); }); // back to the entrance for the next viewer
+  prologue.setContent(dict.epilogue(data, { seconds, dollars: perSecond() * seconds, heard: heard.size, voices: data.survivors.length }), { ...prologueLabels(), begin: dict.act.enter });
+  // after the account: something to do with it; then back to the entrance for the next viewer
+  prologue.start(() => { act.setContent(dict); act.start(() => { audio.setBed("none"); byId("meter").hidden = true; byId("title").classList.remove("c-title--hidden"); }); });
 }
 setInterval(() => {
   byId("meter-clock").textContent = new Date().toLocaleTimeString("en-GB"); // the real time, now: this is the present
@@ -162,10 +166,10 @@ byId("back").addEventListener("click", () => timeline.nudge(-10));
 byId("prev").addEventListener("click", () => timeline.prev());
 byId("next").addEventListener("click", advance);
 document.querySelectorAll<HTMLElement>("[data-lang]").forEach((el) =>
-  el.addEventListener("click", () => { dict = dictionary(el.dataset.lang as Lang); timeline.dict = dict; renderChrome(); }),
+  el.addEventListener("click", () => { dict = dictionary(el.dataset.lang as Lang); timeline.dict = dict; act.setContent(dict); renderChrome(); }),
 );
 addEventListener("keydown", (e) => {
-  if (!byId("gate").hidden) return; // the choice has to be made with the buttons
+  if (!byId("gate").hidden || act.active) return; // the choice has to be made with the buttons; a name has to be typed
   if (prologue.active) {
     if (e.key === "Enter" || e.key === " " || e.key === (dict.dir === "rtl" ? "ArrowLeft" : "ArrowRight")) { e.preventDefault(); prologue.next(); }
     else if (e.key === (dict.dir === "rtl" ? "ArrowRight" : "ArrowLeft")) prologue.back();
@@ -179,6 +183,8 @@ addEventListener("keydown", (e) => {
   else if (e.key === "i") setExplanation(!explanationShown);
   else if (e.key === "s") byId("sound").click();
 });
+
+if (params.has("debug")) Object.assign(window, { audio, act }); // lets the mix be measured from the console
 
 // ---- go
 // the canvas can only draw with fonts that have finished loading

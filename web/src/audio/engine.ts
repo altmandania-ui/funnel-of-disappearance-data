@@ -1,14 +1,17 @@
 /**
  * The sound of the piece.
  *
- * Two recorded beds carry it (web/public/sounds, credits in CREDITS.md there):
- *  - "opening": a deep drone, under the opening facts and the closing account
- *  - "static":  AM radio static, under every scene; its loudness follows the data
+ * Two beds carry it:
+ *  - "opening": a deep drone under the opening facts and the closing account. It is synthesized, not a
+ *               recording, so it has no loop point and no swell: it holds, and never comes round again
+ *  - "static":  a recording of AM radio static (web/public/sounds, credits in CREDITS.md there), under
+ *               every scene; its loudness follows the data
  * On top of the beds, driven by the same numbers as the image:
  *  - sub:    a synthesized sub-bass drone with a tritone inside it (felt more than heard)
  *  - tone:   a quiet low cluster a semitone apart, far in the background
  *  - impact: a recorded cinematic hit plus a synthesized sub drop
- *  - children: a recording of children playing, used once, in the opening, and then taken away
+ *  - children: a recording of a schoolyard at break, used once, in the opening, in front of everything
+ *              else, and then cut off
  * Everything runs into a dark reverb and a limiter, so it can be played loud.
  *
  * If a recording is missing (the files are not in git), that part falls back to synthesis:
@@ -19,9 +22,11 @@
  */
 
 export type Bed = "opening" | "static" | "none";
-type SampleName = "opening" | "static" | "impact" | "children";
+type SampleName = "static" | "impact" | "children";
 
-const SAMPLES: SampleName[] = ["opening", "static", "impact", "children"];
+const SAMPLES: SampleName[] = ["static", "impact", "children"];
+/** The schoolyard recording fades in and out at its ends: play and loop only the full part between (seconds). */
+const CHILDREN_FROM = 1.5, CHILDREN_TAIL = 5;
 /** Every recording is brought to this loudness before its own mix level is applied. */
 const TARGET_RMS = 0.16;
 /** The static never fully stops while a scene is on: silence here is an empty channel. */
@@ -31,12 +36,17 @@ export class AudioEngine {
   enabled = false;
   private ac: AudioContext | null = null;
   private master!: GainNode;
+  private clean!: GainNode; // a second way out that bypasses the limiter
   private bus!: GainNode;
   private buffers: Partial<Record<SampleName, AudioBuffer>> = {};
   /** Per-recording gain that brings each file to the same loudness (they arrive at very different levels). */
   private trim: Partial<Record<SampleName, number>> = {};
   private bed: Bed = "none";
-  private openingGain!: GainNode;
+  private droneGain!: GainNode;
+  private droneLevel = 1;
+  private childrenSource: AudioBufferSourceNode | null = null;
+  private childrenTap!: AnalyserNode;
+  private masterTap!: AnalyserNode;
   private staticGain!: GainNode;
   private childrenGain!: GainNode;
   private childrenFilter!: BiquadFilterNode;
@@ -58,14 +68,17 @@ export class AudioEngine {
 
   setEnabled(on: boolean) {
     this.enabled = on && !!this.ac;
-    if (this.ac) this.master.gain.setTargetAtTime(on ? 0.9 : 0, this.ac.currentTime, 0.05);
+    if (!this.ac) return;
+    this.master.gain.setTargetAtTime(on ? 0.9 : 0, this.ac.currentTime, 0.05);
+    this.clean.gain.setTargetAtTime(on ? 0.9 : 0, this.ac.currentTime, 0.05);
   }
 
   /** Which recorded bed is playing: the drone (opening / closing), the static (scenes), or neither. */
-  setBed(bed: Bed) {
+  setBed(bed: Bed, level = 1) {
     this.bed = bed;
+    this.droneLevel = level;
     if (!this.ac) return;
-    this.openingGain.gain.setTargetAtTime(bed === "opening" ? 0.75 : 0, this.ac.currentTime, 0.6);
+    this.droneGain.gain.setTargetAtTime(bed === "opening" ? 0.5 * clamp(level, 0, 1) : 0, this.ac.currentTime, 0.6);
     this.applyStatic();
   }
 
@@ -100,11 +113,23 @@ export class AudioEngine {
    * 0 is as if heard through a wall. There is no synthesized fallback: without the file it is silent.
    */
   children(presence: number, clarity = 1, seconds = 0.5) {
+    const was = this.childrenWant.presence;
     this.childrenWant = { presence: clamp(presence, 0, 1), clarity: clamp(clarity, 0, 1) };
     if (!this.ac) return;
     const t = this.ac.currentTime, k = Math.max(0.02, seconds / 3);
-    this.childrenGain.gain.setTargetAtTime(this.buffers.children ? this.childrenWant.presence * 0.85 : 0, t, k);
+    if (this.childrenWant.presence > 0 && (was === 0 || !this.childrenSource)) this.startChildren();
+    this.childrenGain.gain.setTargetAtTime(this.buffers.children ? this.childrenWant.presence * 1.3 : 0, t, k);
     this.childrenFilter.frequency.setTargetAtTime(220 * Math.pow(40, this.childrenWant.clarity), t, k); // 220 Hz .. 8.8 kHz
+  }
+
+  /** Loudness right now (RMS, 0..1) of the children alone and of everything together: for checking the mix. */
+  levels() {
+    const rms = (tap: AnalyserNode) => {
+      const data = new Float32Array(tap.fftSize);
+      tap.getFloatTimeDomainData(data);
+      return Math.sqrt(data.reduce((sum, x) => sum + x * x, 0) / data.length);
+    };
+    return this.ac ? { children: rms(this.childrenTap), all: rms(this.masterTap) } : { children: 0, all: 0 };
   }
 
   /** Let the synthesized layers fall away. The bed (drone or static floor) stays. */
@@ -214,11 +239,23 @@ export class AudioEngine {
       const level = ac.createGain(); level.gain.value = this.trim[name] ?? 1;
       src.connect(level).connect(into); src.start();
     };
-    loop("opening", this.openingGain);
     loop("static", this.staticGain);
-    loop("children", this.childrenFilter);
+    if (this.childrenWant.presence > 0) this.startChildren();
     this.children(this.childrenWant.presence, this.childrenWant.clarity);
-    this.setBed(this.bed);
+    this.setBed(this.bed, this.droneLevel);
+  }
+
+  /** The schoolyard starts from the same place every time the screen about children opens. */
+  private startChildren() {
+    const ac = this.ac!, buffer = this.buffers.children;
+    if (!buffer) return;
+    try { this.childrenSource?.stop(); } catch { /* already stopped */ }
+    const src = (this.childrenSource = ac.createBufferSource());
+    src.buffer = buffer; src.loop = true;
+    src.loopStart = CHILDREN_FROM; src.loopEnd = Math.max(CHILDREN_FROM + 1, buffer.duration - CHILDREN_TAIL);
+    const level = ac.createGain(); level.gain.value = this.trim.children ?? 1;
+    src.connect(level).connect(this.childrenFilter);
+    src.start(0, Math.min(CHILDREN_FROM, buffer.duration / 2));
   }
 
   private build() {
@@ -229,6 +266,7 @@ export class AudioEngine {
     limiter.threshold.value = -10; limiter.knee.value = 6; limiter.ratio.value = 16; limiter.attack.value = 0.004; limiter.release.value = 0.25;
     this.master = ac.createGain(); this.master.gain.value = 0;
     this.master.connect(limiter).connect(ac.destination);
+    this.masterTap = ac.createAnalyser(); this.masterTap.fftSize = 8192; limiter.connect(this.masterTap);
     this.bus = ac.createGain();
     this.bus.connect(this.master);
     const reverb = ac.createConvolver(), wet = ac.createGain(), wetTone = ac.createBiquadFilter();
@@ -237,13 +275,32 @@ export class AudioEngine {
     wet.gain.value = 0.4;
     this.bus.connect(reverb).connect(wetTone).connect(wet).connect(this.master);
 
-    // recorded beds; the static goes straight to the master so the reverb does not smear it into a wash
-    this.openingGain = ac.createGain(); this.openingGain.gain.value = 0; this.openingGain.connect(this.bus);
+    // the opening drone: a low, dark cluster that simply holds. No near-unison pairs (they beat like a
+    // slow wave) and no loudness movement; the minor second inside it gives a rough edge instead of a pulse.
+    // Only its colour moves, slowly, so it never sounds like the same moment twice.
+    this.droneGain = ac.createGain(); this.droneGain.gain.value = 0;
+    const droneFilter = ac.createBiquadFilter(); droneFilter.type = "lowpass"; droneFilter.frequency.value = 340; droneFilter.Q.value = 0.5;
+    const droneVoices: [OscillatorType, number, number][] = [["sawtooth", 55, 0.5], ["triangle", 110, 0.3], ["sine", 116.54, 0.16], ["sine", 164.81, 0.1], ["sawtooth", 36.71, 0.3]];
+    const droneOsc = droneVoices.map(([type, freq, gain]) => {
+      const o = ac.createOscillator(), g = ac.createGain();
+      o.type = type; o.frequency.value = freq; g.gain.value = gain;
+      o.connect(g).connect(droneFilter); o.start();
+      return o;
+    });
+    droneFilter.connect(this.droneGain).connect(this.bus);
+
+    // the static goes straight to the master so the reverb does not smear it into a wash
     this.staticGain = ac.createGain(); this.staticGain.gain.value = 0; this.staticGain.connect(this.master);
 
     this.childrenFilter = ac.createBiquadFilter(); this.childrenFilter.type = "lowpass"; this.childrenFilter.frequency.value = 8800;
     this.childrenGain = ac.createGain(); this.childrenGain.gain.value = 0;
-    this.childrenFilter.connect(this.childrenGain).connect(this.bus);
+    // The children are left as recorded: no reverb, and they do not pass through the limiter (it crushed
+    // them into something harsh). Their own soft ceiling only catches the loudest shouts.
+    this.clean = ac.createGain(); this.clean.gain.value = 0; this.clean.connect(ac.destination);
+    const even = ac.createDynamicsCompressor();
+    even.threshold.value = -9; even.knee.value = 9; even.ratio.value = 3; even.attack.value = 0.005; even.release.value = 0.2;
+    this.childrenFilter.connect(this.childrenGain).connect(even).connect(this.clean);
+    this.childrenTap = ac.createAnalyser(); this.childrenTap.fftSize = 8192; even.connect(this.childrenTap);
 
     // sub: two near-unison sines and a quiet tritone above, lightly saturated so small speakers still carry it
     const drive = ac.createWaveShaper();
@@ -281,6 +338,8 @@ export class AudioEngine {
     drift(0.043, 22, [this.subOsc[1].detune, this.subOsc[2].detune]);
     drift(0.071, 35, [this.toneOsc[1].detune]);
     drift(0.029, 18, [this.toneOsc[0].detune]);
+    drift(0.017, 70, [droneFilter.frequency]);
+    drift(0.011, 9, [droneOsc[1]!.detune, droneOsc[3]!.detune]);
   }
 
   /** A synthetic room: decaying noise, darker towards the end. */

@@ -8,14 +8,15 @@ const PURPOSE = { forcedLabour: "עבודת כפייה, שעבוד ועבדות"
 const US_STAGE: Record<string, string> = { estimated: "אומדן", reported: "דווחו", investigated: "נחקרו", prosecuted: "הועמדו לדין", convicted: "הורשעו" };
 const CASE_STAGE: Record<string, string> = { charged: "כתב אישום", pleaded: "הודאה", convicted: "הרשעה", sentenced: "גזר דין" };
 
-const CLASS_SIZE = 30;
+/** One flower on the screens about children stands for this many children. */
+const PER_FLOWER = 10000;
 const NAME_HE: Record<string, string> = { "olaudah-equiano": "אולאודה אקוויאנו", "frederick-douglass": "פרדריק דאגלס", "solomon-northup": "סולומון נורת'אפ" };
 export const he: Dictionary = {
   lang: "he",
   accent: "כתום",
   dir: "rtl",
   ui: {
-    title: "משפך ההיעלמות",
+    title: "404: אדם לא נמצא",
     subtitle: "מיצב נתונים חי על סחר בבני אדם",
     enter: "כניסה · עם צליל",
     warning: "היצירה כוללת צליל חזק, בסים נמוכים והבהובים",
@@ -39,21 +40,15 @@ export const he: Dictionary = {
     const today = new Date();
     const perDay = Math.round(ILO.increaseSince2016 / (5 * 365.25) / 100) * 100;
     const unseen = d.detected ? Math.round(d.estimated / d.detected) - 1 : 0;
-    const classrooms = Math.round(ILO.childrenInForcedLabour / CLASS_SIZE);
+    const flowers = Math.round(ILO.childrenInForcedLabour / PER_FLOWER);
     const countingDays = d.estimated / 86400, years = Math.floor(countingDays / 365.25), months = Math.round((countingDays - years * 365.25) / 30.44);
     const oldest = d.survivors.find((s) => s.trafficking_type === "slavery" && s.source_date);
     const oldestYear = oldest ? Number(oldest.source_date!.slice(0, 4)) : null;
     const slides: (PrologueSlide | null)[] = [
       { text: "מה שתראו כאן אינו סיפור ואינו היסטוריה.", after: "זה קורה לבני אדם אמיתיים, עכשיו, בזמן שאתם קוראים את המילים האלה. אי אפשר לדלג." },
       { lead: `היום, ${today.toLocaleDateString("he-IL", { day: "numeric", month: "long", year: "numeric" })}. לא פעם, לא בספרי ההיסטוריה`, figure: n(d.estimated), text: "בני אדם שייכים למישהו אחר.", after: "הם עובדים, נמכרים ומושאים בכפייה. הם לא יכולים ללכת.", source: ilo },
-      { lead: "ננסה לספור אותם. אדם אחד בכל שנייה", figure: "1", tick: true, text: "בלי לעצור. בלי לישון.", after: `נסיים בעוד ${years === 1 ? "שנה" : `${n(years)} שנים`} ו־${n(months)} חודשים. תישארו לספור?`, source: `חישוב שלנו: ${n(d.estimated)} שניות` },
-      oldestYear ? { lead: `ב־${oldestYear} פרסם ${NAME_HE[oldest!.id] ?? oldest!.name}, אדם שנחטף ונמכר, את סיפורו`, figure: n(today.getFullYear() - oldestYear), text: "שנים עברו מאז.", after: "זה לא נגמר. זה קורה כמעט בכל מדינה בעולם. עכשיו.", source: `${oldest!.source_publisher}, ${oldestYear} · ${ilo}` } : null,
       { lead: "וזה לא הולך ופוחת", figure: `+${n(ILO.increaseSince2016)}`, text: "נוספו בתוך חמש שנים בלבד.", after: `בממוצע, עוד כ־${n(perDay)} בני אדם בכל יום. גם היום.`, source: `${ilo} · הממוצע היומי מחושב: 10 מיליון חלקי חמש שנים` },
-      { lead: "עכשיו תחשבו על ילד שאתם מכירים", figure: n(ILO.childrenInForcedLabour), text: "ילדות וילדים נמצאים בעבודת כפייה.", after: `כל נקודה שמציפה את המסך היא כיתה שלמה: ${n(CLASS_SIZE)} ילדים. ${n(classrooms)} כיתות.`, source: `${ilo} · חישוב הכיתות שלנו: ${n(ILO.childrenInForcedLabour)} חלקי ${n(CLASS_SIZE)}`, field: classrooms, children: "near" },
-      { lead: "ויותר ממחצית מהילדים האלה", figure: `${n(Math.round(ILO.childrenInForcedLabour / 2))}+`, text: "נמכרים למין.", after: "ילדים. מישהו מוכר אותם. מישהו משלם. הלילה, שוב.", source: `${ilo}: "יותר ממחציתם בניצול מיני מסחרי" · המשפט האחרון הוא שלנו`, field: Math.round(classrooms / 2), children: "far" },
-      d.age ? { lead: `וכמה ילדים מישהו מצא, בכל ${d.age.year}?`, figure: n(d.age.children), text: `ילדות וילדים זוהו על ידי רשויות, ב־${n(d.age.countries)} מדינות.`, after: `על כל ילד שנמצא — כ־${n(Math.round(ILO.childrenInForcedLabour / d.age.children))} שאף אחד לא מחפש. אחד מכל שלושה קורבנות שזוהו הוא ילד.`, source: "UN SDG 16.2.2 (UNODC) · היחס משווה אומדן עולמי של ILO לזיהויים במדינות שדיווחו לפי גיל: סדר גודל, לא שיעור" } : null,
-      { lead: "זה לא קורה במקום אחר", figure: `${ILO.forcedLabourInRicherCountriesPct}%`, text: "מעבודת הכפייה מתרחשת במדינות עשירות ובמדינות בעלות הכנסה בינונית־גבוהה.", after: "בבגדים, באוכל ובטלפונים. אולי גם בשלכם.", source: `${ilo} · המשפט האחרון הוא שלנו, לא נתון` },
-      { lead: "וזה ממשיך, כי זה משתלם", figure: `$${n(d.profitPerYear)}`, text: "רווח מעבודת כפייה, בכל שנה.", after: "המונה שלמעלה סופר כמה הורווח מאז שנכנסתם. הוא לא ייעצר.", source: "ILO — Profits and Poverty, 2024" },
+      { lead: "עכשיו תחשבו על ילד שאתם מכירים", figure: n(ILO.childrenInForcedLabour), text: "ילדות וילדים נמצאים בעבודת כפייה.", after: "יותר ממחציתם נמכרים למין.", source: `${ilo} · כל פרח הוא ${n(PER_FLOWER)} ילדים`, field: flowers, fieldOf: flowers, children: "near" },
       d.detected ? { lead: `ומכל אלה, ב־${d.year}`, figure: n(d.detected), text: "זוהו על ידי רשויות.", after: `על כל אדם שנמצא — ${n(unseen)} שאיש לא ראה. עכשיו תראו אותם נעלמים.`, source: "UN SDG 16.2.2 (UNODC) · היחס משווה אומדן עולמי לזיהויים במדינות שדיווחו: סדר גודל, לא שיעור" } : null,
     ];
     return slides.filter((s): s is PrologueSlide => s !== null);
@@ -70,6 +65,18 @@ export const he: Dictionary = {
     return slides.filter((s): s is PrologueSlide => s !== null);
   },
   gate: { title: (left) => left === 1 ? "אדם אחד עוד מחכה שתקשיבו לו." : `${n(left)} בני אדם עוד מחכים שתקשיבו להם.`, text: "הם יצאו מזה בחיים ובחרו לספר, בשמם. אם תמשיכו עכשיו, הם ייעלמו בלי שמישהו שמע.", stay: "להישאר ולהקשיב", leave: "לעזוב אותם" },
+  act: {
+    enter: "ומה עכשיו?",
+    title: "עכשיו אתם יודעים. מה תעשו עם זה?",
+    promises: ["לא אגיד ״אצלנו זה לא קורה״.", "אספר לאדם אחד לפחות מה ראיתי כאן היום.", "אם אראה משהו שנראה לא בסדר, לא אסתכל הצידה. אדווח."],
+    name: "השם שלכם",
+    sign: "אני חותם · חותמת",
+    signed: (name) => `${name}. עכשיו זה על שמך.`,
+    note: "זו לא עצומה. זו הבטחה שלכם. השם לא נשמר ולא נשלח לשום מקום",
+    count: (c) => c === 1 ? "אדם אחד כבר חתם על המסך הזה" : `${n(c)} כבר חתמו על המסך הזה`,
+    actionsTitle: "ועכשיו משהו אמיתי. סרקו בטלפון.",
+    done: "סיימתי",
+  },
   voice: { hint: "לחצו על דמות כדי לשמוע אותה. מי שלא שומעים — נעלם.", typeSex: "סחר למטרות ניצול מיני", typeLabor: "סחר לעבודת כפייה", typeSlavery: "עבדות", machine: "קול מכונה מקריא את דבריה או דבריו, מילה במילה", replay: "השמיעו שוב" },
   sceneName: {
     static: "האומדן מול מי שזוהו",
@@ -80,6 +87,12 @@ export const he: Dictionary = {
     press: "חדשות · 24 השעות האחרונות",
     profit: "הרווח, בזמן אמת",
     voices: "קולות",
+    origin: "מאיפה הם באים",
+    sum: "הכול יחד",
+  },
+  sum: {
+    field: (e) => `כל השדה: ${n(e)} בני אדם בעבדות מודרנית (אומדן)`,
+    item: (id, count, less) => `${({ children: "ילדים בעבודת כפייה", records: "כל מי שמתועד במאגר CTDC, ב־23 שנים", detected: "קורבנות שזוהו בשנה אחת", cases: "תיקים פדרליים בארה״ב", articles: "כתבות ביממה האחרונה", voices: "האנשים שמדברים כאן" })[id]} · ${n(count)}${less ? " · פחות מריבוע אחד" : ""}`,
   },
   usStage: US_STAGE,
   hud: {
@@ -91,6 +104,8 @@ export const he: Dictionary = {
     justice: ({ count, total, date, stage }) => `הודעות: ${n(count)} מתוך ${n(total)}\n${date}` + (stage ? ` · ${CASE_STAGE[stage] ?? stage}` : ""),
     press: ({ articles, headline, caption }) => `כתבות: ${n(articles)}\nעם הנושא בכותרת: ${n(headline)}\n${caption}`,
     profit: ({ dollarsPerPixel, dollars, share }) => `פיקסל אחד = ${n(dollarsPerPixel)} דולר\n${n(dollars)} דולר\nהמסך מלא ב־${(share * 100).toFixed(1)}%`,
+    origin: ({ unit, moving }) => `נקודה אחת = ${n(unit)} בני אדם\nבדרך: ${n(moving)}`,
+    sum: ({ unit, cells }) => `ריבוע אחד = ${n(unit)} בני אדם\n${n(cells)} ריבועים`,
   },
   scenes: {
     static: (d, { pixelUnit }) => ({
@@ -184,6 +199,32 @@ export const he: Dictionary = {
       figures: [{ value: n(d.survivors.length), label: "שורדות ושורדים שמדברים בשמם" }],
       caveat: "מוצגות רק רשומות שאושרו ידנית.",
       source: `${n(new Set(d.survivors.map((s) => s.source_publisher)).size)} כלי תקשורת וארגונים; הקישור לכל מקור שמור ב־data/survivors.json`,
+    }),
+    origin: (d, { unit }) => {
+      const o = d.origins!, pct = (x: number) => `${Math.round((x / o.withBoth) * 100)}%`;
+      return {
+        title: "מאיפה הם באים, ולאן",
+        body: [
+          `משמאל: המדינות שהקורבנות שזוהו הם אזרחיהן. מימין: המדינות שבהן נוצלו. כל נקודה שנעה היא ${n(unit)} בני אדם בדרך מכאן לשם, והזרם לא נעצר.`,
+          `נקודות לבנות חצו גבול. נקודות כתומות לא יצאו מעולם מארצן: ${pct(o.home)} מהאנשים במאגר נוצלו במדינה שלהם. זה לא קורה רק ״שם״.`,
+        ],
+        legend: [{ color: "signal", label: "נוצלו במדינה אחרת" }, { color: "alert", label: "נוצלו בארצם" }],
+        figures: [{ value: n(o.records), label: `רשומות במאגר, ${o.years[0]}–${o.years[1]}` }, { value: pct(o.abroad), label: "נוצלו מחוץ לארצם" }, { value: pct(o.home), label: "נוצלו בארצם" }],
+        caveat: `המאגר מתעד רק את מי שזוהה וקיבל סיוע מארגון שותף, ולכן מדינה מופיעה הרבה כשארגון פועל בה (IOM באוקראינה ובמולדובה, הקו החם של Polaris בארה״ב). הרשומות סינתטיות: הן שומרות על הסטטיסטיקה אבל אף שורה אינה אדם אמיתי. המדינות מוסתרות ברוב הרשומות; האחוזים מחושבים מ־${n(o.withBoth)} רשומות שבהן שתיהן ידועות.`,
+        source: "CTDC — Global Synthetic Dataset v2026 (IOM, Polaris, A21, RecollectiV, OTSH)",
+      };
+    },
+    sum: (d) => ({
+      title: "הכול יחד, באותו קנה מידה",
+      body: [
+        `כל השדה האפור הוא האומדן העולמי: ${n(d.estimated)} בני אדם. כל ריבוע הוא אותו מספר אנשים.`,
+        "בתוכו נדלק, בזה אחר זה ובאותו קנה מידה, כל מה שראיתם: הילדים, כל מי שמתועד במאגר כלשהו, מי שזוהו בשנה אחת, התיקים, הכתבות של היום, והאנשים שמדברים כאן.",
+        "מה שנשאר אפור הוא כל מי שאף אחד לא ספר.",
+      ],
+      legend: [{ color: "muted", label: "האומדן העולמי" }, { color: "signal", label: "ילדים בעבודת כפייה" }, { color: "alert", label: `זוהו ב־${d.year}` }],
+      figures: [{ value: n(d.estimated), label: "האומדן" }, { value: n(d.detected), label: `זוהו ב־${d.year}` }, { value: n(d.survivors.length), label: "מדברים כאן" }],
+      caveat: "המספרים באים ממקורות ומשנים שונים ואינם מצטברים זה לזה: הילדים הם חלק מהאומדן, תיקים וכתבות אינם בני אדם. הם מוצגים יחד רק כדי להשוות גודל.",
+      source: "ILO / Walk Free / IOM (2022); UN SDG 16.2.2 (UNODC); CTDC; US DOJ; GDELT",
     }),
   },
 };

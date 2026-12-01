@@ -15,7 +15,7 @@ export function createPressScene(): Scene {
 
   return {
     id: "press",
-    duration: 26,
+    duration: 14,
     enabled: (d) => d.articles.some((a) => a.image),
 
     enter({ data }) {
