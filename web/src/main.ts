@@ -184,7 +184,7 @@ addEventListener("keydown", (e) => {
   else if (e.key === "s") byId("sound").click();
 });
 
-if (params.has("debug")) Object.assign(window, { audio, act }); // lets the mix be measured from the console
+if (params.has("debug")) Object.assign(window, { audio, act, timeline, closing, prologue }); // lets the mix be measured from the console
 
 // ---- go
 // the canvas can only draw with fonts that have finished loading

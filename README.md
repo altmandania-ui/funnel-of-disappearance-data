@@ -27,6 +27,17 @@ sources and caveats sit behind an **Explanation** panel beside each scene.
 | 06 Voices | Survivors who spoke publicly under their own name; their words read aloud on request |
 | Closing | The viewer's own visit in numbers, then a pledge and four verified actions |
 
+## Storyboard
+
+One frame from each step of a visit, in order (Hebrew version; frames from the live build).
+
+<table>
+<tr><td width="33%"><img src="docs/storyboard/00-entrance.jpg" alt="Entrance"><br><sub>Entrance</sub></td><td width="33%"><img src="docs/storyboard/01-opening-estimate.jpg" alt="Opening 1 · 50 million"><br><sub>Opening 1 · 50 million</sub></td><td width="33%"><img src="docs/storyboard/02-opening-children.jpg" alt="Opening 2 · children, 0/1 flowers"><br><sub>Opening 2 · children, 0/1 flowers</sub></td></tr>
+<tr><td width="33%"><img src="docs/storyboard/03-opening-identified.jpg" alt="Opening 3 · how many were identified"><br><sub>Opening 3 · how many were identified</sub></td><td width="33%"><img src="docs/storyboard/04-scene-estimate.jpg" alt="01 · Estimate vs. identified"><br><sub>01 · Estimate vs. identified</sub></td><td width="33%"><img src="docs/storyboard/05-scene-countries.jpg" alt="02 · Countries × years"><br><sub>02 · Countries × years</sub></td></tr>
+<tr><td width="33%"><img src="docs/storyboard/06-scene-origins.jpg" alt="03 · Origins"><br><sub>03 · Origins</sub></td><td width="33%"><img src="docs/storyboard/07-scene-profit.jpg" alt="04 · Profit"><br><sub>04 · Profit</sub></td><td width="33%"><img src="docs/storyboard/08-scene-together.jpg" alt="05 · Everything together"><br><sub>05 · Everything together</sub></td></tr>
+<tr><td width="33%"><img src="docs/storyboard/09-scene-voices.jpg" alt="06 · Voices (one selected)"><br><sub>06 · Voices (one selected)</sub></td><td width="33%"><img src="docs/storyboard/10-closing.jpg" alt="Closing"><br><sub>Closing</sub></td><td width="33%"><img src="docs/storyboard/11-act.jpg" alt="Pledge and actions"><br><sub>Pledge and actions</sub></td></tr>
+</table>
+
 ## Process
 
 Developed iteratively over a week, each version tested and revised:
@@ -92,6 +103,17 @@ concept, art direction and content decisions by Dania Altman.
 | 05 הכול יחד | כל הנתונים באותו קנה מידה, בתוך האומדן העולמי |
 | 06 קולות | שורדות ושורדים שדיברו בפומבי בשמם; דבריהם מוקראים לפי בקשה |
 | סיום | הביקור של הצופה במספרים, ואחריו הבטחה לחתימה וארבע פעולות מאומתות |
+
+## סטוריבורד
+
+פריים אחד מכל שלב בביקור, לפי הסדר.
+
+<table>
+<tr><td width="33%"><img src="docs/storyboard/00-entrance.jpg" alt="כניסה"><br><sub>כניסה</sub></td><td width="33%"><img src="docs/storyboard/01-opening-estimate.jpg" alt="פתיחה 1 · 50 מיליון"><br><sub>פתיחה 1 · 50 מיליון</sub></td><td width="33%"><img src="docs/storyboard/02-opening-children.jpg" alt="פתיחה 2 · ילדים, פרחים של 0 ו־1"><br><sub>פתיחה 2 · ילדים, פרחים של 0 ו־1</sub></td></tr>
+<tr><td width="33%"><img src="docs/storyboard/03-opening-identified.jpg" alt="פתיחה 3 · כמה זוהו"><br><sub>פתיחה 3 · כמה זוהו</sub></td><td width="33%"><img src="docs/storyboard/04-scene-estimate.jpg" alt="01 · האומדן מול מי שזוהו"><br><sub>01 · האומדן מול מי שזוהו</sub></td><td width="33%"><img src="docs/storyboard/05-scene-countries.jpg" alt="02 · מדינות ושנים"><br><sub>02 · מדינות ושנים</sub></td></tr>
+<tr><td width="33%"><img src="docs/storyboard/06-scene-origins.jpg" alt="03 · מאיפה הם באים"><br><sub>03 · מאיפה הם באים</sub></td><td width="33%"><img src="docs/storyboard/07-scene-profit.jpg" alt="04 · הרווח"><br><sub>04 · הרווח</sub></td><td width="33%"><img src="docs/storyboard/08-scene-together.jpg" alt="05 · הכול יחד"><br><sub>05 · הכול יחד</sub></td></tr>
+<tr><td width="33%"><img src="docs/storyboard/09-scene-voices.jpg" alt="06 · קולות (אחד נבחר)"><br><sub>06 · קולות (אחד נבחר)</sub></td><td width="33%"><img src="docs/storyboard/10-closing.jpg" alt="סיום"><br><sub>סיום</sub></td><td width="33%"><img src="docs/storyboard/11-act.jpg" alt="הבטחה ופעולות"><br><sub>הבטחה ופעולות</sub></td></tr>
+</table>
 
 ## תהליך העבודה
 
