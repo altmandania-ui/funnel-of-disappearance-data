@@ -59,7 +59,7 @@ UNODC via UN SDG indicator 16.2.2 · CTDC Global Synthetic Dataset v2026 · publ
 ## Built with
 
 TypeScript, Vite, Canvas, Web Audio API, Hono. Code written with Claude (Anthropic) in Claude Code;
-concept, art direction and content decisions by the author.
+concept, art direction and content decisions by Dania Altman.
 
 ---
 
@@ -121,7 +121,7 @@ UNODC דרך מדד SDG 16.2.2 של האו״ם · CTDC Global Synthetic Dataset 
 ## כלים
 
 TypeScript, ‏Vite, ‏Canvas, ‏Web Audio API, ‏Hono. הקוד נכתב בעזרת Claude ‏(Anthropic) ב־Claude Code;
-הרעיון, הכיוון האמנותי וההחלטות על התוכן — של היוצרת.
+הרעיון, הכיוון האמנותי וההחלטות על התוכן — של דניה אלטמן.
 
 </div>
 
