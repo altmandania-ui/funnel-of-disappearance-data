@@ -193,7 +193,8 @@
     var(--color-void);
   font-family: var(--font-sans);
   cursor: pointer;
-  transition: background var(--duration-slow);
+  /* no transition on the background: over the flower field it is see-through, and fading back to black
+     let the scene underneath show for a second when the next statement opened */
 }
 .c-prologue[hidden] { display: none; }
 .c-prologue__slide { max-width: 26em; font-size: var(--text-statement); }
