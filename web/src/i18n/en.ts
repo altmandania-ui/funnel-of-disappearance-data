@@ -53,10 +53,8 @@ export const en: Dictionary = {
   epilogue: (d, v) => {
     const minutes = Math.max(1, Math.round(v.seconds / 60));
     const slides: (PrologueSlide | null)[] = [
-      { lead: "You were here for", figure: `${n(minutes)}′`, text: minutes === 1 ? "one minute." : "minutes.", after: "In that time, nothing stopped." },
       { lead: "While you were here", figure: `$${n(Math.round(v.dollars))}`, text: "was made from forced labour.", after: "It goes on after you leave.", source: "ILO — Profits and Poverty, 2024 · a rate derived from the annual estimate" },
       v.voices ? { lead: "Of the people who waited for you to listen", figure: `${n(v.heard)} / ${n(v.voices)}`, text: v.heard === 0 ? "you heard no one." : v.heard >= v.voices ? "you heard them all." : "you heard only some.", after: v.heard >= v.voices ? "And these are only the ones who got out and spoke." : `${n(v.voices - v.heard)} were left with no one listening. And these are only the ones who got out and spoke.` } : null,
-      { lead: "And outside", figure: n(d.estimated), text: "are still there.", after: "Now you know." },
       { text: "You can walk out of this room.", after: "They cannot." },
     ];
     return slides.filter((s): s is PrologueSlide => s !== null);
@@ -214,13 +212,13 @@ export const en: Dictionary = {
       title: "Everything together, on one scale",
       body: [
         `The whole grey field is the global estimate: ${n(d.estimated)} people. Every square is the same number of people.`,
-        "Inside it, one after another and on that same scale, everything you have seen lights up: the children, everyone on record anywhere, those identified in one year, the cases, today's articles, and the people who speak here.",
+        "Inside it, one after another and on that same scale, everything you have seen lights up: the children, everyone on record anywhere, those identified in one year, and the people who speak here.",
         "What stays grey is everyone nobody has counted.",
       ],
       legend: [{ color: "muted", label: "the global estimate" }, { color: "signal", label: "children in forced labour" }, { color: "alert", label: `identified in ${d.year}` }],
       figures: [{ value: n(d.estimated), label: "the estimate" }, { value: n(d.detected), label: `identified in ${d.year}` }, { value: n(d.survivors.length), label: "speak here" }],
-      caveat: "The numbers come from different sources and years and do not add up: the children are part of the estimate, and cases and articles are not people. They are shown together only to compare size.",
-      source: "ILO / Walk Free / IOM (2022); UN SDG 16.2.2 (UNODC); CTDC; US DOJ; GDELT",
+      caveat: "The numbers come from different sources and years and do not add up: the children are part of the estimate. They are shown together only to compare size.",
+      source: "ILO / Walk Free / IOM (2022); UN SDG 16.2.2 (UNODC); CTDC",
     }),
   },
 };

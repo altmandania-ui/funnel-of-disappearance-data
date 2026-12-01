@@ -56,10 +56,8 @@ export const he: Dictionary = {
   epilogue: (d, v) => {
     const minutes = Math.max(1, Math.round(v.seconds / 60));
     const slides: (PrologueSlide | null)[] = [
-      { lead: "הייתם כאן", figure: `${n(minutes)}′`, text: minutes === 1 ? "דקה אחת." : "דקות.", after: "בזמן הזה שום דבר לא נעצר." },
       { lead: "בזמן שהייתם כאן", figure: `$${n(Math.round(v.dollars))}`, text: "הורווחו מעבודת כפייה.", after: "זה ממשיך גם כשתצאו.", source: "ILO — Profits and Poverty, 2024 · קצב מחושב מהאומדן השנתי" },
       v.voices ? { lead: "מתוך האנשים שחיכו שתקשיבו", figure: `${n(v.heard)} / ${n(v.voices)}`, text: v.heard === 0 ? "לא שמעתם אף אחד." : v.heard >= v.voices ? "שמעתם את כולם." : "שמעתם רק חלק.", after: v.heard >= v.voices ? "ואלה רק מי שהצליחו לצאת ולספר." : `${n(v.voices - v.heard)} נשארו בלי שאיש יקשיב. ואלה רק מי שהצליחו לצאת ולספר.` } : null,
-      { lead: "ובחוץ", figure: n(d.estimated), text: "עדיין שם.", after: "עכשיו אתם יודעים." },
       { text: "אתם יכולים לצאת מהחדר הזה.", after: "הם לא." },
     ];
     return slides.filter((s): s is PrologueSlide => s !== null);
@@ -218,13 +216,13 @@ export const he: Dictionary = {
       title: "הכול יחד, באותו קנה מידה",
       body: [
         `כל השדה האפור הוא האומדן העולמי: ${n(d.estimated)} בני אדם. כל ריבוע הוא אותו מספר אנשים.`,
-        "בתוכו נדלק, בזה אחר זה ובאותו קנה מידה, כל מה שראיתם: הילדים, כל מי שמתועד במאגר כלשהו, מי שזוהו בשנה אחת, התיקים, הכתבות של היום, והאנשים שמדברים כאן.",
+        "בתוכו נדלק, בזה אחר זה ובאותו קנה מידה, כל מה שראיתם: הילדים, כל מי שמתועד במאגר כלשהו, מי שזוהו בשנה אחת, והאנשים שמדברים כאן.",
         "מה שנשאר אפור הוא כל מי שאף אחד לא ספר.",
       ],
       legend: [{ color: "muted", label: "האומדן העולמי" }, { color: "signal", label: "ילדים בעבודת כפייה" }, { color: "alert", label: `זוהו ב־${d.year}` }],
       figures: [{ value: n(d.estimated), label: "האומדן" }, { value: n(d.detected), label: `זוהו ב־${d.year}` }, { value: n(d.survivors.length), label: "מדברים כאן" }],
-      caveat: "המספרים באים ממקורות ומשנים שונים ואינם מצטברים זה לזה: הילדים הם חלק מהאומדן, תיקים וכתבות אינם בני אדם. הם מוצגים יחד רק כדי להשוות גודל.",
-      source: "ILO / Walk Free / IOM (2022); UN SDG 16.2.2 (UNODC); CTDC; US DOJ; GDELT",
+      caveat: "המספרים באים ממקורות ומשנים שונים ואינם מצטברים זה לזה: הילדים הם חלק מהאומדן. הם מוצגים יחד רק כדי להשוות גודל.",
+      source: "ILO / Walk Free / IOM (2022); UN SDG 16.2.2 (UNODC); CTDC",
     }),
   },
 };

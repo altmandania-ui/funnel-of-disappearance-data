@@ -15,8 +15,6 @@ export function sumItems(d: Derived): SumItem[] {
     { id: "children", count: ILO.childrenInForcedLabour, color: "signal" },
     { id: "records", count: d.origins?.records ?? 0, color: "cold" },
     { id: "detected", count: d.detected, color: "alert" },
-    { id: "cases", count: d.cases.length, color: "signal" },
-    { id: "articles", count: d.articles.length, color: "cold" },
     { id: "voices", count: d.survivors.length, color: "alert" },
   ];
   return all.filter((item) => item.count > 0).sort((a, b) => b.count - a.count);
@@ -25,8 +23,7 @@ export function sumItems(d: Derived): SumItem[] {
 /**
  * Everything together, on one scale. The whole field is the global estimate: every square is the
  * same number of people. Then each thing the piece has shown is lit inside it, one after another, at that
- * same scale: the children, every record anyone holds, the victims found in a year, the cases, today's
- * headlines, the people who speak here. What stays dark is everyone nobody has counted.
+ * same scale: the children, every record anyone holds, the victims found in a year, the people who speak here. What stays dark is everyone nobody has counted.
  */
 export function createSumScene(): Scene {
   let field: HTMLCanvasElement | null = null;
