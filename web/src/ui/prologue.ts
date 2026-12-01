@@ -2,8 +2,8 @@ import type { AudioEngine } from "../audio/engine";
 import type { PrologueSlide } from "../i18n/types";
 import { byId, escapeHtml as e } from "./dom";
 
-const RESOLVE_MS = 1100; // how long a figure churns before it settles
-const AFTER_MS = 2300;   // when the second line lands
+const RESOLVE_MS = 800;  // how long a figure churns before it settles
+const AFTER_MS = 1500;   // when the second line lands
 const FIELD_MS = 4500;   // how long a field of marks takes to flood the screen
 
 /**

@@ -38,18 +38,12 @@ export const he: Dictionary = {
   prologue: (d) => {
     const ilo = `ILO / Walk Free / IOM, 2022`;
     const today = new Date();
-    const perDay = Math.round(ILO.increaseSince2016 / (5 * 365.25) / 100) * 100;
     const unseen = d.detected ? Math.round(d.estimated / d.detected) - 1 : 0;
     const flowers = Math.round(ILO.childrenInForcedLabour / PER_FLOWER);
-    const countingDays = d.estimated / 86400, years = Math.floor(countingDays / 365.25), months = Math.round((countingDays - years * 365.25) / 30.44);
-    const oldest = d.survivors.find((s) => s.trafficking_type === "slavery" && s.source_date);
-    const oldestYear = oldest ? Number(oldest.source_date!.slice(0, 4)) : null;
     const slides: (PrologueSlide | null)[] = [
-      { text: "מה שתראו כאן אינו סיפור ואינו היסטוריה.", after: "זה קורה לבני אדם אמיתיים, עכשיו, בזמן שאתם קוראים את המילים האלה. אי אפשר לדלג." },
-      { lead: `היום, ${today.toLocaleDateString("he-IL", { day: "numeric", month: "long", year: "numeric" })}. לא פעם, לא בספרי ההיסטוריה`, figure: n(d.estimated), text: "בני אדם שייכים למישהו אחר.", after: "הם עובדים, נמכרים ומושאים בכפייה. הם לא יכולים ללכת.", source: ilo },
-      { lead: "וזה לא הולך ופוחת", figure: `+${n(ILO.increaseSince2016)}`, text: "נוספו בתוך חמש שנים בלבד.", after: `בממוצע, עוד כ־${n(perDay)} בני אדם בכל יום. גם היום.`, source: `${ilo} · הממוצע היומי מחושב: 10 מיליון חלקי חמש שנים` },
-      { lead: "עכשיו תחשבו על ילד שאתם מכירים", figure: n(ILO.childrenInForcedLabour), text: "ילדות וילדים נמצאים בעבודת כפייה.", after: "יותר ממחציתם נמכרים למין.", source: `${ilo} · כל פרח הוא ${n(PER_FLOWER)} ילדים`, field: flowers, fieldOf: flowers, children: "near" },
-      d.detected ? { lead: `ומכל אלה, ב־${d.year}`, figure: n(d.detected), text: "זוהו על ידי רשויות.", after: `על כל אדם שנמצא — ${n(unseen)} שאיש לא ראה. עכשיו תראו אותם נעלמים.`, source: "UN SDG 16.2.2 (UNODC) · היחס משווה אומדן עולמי לזיהויים במדינות שדיווחו: סדר גודל, לא שיעור" } : null,
+      { lead: `היום, ${today.toLocaleDateString("he-IL", { day: "numeric", month: "long", year: "numeric" })}`, figure: n(d.estimated), text: "בני אדם שייכים למישהו אחר.", after: "הם לא יכולים ללכת.", source: ilo },
+      { lead: "תחשבו על ילד שאתם מכירים", figure: n(ILO.childrenInForcedLabour), text: "ילדות וילדים בעבודת כפייה.", after: "יותר ממחציתם נמכרים למין.", source: `${ilo} · כל פרח הוא ${n(PER_FLOWER)} ילדים`, field: flowers, fieldOf: flowers, children: "near" },
+      d.detected ? { lead: `מכל אלה, ב־${d.year}`, figure: n(d.detected), text: "זוהו.", after: `על כל אחד מהם — ${n(unseen)} שאיש לא ראה.`, source: "UN SDG 16.2.2 (UNODC) · היחס משווה אומדן עולמי לזיהויים במדינות שדיווחו: סדר גודל, לא שיעור" } : null,
     ];
     return slides.filter((s): s is PrologueSlide => s !== null);
   },

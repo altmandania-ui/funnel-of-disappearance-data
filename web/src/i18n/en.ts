@@ -35,18 +35,12 @@ export const en: Dictionary = {
   prologue: (d) => {
     const ilo = `ILO / Walk Free / IOM, 2022`;
     const today = new Date();
-    const perDay = Math.round(ILO.increaseSince2016 / (5 * 365.25) / 100) * 100;
     const unseen = d.detected ? Math.round(d.estimated / d.detected) - 1 : 0;
     const flowers = Math.round(ILO.childrenInForcedLabour / PER_FLOWER);
-    const countingDays = d.estimated / 86400, years = Math.floor(countingDays / 365.25), months = Math.round((countingDays - years * 365.25) / 30.44);
-    const oldest = d.survivors.find((s) => s.trafficking_type === "slavery" && s.source_date);
-    const oldestYear = oldest ? Number(oldest.source_date!.slice(0, 4)) : null;
     const slides: (PrologueSlide | null)[] = [
-      { text: "What you are about to see is not a story and not history.", after: "It is happening to real people, now, while you read these words. You cannot skip it." },
-      { lead: `Today, ${today.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}. Not once upon a time, not in the history books`, figure: n(d.estimated), text: "people belong to someone else.", after: "They are worked, sold and married by force. They cannot leave.", source: ilo },
-      { lead: "And it is not shrinking", figure: `+${n(ILO.increaseSince2016)}`, text: "were added in just five years.", after: `On average, about ${n(perDay)} more people every day. Today too.`, source: `${ilo} · daily average is computed: 10 million over five years` },
-      { lead: "Now think of a child you know", figure: n(ILO.childrenInForcedLabour), text: "children are in forced labour.", after: "More than half of them are sold for sex.", source: `${ilo} · every flower is ${n(PER_FLOWER)} children`, field: flowers, fieldOf: flowers, children: "near" },
-      d.detected ? { lead: `And of all of them, in ${d.year}`, figure: n(d.detected), text: "were identified by authorities.", after: `For every person found, ${n(unseen)} nobody saw. Now watch them disappear.`, source: "UN SDG 16.2.2 (UNODC) · the ratio compares a global estimate with detections in reporting countries: an order of magnitude, not a rate" } : null,
+      { lead: `Today, ${today.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}`, figure: n(d.estimated), text: "people belong to someone else.", after: "They cannot leave.", source: ilo },
+      { lead: "Think of a child you know", figure: n(ILO.childrenInForcedLabour), text: "children are in forced labour.", after: "More than half of them are sold for sex.", source: `${ilo} · every flower is ${n(PER_FLOWER)} children`, field: flowers, fieldOf: flowers, children: "near" },
+      d.detected ? { lead: `Of all of them, in ${d.year}`, figure: n(d.detected), text: "were identified.", after: `For each one, ${n(unseen)} nobody saw.`, source: "UN SDG 16.2.2 (UNODC) · the ratio compares a global estimate with detections in reporting countries: an order of magnitude, not a rate" } : null,
     ];
     return slides.filter((s): s is PrologueSlide => s !== null);
   },

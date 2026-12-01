@@ -18,7 +18,7 @@ sources and caveats sit behind an **Explanation** panel beside each scene.
 
 | Part | Content |
 |---|---|
-| Opening | Five sourced statements. Children: one 0/1 flower per 10,000 children in forced labour |
+| Opening | Three sourced statements. Children: one 0/1 flower per 10,000 children in forced labour |
 | 01 Estimate vs. identified | 50 million as noise; a scan line removes everyone never identified |
 | 02 Countries × years | Detections per country and year; non-reporting countries marked |
 | 03 Origins | Citizenship → country of exploitation; 36% were exploited in their own country |
@@ -34,7 +34,7 @@ Developed iteratively over a week, each version tested and revised:
 - **Form:** a chart-based first version was replaced by generative scenes, then restructured as a
   multi-file app with a design system and Hebrew/English support.
 - **Pacing:** scenes wait for the viewer instead of a countdown; the piece was later cut from
-  eleven opening screens and ten scenes to five and six after feedback that it was too long.
+  eleven opening screens and ten scenes to three and six after feedback that it was too long.
 - **Sound:** moved from synthesis to field recordings (radio static, a schoolyard), removing
   elements that read as clichéd or irritating.
 - **Content:** added historical testimony (1789–1853), country-of-origin data, a summary scene and
@@ -84,7 +84,7 @@ concept, art direction and content decisions by Dania Altman.
 
 | חלק | תוכן |
 |---|---|
-| פתיחה | חמש עובדות עם מקור. ילדים: פרח של 0 ו־1 לכל 10,000 ילדים בעבודת כפייה |
+| פתיחה | שלוש עובדות עם מקור. ילדים: פרח של 0 ו־1 לכל 10,000 ילדים בעבודת כפייה |
 | 01 האומדן מול מי שזוהו | 50 מיליון כרעש; קו סריקה מוחק את כל מי שלא זוהה מעולם |
 | 02 מדינות ושנים | זיהויים לפי מדינה ושנה; מדינות שלא דיווחו מסומנות |
 | 03 מאיפה הם באים | אזרחות ← מדינת הניצול; 36% נוצלו בארצם |
@@ -98,7 +98,7 @@ concept, art direction and content decisions by Dania Altman.
 היצירה פותחה בסבבים במשך שבוע; כל גרסה נבדקה ותוקנה:
 
 - **צורה:** גרסה ראשונה מבוססת גרפים הוחלפה בסצנות גנרטיביות, ואז נבנתה מחדש כאתר מלא עם מערכת עיצוב ותמיכה בעברית ובאנגלית.
-- **קצב:** כל סצנה מחכה לצופה במקום ספירה לאחור; בעקבות משוב שהיצירה ארוכה מדי, היא קוצרה מאחד־עשר מסכי פתיחה ועשר סצנות לחמישה ושש.
+- **קצב:** כל סצנה מחכה לצופה במקום ספירה לאחור; בעקבות משוב שהיצירה ארוכה מדי, היא קוצרה מאחד־עשר מסכי פתיחה ועשר סצנות לשלושה ושש.
 - **צליל:** מעבר מצליל מסונתז להקלטות אמיתיות (רעש רדיו, חצר בית ספר), והסרת רכיבים שנשמעו קלישאתיים או מעצבנים.
 - **תוכן:** נוספו עדויות היסטוריות (1789–1853), נתוני מדינות מוצא, סצנת סיכום וקריאה לפעולה בסוף.
 - **זהות:** השם שונה ל־*404: אדם לא נמצא*; צבע ההדגשה שונה מאדום לכתום של פנסי רחוב.
