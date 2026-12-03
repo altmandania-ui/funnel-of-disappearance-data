@@ -26,7 +26,7 @@ export class Room {
   private clock = { running: false, baseMs: 0, at: Date.now() };
   private seats = new Map<string, Seat>();
   private clients = new Set<Client>();
-  private timer: NodeJS.Timeout | null = null;
+  private timer: ReturnType<typeof setTimeout> | null = null;
   readonly createdAt = Date.now();
   /** where the projector says the main film is */
   private pos = 0;

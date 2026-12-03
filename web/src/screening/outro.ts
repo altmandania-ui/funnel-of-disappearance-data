@@ -11,6 +11,7 @@ import { penCircle } from "./pen";
  * carries its source) or from web/src/data/facts.ts (figures read from a published source on a
  * recorded date). A card whose figure cannot be read is left out, never filled in.
  */
+declare const __STATIC_DATA__: boolean;
 export interface OutroCard { until: number; html: string }
 interface Helpers {
   card: (inner: string, tilt: number) => string;
@@ -19,6 +20,8 @@ interface Helpers {
   cell: (label: string, value: string, cls?: string) => string;
   qr: (text: string) => string;
   tally: (count: number, seed: number, fresh: boolean) => string;
+  /** one viewer alone (watch.html): the cards speak to "you", not to "the room" */
+  solo?: boolean;
 }
 
 interface WorldStage { id: string; value: number; year: number; source?: { name: string }; related?: { forcedLabourProfitUsdPerYear?: number; source?: { name: string } } }
@@ -31,8 +34,10 @@ let us: UsStage[] = [];
 
 export async function loadOutroData() {
   const get = async <T>(url: string): Promise<T | null> => { try { const r = await fetch(url); return r.ok ? ((await r.json()) as T) : null; } catch { return null; } };
-  world = (await get<{ stages: WorldStage[] }>("/api/funnel"))?.stages ?? [];
-  us = (await get<{ stages: UsStage[] }>("/api/funnel?country=USA"))?.stages ?? [];
+  // the public site has no server: it reads the snapshot saved when it was built
+  const from = (path: string, file: string) => (__STATIC_DATA__ ? `${import.meta.env.BASE_URL}data/${file}.json` : path);
+  world = (await get<{ stages: WorldStage[] }>(from("/api/funnel", "funnel")))?.stages ?? [];
+  us = (await get<{ stages: UsStage[] }>(from("/api/funnel?country=USA", "us")))?.stages ?? [];
   israel = await get<Record<string, IlFact>>(`${import.meta.env.BASE_URL}data/israel.json`);
 }
 
@@ -77,8 +82,8 @@ export function outroCards(s: RoomState, cardSec: number, h: Helpers): OutroCard
     let grid = "";
     for (let i = 0; i < 100; i++) grid += `<i class="o-dot o-dot--still${i < pct ? " o-dot--a" : ""}"></i>`;
     list.push({ sec: cardSec + 4, html: h.card(`${h.head("0406")}
-      <div class="s-cell o-half"><span class="s-label">החדר · החלטה 4 · ${e(d4.key)}</span>${roomDots(c)}${legend(d4.options[0], d4.options[1])}
-        <p class="s-value">${total ? `בחדר: ${c[0]} מתוך ${total} לקחו את הדרכון.` : "בחדר: אף אחד לא הצביע, אז הדרכון נלקח."}</p></div>
+      <div class="s-cell o-half"><span class="s-label">${h.solo ? "אתם" : "החדר"} · החלטה 4 · ${e(d4.key)}</span>${roomDots(c)}${legend(d4.options[0], d4.options[1])}
+        <p class="s-value">${h.solo ? (!total ? "לא בחרתם, אז הדרכון נלקח." : c[0] ? "אתם: לקחתם את הדרכון." : "אתם: נתתם לה להיכנס.") : total ? `בחדר: ${c[0]} מתוך ${total} לקחו את הדרכון.` : "בחדר: אף אחד לא הצביע, אז הדרכון נלקח."}</p></div>
       <div class="s-cell s-cell--grow o-half o-real"><span class="s-label">המציאות · כל נקודה היא אחוז אחד מהקורבנות שזוהו</span><div class="o-grid">${grid}</div>
         <p class="s-value">במציאות: ל־${pct} מכל 100 לקחו את המסמכים.</p>
         ${source(`${CTDC_2026.source}, ${CTDC_2026.years}. ${num(CTDC_2026.documentsTaken)} מתוך ${num(CTDC_2026.meansRecorded)} רשומות של קורבנות שזוהו, שבהן נרשם איך הוחזקו. נבדק ${CTDC_2026.checked}.`)}</div>${h.foot}`, 0.5) });
@@ -89,8 +94,8 @@ export function outroCards(s: RoomState, cardSec: number, h: Helpers): OutroCard
     const BAR = 980; // the width of the bar on the card, in px
     const real = (pros.value / est.value) * BAR;
     list.push({ sec: cardSec + 4, html: h.card(`${h.head("0407")}
-      <div class="s-cell o-half"><span class="s-label">החדר · החלטה 3 · ${e(d3.key)}</span>${roomDots(c)}${legend(d3.options[0], d3.options[1])}
-        <p class="s-value">${total ? `בחדר: ${c[1]} מתוך ${total} אמרו ״זה לא בסדר״.` : "בחדר: אף אחד לא אמר כלום."}</p></div>
+      <div class="s-cell o-half"><span class="s-label">${h.solo ? "אתם" : "החדר"} · החלטה 3 · ${e(d3.key)}</span>${roomDots(c)}${legend(d3.options[0], d3.options[1])}
+        <p class="s-value">${h.solo ? (!total ? "לא בחרתם. אף אחד לא אמר כלום." : c[1] ? "אתם: אמרתם ״זה לא בסדר״." : "אתם: לא אמרתם כלום.") : total ? `בחדר: ${c[1]} מתוך ${total} אמרו ״זה לא בסדר״.` : "בחדר: אף אחד לא אמר כלום."}</p></div>
       <div class="s-cell s-cell--grow o-half o-real"><span class="s-label">המציאות · ארצות הברית</span>
         <div class="o-bar"><span>${num(est.value)} בני אדם בעבדות מודרנית (אומדן, ${e(est.period)})</span><b style="width:${BAR}px"></b></div>
         <div class="o-bar"><span>${num(pros.value)} תיקי אישום פדרליים (${e(pros.period.replace("FY", "שנת הכספים "))})</span><b style="width:1px"></b></div>
@@ -131,7 +136,7 @@ export function outroCards(s: RoomState, cardSec: number, h: Helpers): OutroCard
       <div class="s-join__side">
         ${h.cell("העדויות והנתונים", "האנשים האמיתיים, במילים שלהם. והמספרים, עם המקורות.")}
         ${h.cell("כתובת", e(url.replace(/^https?:\/\//, "")), "s-value--url")}
-        ${h.cell("הוראות", "סרקו את הקוד. הטלפונים שבחדר כבר שם.")}
+        ${h.solo ? `<div class="s-cell s-solo__go"><a class="s-go" href="${e(url)}">לעדויות ולנתונים · Testimonies &amp; data</a></div>` : h.cell("הוראות", "סרקו את הקוד. הטלפונים שבחדר כבר שם.")}
       </div></div>${h.foot}`, 0.3) });
 
   let t = 0;

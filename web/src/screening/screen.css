@@ -106,3 +106,16 @@ html, body { height: 100%; overflow: hidden; }
 .o-step__n { margin: 0; font-family: var(--k-typed); font-size: 54px; line-height: 1; direction: ltr; text-align: right; }
 .o-step .s-value { font-size: 23px; }
 .o-step .o-source { font-size: 13px; direction: ltr; text-align: right; }
+
+/* ---- watch.html: one viewer alone. The card is clicked, so the pointer is back. */
+html[data-solo] .s-body { cursor: auto; }
+html[data-solo] .s-stage .s-card { pointer-events: auto; }
+.s-go { display: inline-block; padding: 16px 34px; border: var(--k-rule); border-width: 2px; background: var(--k-ink, #17171c); color: var(--k-paper, #f4f1ea); font: inherit; font-family: var(--k-typed); font-size: 26px; text-decoration: none; cursor: pointer; }
+.s-go:hover, .s-go:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+.s-solo__go { display: grid; place-items: center; padding: 26px; }
+.s-solo__en { margin-top: 18px; font-size: 20px; opacity: 0.75; }
+[data-pick] { cursor: pointer; transition: background 0.15s ease; }
+[data-pick]:hover, [data-pick]:focus-visible { background: rgba(0, 0, 0, 0.07); outline: none; }
+/* decision 2: the HelpHub app in a phone-sized frame over the frozen film (the transform makes the app's fixed layout stay inside it) */
+.s-phone { position: fixed; z-index: 6; inset: 0; margin: auto; width: min(390px, 100vw); height: min(780px, 100dvh); transform: translateZ(0); overflow: hidden; border-radius: 28px; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6); background: #fff; cursor: auto; }
+@media (max-width: 480px), (max-height: 480px) { .s-phone { border-radius: 0; width: 100vw; height: 100dvh; } }

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="he" dir="rtl" data-solo>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>404: אדם לא נמצא · הסרט</title>
+  </head>
+  <body class="s-body">
+    <!-- the solo version: one viewer, no server (see src/screening/local.ts). Same player as screen.html.
+         the film sits under the cards and is never redrawn; screen.ts only tells it when to play.
+         The alternative clips are added on top of it by screen.ts, loaded and waiting on their first frame. -->
+    <video class="s-video" id="video" playsinline preload="auto"></video>
+    <div id="branches"></div>
+    <audio id="song" preload="auto"></audio>
+    <main class="s-stage" id="app"></main>
+    <p class="s-note" id="note" dir="auto" hidden></p>
+    <script type="module" src="/src/screening/screen.ts"></script>
+  </body>
+</html>

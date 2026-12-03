@@ -9,6 +9,7 @@ import { byId, escapeHtml as e } from "../ui/dom";
 import { loadOutroData, outroCards, type OutroCard } from "./outro";
 import { drawPens, penCircle } from "./pen";
 import { connect } from "./socket";
+import { connectLocal, setLocalGraph, type LocalLink } from "./local";
 
 /**
  * The projector. Before the film: the code to scan. Then the film: ONE main file that plays
@@ -21,6 +22,11 @@ import { connect } from "./socket";
  * on its own and tells the server when the line is back.
  */
 const app = byId("app");
+/** watch.html: one viewer alone, no server. The page runs the room itself and the viewer chooses by clicking. */
+const SOLO = document.documentElement.dataset.solo !== undefined;
+const BASE = import.meta.env.BASE_URL;
+/** where a film file is: from the screening server, or next to the page on the public site */
+const media = (src: string) => (SOLO ? BASE + src : mediaUrl(src));
 const key = new URLSearchParams(location.search).get("key") ?? "";
 const RESULT_MS = 3200;
 /** every switch between the main film and a clip, and every stop, fades the sound for this long */
@@ -74,12 +80,13 @@ let toldVoices = false;
 
 async function loadGraph() {
   try {
-    const raw = (await (await fetch("/film/graph.json", { cache: "no-store" })).json()) as Graph & { error?: string[] };
+    const raw = (await (await fetch(SOLO ? `${BASE}film/graph.json` : "/film/graph.json", { cache: "no-store" })).json()) as Graph & { error?: string[] };
     graphWrong = raw.error ?? problems(raw);
     graph = graphWrong.length ? null : raw;
   } catch {
     graphWrong = ["אין גישה ל-graph.json"];
   }
+  setLocalGraph(graph);
   if (graph) prepare(graph);
   drawn = "";
   render();
@@ -89,15 +96,15 @@ async function loadGraph() {
 
 /** Point the players at the files. Everything is loaded before it is needed, so a switch is instant. */
 function prepare(g: Graph) {
-  const src = mediaUrl(g.main.src);
+  const src = media(g.main.src);
   if (main.getAttribute("src") !== src) main.src = src;
-  if (g.outro && song.getAttribute("src") !== mediaUrl(g.outro.audio)) song.src = mediaUrl(g.outro.audio);
+  if (g.outro && song.getAttribute("src") !== media(g.outro.audio)) song.src = media(g.outro.audio);
   const wanted = new Set<string>();
   for (const d of g.decisions) d.options.forEach((o, i) => {
     if (o.action !== "branch" || !o.branch) return;
     const id = `${d.n}:${i}`;
     wanted.add(id);
-    const url = mediaUrl(o.branch);
+    const url = media(o.branch);
     let clip = clips.get(id);
     if (!clip || clip.el.getAttribute("src") !== url) {
       clip?.el.remove();
@@ -120,7 +127,7 @@ function prepare(g: Graph) {
   for (const [id, clip] of clips) if (!wanted.has(id)) { clip.el.remove(); clips.delete(id); }
 }
 
-const link = connect({
+const link = (SOLO ? connectLocal : connect)({
   role: "screen",
   params: { key },
   onState: (next) => {
@@ -492,6 +499,8 @@ function notes() {
   if (graphWrong.length) { text = `graph.json:\n${graphWrong.join("\n")}`; loud = true; }
   else if (trouble) { text = trouble; loud = true; }
   else if (second()) { text = "עמוד הקרנה נוסף פתוח. הקול מגיע רק מהראשון: סגרו את הלשונית הזאת."; loud = true; }
+  else if (SOLO && innerHeight > innerWidth * 1.1) text = "סובבו את הטלפון לרוחב · Turn your phone sideways";
+  else if (SOLO && s?.phase === "join") text = [...clips.values()].some((c) => !c.ready) ? "הסרט נטען… · Loading…" : "";
   else if (s?.phase === "join" && [...clips.values()].some((c) => !c.ready)) text = "הקליפים החלופיים עוד נטענים…";
   else if (s?.phase === "join") text = navigator.userActivation?.hasBeenActive ? "Enter מתחיל את הסרט" : "לחצו כאן פעם אחת כדי שיהיה קול. Enter מתחיל את הסרט.";
   else if (quiet && (s?.phase === "waiting" || mode === "outro")) { text = "מנוגן בלי קול. לחצו על מקש כלשהו כדי להחזיר אותו."; loud = true; }
@@ -547,6 +556,11 @@ const cell = (label: string, value: string, cls = "") => `<div class="s-cell"><s
 const card = (inner: string, tilt: number) => `<div class="s-fit" id="fit"><section class="s-card" style="rotate: ${tilt}deg"><div class="s-frame">${inner}</div></section></div>`;
 
 function joinCard(s: RoomState): string {
+  if (SOLO) return card(`${head("0400")}
+    <div class="s-cell s-cell--grow"><span class="s-label">הוראות · Instructions</span>
+      <p class="s-value s-value--question">הסרט ייעצר ארבע פעמים.<br />בכל פעם תחליטו מה היא עושה.</p>
+      <p class="s-value s-solo__en" dir="ltr">The film stops four times. Each time, you decide what she does. Hebrew, about 8 minutes, with sound.</p></div>
+    <div class="s-cell s-solo__go"><button class="s-go" data-start>להתחיל · Start</button></div>${foot}`, -0.5);
   const url = s.joinUrl ?? "";
   return card(`${head("0400")}
     <div class="s-join"><div class="s-join__qr">${qr(url)}</div>
@@ -560,7 +574,7 @@ function joinCard(s: RoomState): string {
 function decisionCard(s: RoomState, n: number, result: Choice | null): string {
   const d = s.decisions[n - 1]!;
   const counts = result === null ? s.tally : marks;
-  const option = (i: Choice) => `<div class="s-option"><span class="s-label">${i === 0 ? "א" : "ב"}${i === d.def ? " · ברירת מחדל" : ""}</span>
+  const option = (i: Choice) => `<div class="s-option"${SOLO && result === null ? ` data-pick="${i}" role="button" tabindex="0"` : ""}><span class="s-label">${i === 0 ? "א" : "ב"}${i === d.def ? " · ברירת מחדל" : ""}</span>
     <p class="s-option__text">${e(d.options[i])}${result === i ? penCircle(n * 10 + i, { draw: true }) : result === null && i === d.def ? penCircle(n * 10 + 5, { pencil: true }) : ""}</p>
     <div class="s-tally">${tally(counts[i], n * 2 + i, counts[i] > marks[i])}</div></div>`;
   const html = card(`${head(`04${pad(n)}`)}
@@ -576,7 +590,9 @@ function render() {
   const s = state;
   if (shown && Date.now() >= shown.until) shown = null;
   let html: string;
-  if (s.phase === "decision" && s.n !== null) html = decisionCard(s, s.n, null);
+  soloApp(s);
+  if (SOLO && s.phase === "decision" && s.n !== null && s.decisions[s.n - 1]?.app === "helphub") html = ""; // the app has the screen
+  else if (s.phase === "decision" && s.n !== null) html = decisionCard(s, s.n, null);
   else if (shown) html = decisionCard(s, shown.n, resultOf(shown.n) ?? 0);
   else if (s.phase === "join") html = joinCard(s);
   else if (mode === "outro") html = outroHtml(s);
@@ -600,7 +616,7 @@ let outroSeen = 0;
 const outroTime = () => (outroSeen = Math.max(outroSeen, !song.paused && song.currentTime > 0 ? song.currentTime : (performance.now() - outroStart) / 1000));
 
 function outroHtml(s: RoomState): string {
-  if (!cards.length || cardNow < 0) cards = outroCards(s, graph?.outro?.cardSec ?? 8, { card, head, foot, cell, qr, tally });
+  if (!cards.length || cardNow < 0) cards = outroCards(s, graph?.outro?.cardSec ?? 8, { card, head, foot, cell, qr, tally, solo: SOLO });
   const t = outroTime();
   let i = cards.findIndex((c) => t < c.until);
   if (i < 0) i = cards.length - 1;
@@ -608,6 +624,43 @@ function outroHtml(s: RoomState): string {
   // the last card is the code: the phones go to the same page at that moment
   if (i === cards.length - 1 && !toldVoices && s.phase === "summary" && !second()) { toldVoices = true; link.send({ t: "cmd", cmd: "voices" }); }
   return cards[i]!.html;
+}
+
+// ---- alone: the viewer chooses by clicking the card, and decision 2 opens the HelpHub app in a phone-sized frame
+const choose = (n: number, choice: Choice, after = 0) => (link as LocalLink).choose(n, choice, after);
+let appFrame: HTMLElement | null = null;
+let appOpen: { destroy: () => void } | null = null;
+function soloApp(s: RoomState) {
+  if (!SOLO) return;
+  const want = s.phase === "decision" && s.n !== null && s.decisions[s.n - 1]?.app === "helphub";
+  if (want && !appFrame) {
+    const n = s.n!;
+    const frame = (appFrame = Object.assign(document.createElement("div"), { className: "s-phone" }));
+    const host = document.createElement("div");
+    frame.append(host);
+    document.body.append(frame);
+    void import("../helphub/app").then(({ mountHelpHub }) => {
+      if (appFrame !== frame) return;
+      // after ordering, the app's own confirmation stays up for a moment before the film goes on
+      appOpen = mountHelpHub(host, { strip: true, paths: false, onOrder: () => choose(n, 0, 6000), onClose: () => choose(n, 1, 400) });
+    });
+  } else if (!want && appFrame) {
+    appOpen?.destroy();
+    appOpen = null;
+    appFrame.remove();
+    appFrame = null;
+  }
+}
+if (SOLO) {
+  const act = (target: EventTarget | null) => {
+    const el = target instanceof Element ? target : null;
+    if (!el || !state) return;
+    if (el.closest("[data-start]") && state.phase === "join") { unlock(); link.send({ t: "cmd", cmd: "start" }); }
+    const pick = el.closest<HTMLElement>("[data-pick]");
+    if (pick && state.phase === "decision" && state.n !== null) choose(state.n, Number(pick.dataset.pick) as Choice);
+  };
+  app.addEventListener("click", (event) => act(event.target));
+  app.addEventListener("keydown", (event) => { if (event.key === "Enter" && (event.target as Element).matches?.("[data-pick]")) { event.stopPropagation(); act(event.target); } });
 }
 
 function fit() {

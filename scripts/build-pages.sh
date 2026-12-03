@@ -27,5 +27,12 @@ date -u +"%Y-%m-%dT%H:%M:%SZ" > "$OUT/snapshot.txt"
 npx vite build web --mode pages
 # the film itself is not for the public site, and one file is larger than GitHub allows
 rm -rf web/dist-pages/film/*.mp4 web/dist-pages/film/*.m4a web/dist-pages/film/branches
+# watch.html, the solo version, plays the lighter web copy of the film (clips/web, under GitHub's 100 MB limit)
+if [ -f clips/web/404-main.mp4 ]; then
+  mkdir -p web/dist-pages/film/branches
+  cp clips/web/404-main.mp4 web/public/film/outro_ironic.m4a web/dist-pages/film/
+  cp web/public/film/branches/*.mp4 web/dist-pages/film/branches/
+  cp web/src/film/graph.json web/dist-pages/film/graph.json
+fi
 touch web/dist-pages/.nojekyll
 echo "Built web/dist-pages"
