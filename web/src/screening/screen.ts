@@ -709,15 +709,14 @@ function decideAlone(forced: Choice | null) {
   render();
 }
 
-// ---- The City (web/src/city): the last piece, a street someone from the room walks with the mouse.
+// ---- The plate of animals (web/src/sea): the last piece: engraved fish, birds and ants that someone from the room moves through with the mouse.
 // It opens over the code card, once the song has faded: with a click, or the C key. Shift+Escape returns to the code
-// (plain Escape belongs to the piece: it steps back out of a window or a cross-section).
 let city: { host: HTMLElement; close: Promise<() => void> } | null = null;
 const cityReady = () => mode === "outro" && cards.length > 0 && cardNow === cards.length - 1 && (song.paused || song.volume === 0 || !song.getAttribute("src"));
 function enterCity() {
-  if (city || !cityReady()) return;
+  if (SOLO || city || !cityReady()) return; // not on the public solo page: there the last card leads on to the testimonies
   const host = document.body.appendChild(document.createElement("div"));
-  city = { host, close: import("../city/main").then((m) => m.openCity(host)) };
+  city = { host, close: import("../sea/main").then((m) => m.openSea(host)) };
 }
 function leaveCity() {
   if (!city) return;

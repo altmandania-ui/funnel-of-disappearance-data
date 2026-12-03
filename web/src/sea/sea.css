@@ -1,0 +1,28 @@
+/* The plate of animals: a dark ground, a light line, and one colour for the ones that cannot get away.
+   Each animal has its own ground and its own colour; the words sit in the margins. */
+.sea-body { margin: 0; background: #0D1B2A; overflow: hidden; }
+.sea { --ground: #0D1B2A; --ink: #E7E2D4; --mark: #62D6C0; position: fixed; inset: 0; z-index: 50; overflow: hidden; background: var(--ground); color: var(--ink); cursor: none; font-family: Atlas, "Arial Hebrew", sans-serif; -webkit-font-smoothing: antialiased; direction: ltr; text-align: left; user-select: none; -webkit-user-select: none; transition: background 0.6s ease; }
+.sea canvas { position: absolute; display: block; }
+.sea p { margin: 0; }
+.sea__tabs { position: absolute; display: flex; gap: 2.2vw; direction: rtl; align-items: baseline; }
+.sea__tabs button { all: unset; cursor: pointer; font-size: clamp(18px, 3.4vh, 38px); font-weight: 700; line-height: 1; opacity: 0.38; padding: 0.4vh 0; transition: opacity 0.3s; }
+.sea__tabs button:hover { opacity: 0.7; }
+.sea__tabs button[aria-pressed="true"] { opacity: 1; box-shadow: 0 3px 0 var(--mark); }
+.sea__say { position: absolute; direction: rtl; text-align: right; max-width: 70vw; }
+.sea__he { font-size: clamp(15px, 2.45vh, 27px); font-weight: 700; line-height: 1.25; text-wrap: balance; }
+.sea__he em { font-style: normal; color: var(--mark); }
+.sea__en { margin-top: 0.5vh !important; font-size: clamp(11px, 1.6vh, 17px); line-height: 1.3; direction: ltr; text-align: right; opacity: 0.85; }
+.sea__src { margin-top: 0.5vh !important; font-size: clamp(9px, 1.2vh, 13px); line-height: 1.35; direction: ltr; text-align: right; opacity: 0.6; }
+.sea__live { position: absolute; max-width: 30vw; font-size: clamp(9px, 1.2vh, 13px); line-height: 1.35; opacity: 0.75; }
+.sea__live a { color: inherit; text-decoration: none; border-bottom: 0.5px solid currentColor; cursor: none; }
+.sea__hint { position: absolute; font-size: clamp(11px, 1.5vh, 16px); opacity: 0.7; transition: opacity 1.2s ease; direction: rtl; }
+.sea__hint[data-off] { opacity: 0; }
+.sea__meter { position: absolute; left: 8px; top: 6px; font: 11px ui-monospace, monospace; opacity: 0.7; }
+.sea__card { position: absolute; z-index: 3; box-sizing: border-box; max-width: min(44vw, 620px); padding: 1.6vh 1.3vw; background: var(--ground); border: 1.5px solid var(--mark); direction: rtl; text-align: right; pointer-events: none; }
+.sea__card[hidden] { display: none; }
+.sea__card .sea__he { font-size: clamp(18px, 3.3vh, 36px); font-weight: 500; }
+.sea__card .sea__en { font-size: clamp(12px, 1.9vh, 20px); }
+.sea__card--small { border-color: var(--ink); padding: 0.8vh 0.8vw; }
+.sea__card--small .sea__he { font-size: clamp(13px, 2vh, 21px); }
+/* on the public site the small menu to the other parts sits over the plate's top-left corner */
+body:has(.sea) .p-menu { z-index: 60; }

@@ -1,0 +1,1458 @@
+{
+ "source": {
+  "name": "Walk Free — Global Slavery Index 2023 Dataset",
+  "credit": "Global Slavery Index 2023 Dataset, Minderoo Foundation, available from: www.globalslaveryindex.org",
+  "citation": "Walk Free 2023, The Global Slavery Index 2023, Minderoo Foundation. Available from: https://www.walkfree.org/global-slavery-index/downloads/",
+  "url": "https://www.walkfree.org/global-slavery-index/downloads/",
+  "file": "2023-Global-Slavery-Index-Data.xlsx, sheet \"GSI 2023 summary data\"",
+  "licence": "Global Slavery Index Data Licence (Minderoo Foundation). Provided without warranty; no connection with or endorsement by Minderoo Foundation is implied.",
+  "downloaded": "2026-12-03",
+  "year": 2023,
+  "referenceYear": 2021,
+  "populationSource": "United Nations, World Population Prospects 2019, rounded to the nearest thousand (as given in the dataset)"
+ },
+ "method": "Copied from the dataset by scripts/gsi2023.py. Nothing is estimated: countries without a prevalence estimate in the index keep null.",
+ "built": "2026-12-04",
+ "countries": [
+  {
+   "country": "Afghanistan",
+   "iso3": "AFG",
+   "region": "Asia and the Pacific",
+   "population": 38928000,
+   "prevalencePer1000": 12.9599723815918,
+   "estimatedPeople": 505000
+  },
+  {
+   "country": "Albania",
+   "iso3": "ALB",
+   "region": "Europe and Central Asia",
+   "population": 2878000,
+   "prevalencePer1000": 11.81394481658936,
+   "estimatedPeople": 34000
+  },
+  {
+   "country": "Algeria",
+   "iso3": "DZA",
+   "region": "Africa",
+   "population": 43851000,
+   "prevalencePer1000": 1.922730684280396,
+   "estimatedPeople": 84000
+  },
+  {
+   "country": "Angola",
+   "iso3": "AGO",
+   "region": "Africa",
+   "population": 32866000,
+   "prevalencePer1000": 4.136548519134521,
+   "estimatedPeople": 136000
+  },
+  {
+   "country": "Antigua and Barbuda",
+   "iso3": "ATG",
+   "region": "Americas",
+   "population": 98000,
+   "prevalencePer1000": null,
+   "estimatedPeople": null
+  },
+  {
+   "country": "Argentina",
+   "iso3": "ARG",
+   "region": "Americas",
+   "population": 45196000,
+   "prevalencePer1000": 4.178747653961182,
+   "estimatedPeople": 189000
+  },
+  {
+   "country": "Armenia",
+   "iso3": "ARM",
+   "region": "Europe and Central Asia",
+   "population": 2963000,
+   "prevalencePer1000": 8.938274383544922,
+   "estimatedPeople": 26000
+  },
+  {
+   "country": "Australia",
+   "iso3": "AUS",
+   "region": "Asia and the Pacific",
+   "population": 25500000,
+   "prevalencePer1000": 1.609539031982422,
+   "estimatedPeople": 41000
+  },
+  {
+   "country": "Austria",
+   "iso3": "AUT",
+   "region": "Europe and Central Asia",
+   "population": 9006000,
+   "prevalencePer1000": 1.855276346206665,
+   "estimatedPeople": 17000
+  },
+  {
+   "country": "Azerbaijan",
+   "iso3": "AZE",
+   "region": "Europe and Central Asia",
+   "population": 10139000,
+   "prevalencePer1000": 10.56178951263428,
+   "estimatedPeople": 107000
+  },
+  {
+   "country": "Bahamas",
+   "iso3": "BHS",
+   "region": "Americas",
+   "population": 393000,
+   "prevalencePer1000": null,
+   "estimatedPeople": null
+  },
+  {
+   "country": "Bahrain",
+   "iso3": "BHR",
+   "region": "Arab States",
+   "population": 1702000,
+   "prevalencePer1000": 6.736337385130479,
+   "estimatedPeople": 11000
+  },
+  {
+   "country": "Bangladesh",
+   "iso3": "BGD",
+   "region": "Asia and the Pacific",
+   "population": 164689000,
+   "prevalencePer1000": 7.056299209594727,
+   "estimatedPeople": 1162000
+  },
+  {
+   "country": "Barbados",
+   "iso3": "BRB",
+   "region": "Americas",
+   "population": 287000,
+   "prevalencePer1000": null,
+   "estimatedPeople": null
+  },
+  {
+   "country": "Belarus",
+   "iso3": "BLR",
+   "region": "Europe and Central Asia",
+   "population": 9449000,
+   "prevalencePer1000": 11.34423828125,
+   "estimatedPeople": 107000
+  },
+  {
+   "country": "Belgium",
+   "iso3": "BEL",
+   "region": "Europe and Central Asia",
+   "population": 11590000,
+   "prevalencePer1000": 0.9710318446159363,
+   "estimatedPeople": 11000
+  },
+  {
+   "country": "Belize",
+   "iso3": "BLZ",
+   "region": "Americas",
+   "population": 398000,
+   "prevalencePer1000": null,
+   "estimatedPeople": null
+  },
+  {
+   "country": "Benin",
+   "iso3": "BEN",
+   "region": "Africa",
+   "population": 12123000,
+   "prevalencePer1000": 3.042785406112671,
+   "estimatedPeople": 37000
+  },
+  {
+   "country": "Bolivia",
+   "iso3": "BOL",
+   "region": "Americas",
+   "population": 11673000,
+   "prevalencePer1000": 7.15239953994751,
+   "estimatedPeople": 83000
+  },
+  {
+   "country": "Bosnia and Herzegovina",
+   "iso3": "BIH",
+   "region": "Europe and Central Asia",
+   "population": 3281000,
+   "prevalencePer1000": 10.08794212341309,
+   "estimatedPeople": 33000
+  },
+  {
+   "country": "Botswana",
+   "iso3": "BWA",
+   "region": "Africa",
+   "population": 2352000,
+   "prevalencePer1000": 1.842855215072632,
+   "estimatedPeople": 4000
+  },
+  {
+   "country": "Brazil",
+   "iso3": "BRA",
+   "region": "Americas",
+   "population": 212559000,
+   "prevalencePer1000": 4.954716682434082,
+   "estimatedPeople": 1053000
+  },
+  {
+   "country": "Brunei Darussalam",
+   "iso3": "BRN",
+   "region": "Asia and the Pacific",
+   "population": 437000,
+   "prevalencePer1000": null,
+   "estimatedPeople": null
+  },
+  {
+   "country": "Bulgaria",
+   "iso3": "BGR",
+   "region": "Europe and Central Asia",
+   "population": 6948000,
+   "prevalencePer1000": 8.48421573638916,
+   "estimatedPeople": 59000
+  },
+  {
+   "country": "Burkina Faso",
+   "iso3": "BFA",
+   "region": "Africa",
+   "population": 20903000,
+   "prevalencePer1000": 3.701391696929932,
+   "estimatedPeople": 77000
+  },
+  {
+   "country": "Burundi",
+   "iso3": "BDI",
+   "region": "Africa",
+   "population": 11891000,
+   "prevalencePer1000": 7.5060715675354,
+   "estimatedPeople": 89000
+  },
+  {
+   "country": "Cambodia",
+   "iso3": "KHM",
+   "region": "Asia and the Pacific",
+   "population": 16719000,
+   "prevalencePer1000": 4.982629299163818,
+   "estimatedPeople": 83000
+  },
+  {
+   "country": "Cameroon",
+   "iso3": "CMR",
+   "region": "Africa",
+   "population": 26546000,
+   "prevalencePer1000": 5.846192359924316,
+   "estimatedPeople": 155000
+  },
+  {
+   "country": "Canada",
+   "iso3": "CAN",
+   "region": "Americas",
+   "population": 37742000,
+   "prevalencePer1000": 1.82606041431427,
+   "estimatedPeople": 69000
+  },
+  {
+   "country": "Cape Verde",
+   "iso3": "CPV",
+   "region": "Africa",
+   "population": null,
+   "prevalencePer1000": null,
+   "estimatedPeople": null
+  },
+  {
+   "country": "Central African Republic",
+   "iso3": "CAF",
+   "region": "Africa",
+   "population": 4830000,
+   "prevalencePer1000": 5.247385025024414,
+   "estimatedPeople": 25000
+  },
+  {
+   "country": "Chad",
+   "iso3": "TCD",
+   "region": "Africa",
+   "population": 16426000,
+   "prevalencePer1000": 5.881432056427002,
+   "estimatedPeople": 97000
+  },
+  {
+   "country": "Chile",
+   "iso3": "CHL",
+   "region": "Americas",
+   "population": 19116000,
+   "prevalencePer1000": 3.173375844955444,
+   "estimatedPeople": 61000
+  },
+  {
+   "country": "China",
+   "iso3": "CHN",
+   "region": "Asia and the Pacific",
+   "population": 1439324000,
+   "prevalencePer1000": 4.009806632995605,
+   "estimatedPeople": 5771000
+  },
+  {
+   "country": "Colombia",
+   "iso3": "COL",
+   "region": "Americas",
+   "population": 50883000,
+   "prevalencePer1000": 7.808035373687744,
+   "estimatedPeople": 397000
+  },
+  {
+   "country": "Costa Rica",
+   "iso3": "CRI",
+   "region": "Americas",
+   "population": 5094000,
+   "prevalencePer1000": 3.193997383117676,
+   "estimatedPeople": 16000
+  },
+  {
+   "country": "Côte d'Ivoire",
+   "iso3": "CIV",
+   "region": "Africa",
+   "population": 26378000,
+   "prevalencePer1000": 7.312020301818848,
+   "estimatedPeople": 193000
+  },
+  {
+   "country": "Croatia",
+   "iso3": "HRV",
+   "region": "Europe and Central Asia",
+   "population": 4105000,
+   "prevalencePer1000": 5.243167400360107,
+   "estimatedPeople": 22000
+  },
+  {
+   "country": "Cuba",
+   "iso3": "CUB",
+   "region": "Americas",
+   "population": 11327000,
+   "prevalencePer1000": 5.406132221221924,
+   "estimatedPeople": 61000
+  },
+  {
+   "country": "Cyprus",
+   "iso3": "CYP",
+   "region": "Europe and Central Asia",
+   "population": 1207000,
+   "prevalencePer1000": 8.044442176818848,
+   "estimatedPeople": 10000
+  },
+  {
+   "country": "Czechia",
+   "iso3": "CZE",
+   "region": "Europe and Central Asia",
+   "population": 10709000,
+   "prevalencePer1000": 4.240109443664551,
+   "estimatedPeople": 45000
+  },
+  {
+   "country": "Democratic Republic of the Congo",
+   "iso3": "COD",
+   "region": "Africa",
+   "population": 89561000,
+   "prevalencePer1000": 4.547229290008545,
+   "estimatedPeople": 407000
+  },
+  {
+   "country": "Denmark",
+   "iso3": "DNK",
+   "region": "Europe and Central Asia",
+   "population": 5792000,
+   "prevalencePer1000": 0.6420400738716125,
+   "estimatedPeople": 4000
+  },
+  {
+   "country": "Djibouti",
+   "iso3": "DJI",
+   "region": "Africa",
+   "population": 988000,
+   "prevalencePer1000": 7.135610103607178,
+   "estimatedPeople": 7000
+  },
+  {
+   "country": "Dominican Republic",
+   "iso3": "DOM",
+   "region": "Americas",
+   "population": 10848000,
+   "prevalencePer1000": 6.632640838623047,
+   "estimatedPeople": 72000
+  },
+  {
+   "country": "Ecuador",
+   "iso3": "ECU",
+   "region": "Americas",
+   "population": 17643000,
+   "prevalencePer1000": 7.63454008102417,
+   "estimatedPeople": 135000
+  },
+  {
+   "country": "Egypt",
+   "iso3": "EGY",
+   "region": "Africa",
+   "population": 102334000,
+   "prevalencePer1000": 4.315521240234375,
+   "estimatedPeople": 442000
+  },
+  {
+   "country": "El Salvador",
+   "iso3": "SLV",
+   "region": "Americas",
+   "population": 6486000,
+   "prevalencePer1000": 8.082976341247559,
+   "estimatedPeople": 52000
+  },
+  {
+   "country": "Equatorial Guinea",
+   "iso3": "GNQ",
+   "region": "Africa",
+   "population": 1403000,
+   "prevalencePer1000": 7.812037944793701,
+   "estimatedPeople": 11000
+  },
+  {
+   "country": "Eritrea",
+   "iso3": "ERI",
+   "region": "Africa",
+   "population": 3546000,
+   "prevalencePer1000": 90.28486633300781,
+   "estimatedPeople": 320000
+  },
+  {
+   "country": "Estonia",
+   "iso3": "EST",
+   "region": "Europe and Central Asia",
+   "population": 1327000,
+   "prevalencePer1000": 4.113351345062256,
+   "estimatedPeople": 5000
+  },
+  {
+   "country": "Eswatini",
+   "iso3": "SWZ",
+   "region": "Africa",
+   "population": 1160000,
+   "prevalencePer1000": 3.604331970214844,
+   "estimatedPeople": 4000
+  },
+  {
+   "country": "Ethiopia",
+   "iso3": "ETH",
+   "region": "Africa",
+   "population": 114964000,
+   "prevalencePer1000": 6.31956148147583,
+   "estimatedPeople": 727000
+  },
+  {
+   "country": "Fiji",
+   "iso3": "FJI",
+   "region": "Asia and the Pacific",
+   "population": 896000,
+   "prevalencePer1000": null,
+   "estimatedPeople": null
+  },
+  {
+   "country": "Finland",
+   "iso3": "FIN",
+   "region": "Europe and Central Asia",
+   "population": 5541000,
+   "prevalencePer1000": 1.412570953369141,
+   "estimatedPeople": 8000
+  },
+  {
+   "country": "France",
+   "iso3": "FRA",
+   "region": "Europe and Central Asia",
+   "population": 65274000,
+   "prevalencePer1000": 2.061271667480469,
+   "estimatedPeople": 135000
+  },
+  {
+   "country": "Gabon",
+   "iso3": "GAB",
+   "region": "Africa",
+   "population": 2226000,
+   "prevalencePer1000": 7.609169483184814,
+   "estimatedPeople": 17000
+  },
+  {
+   "country": "Gambia",
+   "iso3": "GMB",
+   "region": "Africa",
+   "population": 2417000,
+   "prevalencePer1000": 6.546003341674805,
+   "estimatedPeople": 16000
+  },
+  {
+   "country": "Georgia",
+   "iso3": "GEO",
+   "region": "Europe and Central Asia",
+   "population": 3989000,
+   "prevalencePer1000": 7.793662071228027,
+   "estimatedPeople": 31000
+  },
+  {
+   "country": "Germany",
+   "iso3": "DEU",
+   "region": "Europe and Central Asia",
+   "population": 83784000,
+   "prevalencePer1000": 0.5649979114532471,
+   "estimatedPeople": 47000
+  },
+  {
+   "country": "Ghana",
+   "iso3": "GHA",
+   "region": "Africa",
+   "population": 31073000,
+   "prevalencePer1000": 2.932558059692383,
+   "estimatedPeople": 91000
+  },
+  {
+   "country": "Greece",
+   "iso3": "GRC",
+   "region": "Europe and Central Asia",
+   "population": 10423000,
+   "prevalencePer1000": 6.368064880371094,
+   "estimatedPeople": 66000
+  },
+  {
+   "country": "Guatemala",
+   "iso3": "GTM",
+   "region": "Americas",
+   "population": 17916000,
+   "prevalencePer1000": 7.820735931396484,
+   "estimatedPeople": 140000
+  },
+  {
+   "country": "Guinea",
+   "iso3": "GIN",
+   "region": "Africa",
+   "population": 13133000,
+   "prevalencePer1000": 4.023453235626221,
+   "estimatedPeople": 53000
+  },
+  {
+   "country": "Guinea-Bissau",
+   "iso3": "GNB",
+   "region": "Africa",
+   "population": 1968000,
+   "prevalencePer1000": 4.495571136474609,
+   "estimatedPeople": 9000
+  },
+  {
+   "country": "Guyana",
+   "iso3": "GUY",
+   "region": "Americas",
+   "population": 787000,
+   "prevalencePer1000": 4.188868522644043,
+   "estimatedPeople": 3000
+  },
+  {
+   "country": "Haiti",
+   "iso3": "HTI",
+   "region": "Americas",
+   "population": 11403000,
+   "prevalencePer1000": 8.21799087524414,
+   "estimatedPeople": 94000
+  },
+  {
+   "country": "Honduras",
+   "iso3": "HND",
+   "region": "Americas",
+   "population": 9905000,
+   "prevalencePer1000": 6.95623779296875,
+   "estimatedPeople": 69000
+  },
+  {
+   "country": "Hong Kong",
+   "iso3": "HKG",
+   "region": "Asia and the Pacific",
+   "population": 7497000,
+   "prevalencePer1000": 2.762860774993896,
+   "estimatedPeople": 21000
+  },
+  {
+   "country": "Hungary",
+   "iso3": "HUN",
+   "region": "Europe and Central Asia",
+   "population": 9660000,
+   "prevalencePer1000": 6.565171718597412,
+   "estimatedPeople": 63000
+  },
+  {
+   "country": "Iceland",
+   "iso3": "ISL",
+   "region": "Europe and Central Asia",
+   "population": 341000,
+   "prevalencePer1000": null,
+   "estimatedPeople": null
+  },
+  {
+   "country": "India",
+   "iso3": "IND",
+   "region": "Asia and the Pacific",
+   "population": 1380004000,
+   "prevalencePer1000": 8.007246017456055,
+   "estimatedPeople": 11050000
+  },
+  {
+   "country": "Indonesia",
+   "iso3": "IDN",
+   "region": "Asia and the Pacific",
+   "population": 273524000,
+   "prevalencePer1000": 6.702832221984863,
+   "estimatedPeople": 1833000
+  },
+  {
+   "country": "Iran",
+   "iso3": "IRN",
+   "region": "Asia and the Pacific",
+   "population": 83993000,
+   "prevalencePer1000": 7.104307174682617,
+   "estimatedPeople": 597000
+  },
+  {
+   "country": "Iraq",
+   "iso3": "IRQ",
+   "region": "Arab States",
+   "population": 40223000,
+   "prevalencePer1000": 5.49226226733973,
+   "estimatedPeople": 221000
+  },
+  {
+   "country": "Ireland",
+   "iso3": "IRL",
+   "region": "Europe and Central Asia",
+   "population": 4938000,
+   "prevalencePer1000": 1.101991295814514,
+   "estimatedPeople": 5000
+  },
+  {
+   "country": "Israel",
+   "iso3": "ISR",
+   "region": "Europe and Central Asia",
+   "population": 8656000,
+   "prevalencePer1000": 3.792859554290771,
+   "estimatedPeople": 33000
+  },
+  {
+   "country": "Italy",
+   "iso3": "ITA",
+   "region": "Europe and Central Asia",
+   "population": 60462000,
+   "prevalencePer1000": 3.26297926902771,
+   "estimatedPeople": 197000
+  },
+  {
+   "country": "Jamaica",
+   "iso3": "JAM",
+   "region": "Americas",
+   "population": 2961000,
+   "prevalencePer1000": 7.287474155426025,
+   "estimatedPeople": 22000
+  },
+  {
+   "country": "Japan",
+   "iso3": "JPN",
+   "region": "Asia and the Pacific",
+   "population": 126476000,
+   "prevalencePer1000": 1.140809535980225,
+   "estimatedPeople": 144000
+  },
+  {
+   "country": "Jordan",
+   "iso3": "JOR",
+   "region": "Arab States",
+   "population": 10203000,
+   "prevalencePer1000": 10.005855967217204,
+   "estimatedPeople": 102000
+  },
+  {
+   "country": "Kazakhstan",
+   "iso3": "KAZ",
+   "region": "Europe and Central Asia",
+   "population": 18777000,
+   "prevalencePer1000": 11.06179714202881,
+   "estimatedPeople": 208000
+  },
+  {
+   "country": "Kenya",
+   "iso3": "KEN",
+   "region": "Africa",
+   "population": 53771000,
+   "prevalencePer1000": 5.003462791442871,
+   "estimatedPeople": 269000
+  },
+  {
+   "country": "Kosovo",
+   "iso3": "XKX",
+   "region": "Europe and Central Asia",
+   "population": null,
+   "prevalencePer1000": 8.021943092346191,
+   "estimatedPeople": 14000
+  },
+  {
+   "country": "Kuwait",
+   "iso3": "KWT",
+   "region": "Arab States",
+   "population": 4271000,
+   "prevalencePer1000": 12.959253188009185,
+   "estimatedPeople": 55000
+  },
+  {
+   "country": "Kyrgyzstan",
+   "iso3": "KGZ",
+   "region": "Europe and Central Asia",
+   "population": 6524000,
+   "prevalencePer1000": 8.725506782531738,
+   "estimatedPeople": 57000
+  },
+  {
+   "country": "Lao PDR",
+   "iso3": "LAO",
+   "region": "Asia and the Pacific",
+   "population": 7276000,
+   "prevalencePer1000": 5.161807537078857,
+   "estimatedPeople": 38000
+  },
+  {
+   "country": "Latvia",
+   "iso3": "LVA",
+   "region": "Europe and Central Asia",
+   "population": 1886000,
+   "prevalencePer1000": 3.378555059432983,
+   "estimatedPeople": 6000
+  },
+  {
+   "country": "Lebanon",
+   "iso3": "LBN",
+   "region": "Arab States",
+   "population": 6825000,
+   "prevalencePer1000": 7.567281429788705,
+   "estimatedPeople": 52000
+  },
+  {
+   "country": "Lesotho",
+   "iso3": "LSO",
+   "region": "Africa",
+   "population": 2142000,
+   "prevalencePer1000": 1.646948337554932,
+   "estimatedPeople": 4000
+  },
+  {
+   "country": "Liberia",
+   "iso3": "LBR",
+   "region": "Africa",
+   "population": 5058000,
+   "prevalencePer1000": 3.14580249786377,
+   "estimatedPeople": 16000
+  },
+  {
+   "country": "Libya",
+   "iso3": "LBY",
+   "region": "Africa",
+   "population": 6871000,
+   "prevalencePer1000": 6.821667194366455,
+   "estimatedPeople": 47000
+  },
+  {
+   "country": "Liechtenstein",
+   "iso3": "LIE",
+   "region": "Europe and Central Asia",
+   "population": null,
+   "prevalencePer1000": null,
+   "estimatedPeople": null
+  },
+  {
+   "country": "Lithuania",
+   "iso3": "LTU",
+   "region": "Europe and Central Asia",
+   "population": 2722000,
+   "prevalencePer1000": 6.085984230041504,
+   "estimatedPeople": 17000
+  },
+  {
+   "country": "Luxembourg",
+   "iso3": "LUX",
+   "region": "Europe and Central Asia",
+   "population": 626000,
+   "prevalencePer1000": null,
+   "estimatedPeople": null
+  },
+  {
+   "country": "Madagascar",
+   "iso3": "MDG",
+   "region": "Africa",
+   "population": 27691000,
+   "prevalencePer1000": 4.572755336761475,
+   "estimatedPeople": 127000
+  },
+  {
+   "country": "Malawi",
+   "iso3": "MWI",
+   "region": "Africa",
+   "population": 19130000,
+   "prevalencePer1000": 4.865484237670898,
+   "estimatedPeople": 93000
+  },
+  {
+   "country": "Malaysia",
+   "iso3": "MYS",
+   "region": "Asia and the Pacific",
+   "population": 32366000,
+   "prevalencePer1000": 6.255043506622314,
+   "estimatedPeople": 202000
+  },
+  {
+   "country": "Maldives",
+   "iso3": "MDV",
+   "region": "Asia and the Pacific",
+   "population": 541000,
+   "prevalencePer1000": null,
+   "estimatedPeople": null
+  },
+  {
+   "country": "Mali",
+   "iso3": "MLI",
+   "region": "Africa",
+   "population": 20251000,
+   "prevalencePer1000": 5.233090400695801,
+   "estimatedPeople": 106000
+  },
+  {
+   "country": "Malta",
+   "iso3": "MLT",
+   "region": "Europe and Central Asia",
+   "population": 442000,
+   "prevalencePer1000": null,
+   "estimatedPeople": null
+  },
+  {
+   "country": "Mauritania",
+   "iso3": "MRT",
+   "region": "Africa",
+   "population": 4650000,
+   "prevalencePer1000": 32.01548385620117,
+   "estimatedPeople": 149000
+  },
+  {
+   "country": "Mauritius",
+   "iso3": "MUS",
+   "region": "Africa",
+   "population": 1272000,
+   "prevalencePer1000": 1.507123351097107,
+   "estimatedPeople": 2000
+  },
+  {
+   "country": "Mexico",
+   "iso3": "MEX",
+   "region": "Americas",
+   "population": 128933000,
+   "prevalencePer1000": 6.589330673217773,
+   "estimatedPeople": 850000
+  },
+  {
+   "country": "Moldova",
+   "iso3": "MDA",
+   "region": "Europe and Central Asia",
+   "population": 4034000,
+   "prevalencePer1000": 9.474068641662598,
+   "estimatedPeople": 38000
+  },
+  {
+   "country": "Mongolia",
+   "iso3": "MNG",
+   "region": "Asia and the Pacific",
+   "population": 3278000,
+   "prevalencePer1000": 4.044466495513916,
+   "estimatedPeople": 13000
+  },
+  {
+   "country": "Montenegro",
+   "iso3": "MNE",
+   "region": "Europe and Central Asia",
+   "population": 628000,
+   "prevalencePer1000": null,
+   "estimatedPeople": null
+  },
+  {
+   "country": "Morocco",
+   "iso3": "MAR",
+   "region": "Africa",
+   "population": 36911000,
+   "prevalencePer1000": 2.292283058166504,
+   "estimatedPeople": 85000
+  },
+  {
+   "country": "Mozambique",
+   "iso3": "MOZ",
+   "region": "Africa",
+   "population": 31255000,
+   "prevalencePer1000": 2.974953413009644,
+   "estimatedPeople": 93000
+  },
+  {
+   "country": "Myanmar",
+   "iso3": "MMR",
+   "region": "Asia and the Pacific",
+   "population": 54410000,
+   "prevalencePer1000": 12.07966709136963,
+   "estimatedPeople": 657000
+  },
+  {
+   "country": "Namibia",
+   "iso3": "NAM",
+   "region": "Africa",
+   "population": 2541000,
+   "prevalencePer1000": 2.351321458816528,
+   "estimatedPeople": 6000
+  },
+  {
+   "country": "Nepal",
+   "iso3": "NPL",
+   "region": "Asia and the Pacific",
+   "population": 29137000,
+   "prevalencePer1000": 3.322043418884277,
+   "estimatedPeople": 97000
+  },
+  {
+   "country": "Netherlands",
+   "iso3": "NLD",
+   "region": "Europe and Central Asia",
+   "population": 17135000,
+   "prevalencePer1000": 0.5684135556221008,
+   "estimatedPeople": 10000
+  },
+  {
+   "country": "New Zealand",
+   "iso3": "NZL",
+   "region": "Asia and the Pacific",
+   "population": 4822000,
+   "prevalencePer1000": 1.611743211746216,
+   "estimatedPeople": 8000
+  },
+  {
+   "country": "Nicaragua",
+   "iso3": "NIC",
+   "region": "Americas",
+   "population": 6625000,
+   "prevalencePer1000": 7.343417167663574,
+   "estimatedPeople": 49000
+  },
+  {
+   "country": "Niger",
+   "iso3": "NER",
+   "region": "Africa",
+   "population": 24207000,
+   "prevalencePer1000": 4.645125389099121,
+   "estimatedPeople": 112000
+  },
+  {
+   "country": "Nigeria",
+   "iso3": "NGA",
+   "region": "Africa",
+   "population": 206140000,
+   "prevalencePer1000": 7.81476354598999,
+   "estimatedPeople": 1611000
+  },
+  {
+   "country": "North Korea",
+   "iso3": "PRK",
+   "region": "Asia and the Pacific",
+   "population": 25779000,
+   "prevalencePer1000": 104.6,
+   "estimatedPeople": 2696000
+  },
+  {
+   "country": "North Macedonia",
+   "iso3": "MKD",
+   "region": "Europe and Central Asia",
+   "population": 2083000,
+   "prevalencePer1000": 12.60249519348145,
+   "estimatedPeople": 26000
+  },
+  {
+   "country": "Norway",
+   "iso3": "NOR",
+   "region": "Europe and Central Asia",
+   "population": 5421000,
+   "prevalencePer1000": 0.5151357054710388,
+   "estimatedPeople": 3000
+  },
+  {
+   "country": "Oman",
+   "iso3": "OMN",
+   "region": "Arab States",
+   "population": 5107000,
+   "prevalencePer1000": 6.500495535800399,
+   "estimatedPeople": 33000
+  },
+  {
+   "country": "Pakistan",
+   "iso3": "PAK",
+   "region": "Asia and the Pacific",
+   "population": 220892000,
+   "prevalencePer1000": 10.63333225250244,
+   "estimatedPeople": 2349000
+  },
+  {
+   "country": "Palau",
+   "iso3": "PLW",
+   "region": "Asia and the Pacific",
+   "population": null,
+   "prevalencePer1000": null,
+   "estimatedPeople": null
+  },
+  {
+   "country": "Panama",
+   "iso3": "PAN",
+   "region": "Americas",
+   "population": 4315000,
+   "prevalencePer1000": 4.661962509155273,
+   "estimatedPeople": 20000
+  },
+  {
+   "country": "Papua New Guinea",
+   "iso3": "PNG",
+   "region": "Asia and the Pacific",
+   "population": 8947000,
+   "prevalencePer1000": 10.34617519378662,
+   "estimatedPeople": 93000
+  },
+  {
+   "country": "Paraguay",
+   "iso3": "PRY",
+   "region": "Americas",
+   "population": 7133000,
+   "prevalencePer1000": 6.417139530181885,
+   "estimatedPeople": 46000
+  },
+  {
+   "country": "Peru",
+   "iso3": "PER",
+   "region": "Americas",
+   "population": 32972000,
+   "prevalencePer1000": 7.098518371582031,
+   "estimatedPeople": 234000
+  },
+  {
+   "country": "Philippines",
+   "iso3": "PHL",
+   "region": "Asia and the Pacific",
+   "population": 109581000,
+   "prevalencePer1000": 7.842455863952637,
+   "estimatedPeople": 859000
+  },
+  {
+   "country": "Poland",
+   "iso3": "POL",
+   "region": "Europe and Central Asia",
+   "population": 37847000,
+   "prevalencePer1000": 5.510272026062012,
+   "estimatedPeople": 209000
+  },
+  {
+   "country": "Portugal",
+   "iso3": "PRT",
+   "region": "Europe and Central Asia",
+   "population": 10197000,
+   "prevalencePer1000": 3.813815355300903,
+   "estimatedPeople": 39000
+  },
+  {
+   "country": "Qatar",
+   "iso3": "QAT",
+   "region": "Arab States",
+   "population": 2881000,
+   "prevalencePer1000": 6.804503562827048,
+   "estimatedPeople": 20000
+  },
+  {
+   "country": "Republic of the Congo",
+   "iso3": "COG",
+   "region": "Africa",
+   "population": 5518000,
+   "prevalencePer1000": 7.990757942199707,
+   "estimatedPeople": 44000
+  },
+  {
+   "country": "Romania",
+   "iso3": "ROU",
+   "region": "Europe and Central Asia",
+   "population": 19238000,
+   "prevalencePer1000": 7.549961566925049,
+   "estimatedPeople": 145000
+  },
+  {
+   "country": "Russia",
+   "iso3": "RUS",
+   "region": "Europe and Central Asia",
+   "population": 145934000,
+   "prevalencePer1000": 13.01579189300537,
+   "estimatedPeople": 1899000
+  },
+  {
+   "country": "Rwanda",
+   "iso3": "RWA",
+   "region": "Africa",
+   "population": 12952000,
+   "prevalencePer1000": 4.252303600311279,
+   "estimatedPeople": 55000
+  },
+  {
+   "country": "Saint Lucia",
+   "iso3": "LCA",
+   "region": "Americas",
+   "population": 184000,
+   "prevalencePer1000": null,
+   "estimatedPeople": null
+  },
+  {
+   "country": "Saint Vincent and the Grenadines",
+   "iso3": "VCT",
+   "region": "Americas",
+   "population": 111000,
+   "prevalencePer1000": null,
+   "estimatedPeople": null
+  },
+  {
+   "country": "Saudi Arabia",
+   "iso3": "SAU",
+   "region": "Arab States",
+   "population": 34814000,
+   "prevalencePer1000": 21.26152055941187,
+   "estimatedPeople": 740000
+  },
+  {
+   "country": "Senegal",
+   "iso3": "SEN",
+   "region": "Africa",
+   "population": 16744000,
+   "prevalencePer1000": 2.941902160644531,
+   "estimatedPeople": 49000
+  },
+  {
+   "country": "Serbia",
+   "iso3": "SRB",
+   "region": "Europe and Central Asia",
+   "population": 8737000,
+   "prevalencePer1000": 7.015529632568359,
+   "estimatedPeople": 61000
+  },
+  {
+   "country": "Seychelles",
+   "iso3": "SYC",
+   "region": "Africa",
+   "population": 98000,
+   "prevalencePer1000": null,
+   "estimatedPeople": null
+  },
+  {
+   "country": "Sierra Leone",
+   "iso3": "SLE",
+   "region": "Africa",
+   "population": 7977000,
+   "prevalencePer1000": 3.402239561080933,
+   "estimatedPeople": 27000
+  },
+  {
+   "country": "Singapore",
+   "iso3": "SGP",
+   "region": "Asia and the Pacific",
+   "population": 5850000,
+   "prevalencePer1000": 2.133502960205078,
+   "estimatedPeople": 12000
+  },
+  {
+   "country": "Slovakia",
+   "iso3": "SVK",
+   "region": "Europe and Central Asia",
+   "population": 5460000,
+   "prevalencePer1000": 7.651405811309814,
+   "estimatedPeople": 42000
+  },
+  {
+   "country": "Slovenia",
+   "iso3": "SVN",
+   "region": "Europe and Central Asia",
+   "population": 2079000,
+   "prevalencePer1000": 4.448514461517334,
+   "estimatedPeople": 9000
+  },
+  {
+   "country": "Solomon Islands",
+   "iso3": "SLB",
+   "region": "Asia and the Pacific",
+   "population": 687000,
+   "prevalencePer1000": null,
+   "estimatedPeople": null
+  },
+  {
+   "country": "Somalia",
+   "iso3": "SOM",
+   "region": "Africa",
+   "population": 15893000,
+   "prevalencePer1000": 6.173291206359863,
+   "estimatedPeople": 98000
+  },
+  {
+   "country": "South Africa",
+   "iso3": "ZAF",
+   "region": "Africa",
+   "population": 59309000,
+   "prevalencePer1000": 2.662498235702515,
+   "estimatedPeople": 158000
+  },
+  {
+   "country": "South Korea",
+   "iso3": "KOR",
+   "region": "Asia and the Pacific",
+   "population": 51269000,
+   "prevalencePer1000": 3.502935409545898,
+   "estimatedPeople": 180000
+  },
+  {
+   "country": "South Sudan",
+   "iso3": "SSD",
+   "region": "Africa",
+   "population": 11194000,
+   "prevalencePer1000": 10.29315185546875,
+   "estimatedPeople": 115000
+  },
+  {
+   "country": "Spain",
+   "iso3": "ESP",
+   "region": "Europe and Central Asia",
+   "population": 46755000,
+   "prevalencePer1000": 2.312372207641602,
+   "estimatedPeople": 108000
+  },
+  {
+   "country": "Sri Lanka",
+   "iso3": "LKA",
+   "region": "Asia and the Pacific",
+   "population": 21413000,
+   "prevalencePer1000": 6.470595836639404,
+   "estimatedPeople": 139000
+  },
+  {
+   "country": "Sudan",
+   "iso3": "SDN",
+   "region": "Africa",
+   "population": 43849000,
+   "prevalencePer1000": 3.974432945251465,
+   "estimatedPeople": 174000
+  },
+  {
+   "country": "Suriname",
+   "iso3": "SUR",
+   "region": "Americas",
+   "population": 587000,
+   "prevalencePer1000": null,
+   "estimatedPeople": null
+  },
+  {
+   "country": "Sweden",
+   "iso3": "SWE",
+   "region": "Europe and Central Asia",
+   "population": 10099000,
+   "prevalencePer1000": 0.5693487524986267,
+   "estimatedPeople": 6000
+  },
+  {
+   "country": "Switzerland",
+   "iso3": "CHE",
+   "region": "Europe and Central Asia",
+   "population": 8655000,
+   "prevalencePer1000": 0.4981281459331512,
+   "estimatedPeople": 4000
+  },
+  {
+   "country": "Syria",
+   "iso3": "SYR",
+   "region": "Arab States",
+   "population": 17501000,
+   "prevalencePer1000": 8.733797199233372,
+   "estimatedPeople": 153000
+  },
+  {
+   "country": "Taiwan",
+   "iso3": "TWN",
+   "region": "Asia and the Pacific",
+   "population": 23817000,
+   "prevalencePer1000": 1.68527090549469,
+   "estimatedPeople": 40000
+  },
+  {
+   "country": "Tajikistan",
+   "iso3": "TJK",
+   "region": "Europe and Central Asia",
+   "population": 9538000,
+   "prevalencePer1000": 13.95576953887939,
+   "estimatedPeople": 133000
+  },
+  {
+   "country": "Tanzania",
+   "iso3": "TZA",
+   "region": "Africa",
+   "population": 59734000,
+   "prevalencePer1000": 2.85969066619873,
+   "estimatedPeople": 171000
+  },
+  {
+   "country": "Thailand",
+   "iso3": "THA",
+   "region": "Asia and the Pacific",
+   "population": 69800000,
+   "prevalencePer1000": 5.741637706756592,
+   "estimatedPeople": 401000
+  },
+  {
+   "country": "Timor-Leste",
+   "iso3": "TLS",
+   "region": "Asia and the Pacific",
+   "population": 1318000,
+   "prevalencePer1000": 6.050777912139893,
+   "estimatedPeople": 8000
+  },
+  {
+   "country": "Togo",
+   "iso3": "TGO",
+   "region": "Africa",
+   "population": 8279000,
+   "prevalencePer1000": 3.349859714508057,
+   "estimatedPeople": 28000
+  },
+  {
+   "country": "Trinidad and Tobago",
+   "iso3": "TTO",
+   "region": "Americas",
+   "population": 1399000,
+   "prevalencePer1000": 4.73182487487793,
+   "estimatedPeople": 7000
+  },
+  {
+   "country": "Tunisia",
+   "iso3": "TUN",
+   "region": "Africa",
+   "population": 11819000,
+   "prevalencePer1000": 2.316662788391113,
+   "estimatedPeople": 27000
+  },
+  {
+   "country": "Türkiye",
+   "iso3": "TUR",
+   "region": "Europe and Central Asia",
+   "population": 84339000,
+   "prevalencePer1000": 15.64948081970215,
+   "estimatedPeople": 1320000
+  },
+  {
+   "country": "Turkmenistan",
+   "iso3": "TKM",
+   "region": "Europe and Central Asia",
+   "population": 6031000,
+   "prevalencePer1000": 11.87536239624023,
+   "estimatedPeople": 72000
+  },
+  {
+   "country": "Uganda",
+   "iso3": "UGA",
+   "region": "Africa",
+   "population": 45741000,
+   "prevalencePer1000": 4.151514053344727,
+   "estimatedPeople": 190000
+  },
+  {
+   "country": "Ukraine",
+   "iso3": "UKR",
+   "region": "Europe and Central Asia",
+   "population": 43734000,
+   "prevalencePer1000": 12.79318714141846,
+   "estimatedPeople": 559000
+  },
+  {
+   "country": "United Arab Emirates",
+   "iso3": "ARE",
+   "region": "Arab States",
+   "population": 9890000,
+   "prevalencePer1000": 13.36672792369608,
+   "estimatedPeople": 132000
+  },
+  {
+   "country": "United Kingdom",
+   "iso3": "GBR",
+   "region": "Europe and Central Asia",
+   "population": 67886000,
+   "prevalencePer1000": 1.803719639778137,
+   "estimatedPeople": 122000
+  },
+  {
+   "country": "United States of America",
+   "iso3": "USA",
+   "region": "Americas",
+   "population": 331003000,
+   "prevalencePer1000": 3.29526686668396,
+   "estimatedPeople": 1091000
+  },
+  {
+   "country": "Uruguay",
+   "iso3": "URY",
+   "region": "Americas",
+   "population": 3474000,
+   "prevalencePer1000": 1.888077855110168,
+   "estimatedPeople": 7000
+  },
+  {
+   "country": "Uzbekistan",
+   "iso3": "UZB",
+   "region": "Europe and Central Asia",
+   "population": 33469000,
+   "prevalencePer1000": 7.440157890319824,
+   "estimatedPeople": 249000
+  },
+  {
+   "country": "Vanuatu",
+   "iso3": "VUT",
+   "region": "Asia and the Pacific",
+   "population": 307000,
+   "prevalencePer1000": null,
+   "estimatedPeople": null
+  },
+  {
+   "country": "Venezuela",
+   "iso3": "VEN",
+   "region": "Americas",
+   "population": 28436000,
+   "prevalencePer1000": 9.482327461242676,
+   "estimatedPeople": 270000
+  },
+  {
+   "country": "Viet Nam",
+   "iso3": "VNM",
+   "region": "Asia and the Pacific",
+   "population": 97339000,
+   "prevalencePer1000": 4.067520141601563,
+   "estimatedPeople": 396000
+  },
+  {
+   "country": "Yemen",
+   "iso3": "YEM",
+   "region": "Arab States",
+   "population": 29826000,
+   "prevalencePer1000": 6.049450596413327,
+   "estimatedPeople": 180000
+  },
+  {
+   "country": "Zambia",
+   "iso3": "ZMB",
+   "region": "Africa",
+   "population": 18384000,
+   "prevalencePer1000": 5.092990398406982,
+   "estimatedPeople": 94000
+  },
+  {
+   "country": "Zimbabwe",
+   "iso3": "ZWE",
+   "region": "Africa",
+   "population": 14863000,
+   "prevalencePer1000": 4.981103897094727,
+   "estimatedPeople": 74000
+  }
+ ]
+}

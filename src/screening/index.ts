@@ -107,6 +107,8 @@ export function mountScreening(app: Hono, webDist: string, port: number) {
   app.get("/control", page("control"));
   app.get("/film", page("screen"));
   app.get("/testimonies", page("testimonies"));
+  // the last piece on the projector, on its own (the projector page opens it over the closing cards)
+  app.get("/animals", page("sea"));
 
   // the graph is read from disk on every request, so editing it needs no rebuild
   app.get("/film/graph.json", (c) => {
