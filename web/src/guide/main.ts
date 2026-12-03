@@ -77,32 +77,33 @@ const TEXT: Record<string, { what: [string, string]; facts: [string, string] }> 
   art: { what: ["מיצב נתונים חי: המספרים הופכים לתמונה ולצליל.", "A live data installation: the numbers become image and sound."], facts: ["קול חזק והבהובים", "Loud sound and flicker"] },
 };
 
-// ---- the map, in a field 1200 wide and 820 tall (drawn for left-to-right; mirrored for Hebrew)
-const STOPS: Record<string, Pt> = { film: [600, 150], testimonies: [960, 380], art: [600, 600] };
+// ---- the map, in a field 1200 wide and 600 tall (drawn for left-to-right; mirrored for Hebrew).
+// The whole page is one screen: guide.css scales this field to whatever the window is.
+const STOPS: Record<string, Pt> = { film: [560, 150], testimonies: [820, 300], art: [1060, 150] };
 const walk = (a: Pt, c: Pt, b: Pt, seed: number) => {
   const pts = bend(a, c, b);
   const [px, py] = pts[pts.length - 3]!, [ex, ey] = b;
   const ang = Math.atan2(ey - py, ex - px), tip = (da: number): Pt => [ex - Math.cos(ang + da) * 16, ey - Math.sin(ang + da) * 16];
   return line(hand(pts, seed, 1.6), "g-line--walk") + line(hand([tip(0.5), b, tip(-0.5)], seed + 50, 0.6), "g-line--tip");
 };
-const PEOPLE: [number, number, number][] = [[1085, 70, 0.62], [150, 96, 0.55], [356, 60, 0.5], [262, 650, 0.6], [80, 560, 0.5], [1100, 660, 0.58], [842, 716, 0.5], [390, 716, 0.46], [1010, 190, 0.44]];
-const MISSING: [number, number, number] = [822, 84, 0.8];
+const PEOPLE: [number, number, number][] = [[110, 40, 0.6], [300, 70, 0.48], [70, 500, 0.55], [240, 520, 0.62], [400, 505, 0.46], [520, 440, 0.5], [640, 500, 0.6], [1010, 470, 0.52], [1150, 420, 0.6], [1120, 520, 0.45], [920, 28, 0.42]];
+const MISSING: [number, number, number] = [770, 34, 0.74];
 /** the one who is not found: the same size as the others, and only an outline */
 const gone = (x: number, y: number, k: number) => {
   const at = (pts: Pt[]): Pt[] => pts.map(([px, py]) => [x + px * k, y + py * k]);
   const head = Array.from({ length: 12 }, (_, i): Pt => [20 + Math.cos((i / 12) * Math.PI * 2) * 6.5, 9 + Math.sin((i / 12) * Math.PI * 2) * 7]);
   return `<path class="g-missing" d="${hand(at(head), 41, 0.25, true)}"/><path class="g-missing" d="${hand(at([[9, 25], [20, 20], [31, 25], [29, 56], [28, 88], [22, 88], [20, 62], [18, 88], [12, 88], [11, 56]]), 42, 0.3, true)}"/>`;
 };
-const field = `<svg class="g-ink" viewBox="0 0 1200 820" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+const field = `<svg class="g-ink" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
   <defs>${[1, 2, 3].map((i) => `<filter id="boil${i}" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="${i * 7}"/><feDisplacementMap in="SourceGraphic" scale="${i === 1 ? 2.2 : 3.4}"/></filter>`).join("")}
-    <mask id="reveal"><path class="g-reveal" pathLength="1" d="M420 236 Q430 130 528 165 L690 160 Q900 190 948 298 L960 650 Q900 705 716 622" /></mask></defs>
+    <mask id="reveal"><path class="g-reveal" pathLength="1" d="M392 196 Q410 96 492 140 L626 146 Q770 150 812 236 L872 258 Q900 150 992 148" /></mask></defs>
   <g class="g-people" filter="url(#boil1)">${PEOPLE.map(([x, y, k], i) => `<path d="${person(31 + i * 5, x, y, k)}"/>`).join("")}
     ${gone(...MISSING)}</g>
   <g mask="url(#reveal)" filter="url(#boil1)">
-    ${walk([420, 236], [430, 130], [528, 165], 1)}${walk([690, 160], [900, 190], [948, 298], 2)}${walk([960, 650], [900, 705], [716, 622], 3)}</g>
+    ${walk([392, 196], [410, 96], [492, 140], 1)}${walk([626, 146], [770, 150], [812, 236], 2)}${walk([872, 258], [900, 150], [992, 148], 3)}</g>
 </svg>`;
 
-const stop = (p: (typeof PARTS)[number], i: number) => `<a class="g-stop g-stop--${p.id}" href="${partUrl(p.id, lang)}" style="--x:${(STOPS[p.id]![0] / 12).toFixed(2)}%;--y:${(STOPS[p.id]![1] / 8.2).toFixed(2)}%">
+const stop = (p: (typeof PARTS)[number], i: number) => `<a class="g-stop g-stop--${p.id}" href="${partUrl(p.id, lang)}" style="--x:${(STOPS[p.id]![0] / 16).toFixed(3)}rem;--y:${(STOPS[p.id]![1] / 16).toFixed(3)}rem">
     <span class="g-stop__draw"><svg class="g-doodle" viewBox="0 0 120 100" aria-hidden="true">${DOODLE[p.id]!()}</svg><span class="g-stop__pen" data-seed="${i + 3}"></span></span>
     <span class="g-stop__n">${p.n}</span>
     <span class="g-stop__name">${t(p.he, p.en)}</span>
@@ -122,7 +123,7 @@ byId("app").innerHTML = `
       <p class="g-lead">${t("עבודה על סחר בבני אדם, בשלושה חלקים. הקו מסמן את הסדר המומלץ, אבל אפשר להתחיל מכל מקום.", "A work about human trafficking, in three parts. The line marks the recommended order, but you can start anywhere.")}</p>
       <p class="g-hint">${t("מומלץ להתחיל בסרט", "Best to start with the film")}</p>
     </div>
-    <span class="g-404" style="--x:${(MISSING[0] / 12 + 4.4).toFixed(1)}%;--y:${(MISSING[1] / 8.2 + 2.5).toFixed(1)}%">404</span>
+    <span class="g-404" style="--x:${((MISSING[0] + 48) / 16).toFixed(2)}rem;--y:${((MISSING[1] + 14) / 16).toFixed(2)}rem">404</span>
     ${PARTS.map(stop).join("")}
   </div>
   <p class="g-note">${t("העבודה עוסקת בסחר בבני אדם ובעבדות מודרנית. אין בה תמונות קשות.", "The work deals with human trafficking and modern slavery. It contains no graphic images.")}</p>`;
