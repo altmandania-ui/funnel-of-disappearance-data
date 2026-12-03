@@ -1,0 +1,21 @@
+{
+  "note": "Familiar things used for scale on the last screen (web/src/scale). Entered by hand; each with its source and the date it was read.",
+  "teddy_stadium": {
+    "name_he": "אצטדיון טדי",
+    "name_en": "Teddy Stadium",
+    "city_en": "Jerusalem",
+    "seats": 31733,
+    "source": "Wikipedia, Teddy Stadium (citing Beitar Jerusalem FC)",
+    "url": "https://en.wikipedia.org/wiki/Teddy_Stadium",
+    "checked": "2026-12-04",
+    "caveat": "Wikipedia gives Ramat Gan Stadium 41,583 seats, of which 13,370 are permitted for use, so 'Israel's largest stadium' holds only for stadiums in full use. The piece does not make that claim."
+  },
+  "class": {
+    "people": 20,
+    "source": "Dania's brief for this piece: the size of the class in the room. Not a figure from any dataset.",
+    "entered": "2026-12-04"
+  },
+  "one_in": {
+    "note": "Dania's decision, 2026-12-04: the room sizes are worked out from the rates rounded to one decimal (3.8 and 6.4 per 1,000), giving 263 and 156; the unrounded rates would give 264 and 157."
+  }
+}
