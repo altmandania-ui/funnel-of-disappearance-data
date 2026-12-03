@@ -10,6 +10,7 @@ import { loadOutroData, outroCards, type OutroCard } from "./outro";
 import { drawPens, penCircle } from "./pen";
 import { connect } from "./socket";
 import { connectLocal, setLocalGraph, type LocalLink } from "./local";
+import { mountPartsMenu, PUBLIC } from "../ui/parts";
 
 /**
  * The projector. Before the film: the code to scan. Then the film: ONE main file that plays
@@ -651,6 +652,12 @@ function soloApp(s: RoomState) {
     appFrame = null;
   }
 }
+if (SOLO && PUBLIC) {
+  // the way to the site's other parts: out of sight while the film plays, back when the pointer moves
+  mountPartsMenu("film");
+  let asleep = 0;
+  addEventListener("pointermove", () => { document.body.classList.add("p-awake"); clearTimeout(asleep); asleep = window.setTimeout(() => document.body.classList.remove("p-awake"), 2500); });
+}
 if (SOLO) {
   const act = (target: EventTarget | null) => {
     const el = target instanceof Element ? target : null;
@@ -674,6 +681,7 @@ function tick() {
   if (left && state?.deadline) left.textContent = `00:${pad(Math.max(0, Math.ceil((state.deadline - link.now()) / 1000)))}`;
   // no network: the vote still closes on time, with the default
   if (state?.phase === "decision" && state.deadline && !link.online() && link.now() > state.deadline) decideAlone(null);
+  if (city && mode !== "outro") leaveCity(); // the presenter reset the room or went back into the film
   if (mode === "outro") {
     render();
     // the song fades where the graph says (a phrase ending), not when the cards happen to finish
@@ -701,8 +709,29 @@ function decideAlone(forced: Choice | null) {
   render();
 }
 
+// ---- The City (web/src/city): the last piece, a street someone from the room walks with the mouse.
+// It opens over the code card, once the song has faded: with a click, or the C key. Shift+Escape returns to the code
+// (plain Escape belongs to the piece: it steps back out of a window or a cross-section).
+let city: { host: HTMLElement; close: Promise<() => void> } | null = null;
+const cityReady = () => mode === "outro" && cards.length > 0 && cardNow === cards.length - 1 && (song.paused || song.volume === 0 || !song.getAttribute("src"));
+function enterCity() {
+  if (city || !cityReady()) return;
+  const host = document.body.appendChild(document.createElement("div"));
+  city = { host, close: import("../city/main").then((m) => m.openCity(host)) };
+}
+function leaveCity() {
+  if (!city) return;
+  const { host, close } = city;
+  city = null;
+  void close.then((done) => { done(); host.remove(); });
+}
+addEventListener("click", () => { if (!city) enterCity(); });
+
 addEventListener("keydown", (event) => {
   unlock();
+  if (city && event.key === "Escape" && event.shiftKey) { leaveCity(); return; }
+  if (city) return;
+  if (event.key.toLowerCase() === "c" && cityReady()) { event.preventDefault(); enterCity(); return; }
   if (!state) return;
   if (state.phase === "join" && event.key === "Enter") {
     event.preventDefault();

@@ -1,0 +1,32 @@
+/* The way between the site's parts (ui/parts.ts). */
+.p-links { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; font-size: 15px; }
+.p-links__a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 6px 14px; border: 0.9px solid currentColor; color: inherit; text-decoration: none; }
+.p-links__a b { font-family: "Index Mono", "Cousine", Menlo, monospace; font-weight: 400; opacity: 0.6; }
+.p-links__a:hover, .p-links__a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.p-links__a[aria-current] { background: #262624; color: #e8e6df; border-color: #262624; }
+
+.p-menu { position: fixed; z-index: 30; top: 12px; left: 12px; direction: ltr; font: 14px/1.2 "Index Mono", "Cousine", Menlo, Consolas, monospace; color: #e8e6df; transition: opacity 0.4s ease; }
+.p-menu summary { list-style: none; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 12px; background: rgba(10, 10, 10, 0.72); border: 1px solid rgba(232, 230, 223, 0.45); cursor: pointer; user-select: none; }
+.p-menu summary::-webkit-details-marker { display: none; }
+.p-menu summary i { font-style: normal; }
+.p-menu summary:hover, .p-menu summary:focus-visible, .p-menu[open] summary { background: #e8e6df; color: #0a0a0a; outline: none; }
+.p-menu__list { position: absolute; top: calc(100% + 6px); left: 0; display: grid; min-width: 250px; background: rgba(10, 10, 10, 0.94); border: 1px solid rgba(232, 230, 223, 0.45); }
+.p-menu__list a { display: grid; grid-template-columns: 22px 1fr; column-gap: 8px; padding: 10px 14px; color: inherit; text-decoration: none; border-bottom: 1px solid rgba(232, 230, 223, 0.18); }
+.p-menu__list a:last-child { border-bottom: 0; }
+.p-menu__list a b { grid-row: span 2; font-weight: 400; opacity: 0.6; }
+.p-menu__list a span { display: block; text-align: left; }
+.p-menu__list a span[lang="he"] { font-family: "Atlas", "Heebo", system-ui, "Arial Hebrew", Arial, sans-serif; font-size: 16px; }
+.p-menu__list a span[lang="en"] { font-size: 12px; opacity: 0.7; }
+.p-menu__list a:hover, .p-menu__list a:focus-visible { background: rgba(232, 230, 223, 0.14); outline: none; }
+.p-menu__list a[aria-current] { background: #e8e6df; color: #0a0a0a; }
+/* over the data piece: a tab half-way down the edge away from its explanation panel, the one place its
+   own readouts leave free; dim until it is wanted */
+.p-menu--edge { top: 42%; opacity: 0.55; }
+.p-menu--edge:hover, .p-menu--edge:focus-within, .p-menu--edge[open] { opacity: 1; }
+.p-menu--edge .p-menu__list { top: 0; }
+html[dir="rtl"] .p-menu--edge { left: 0; right: auto; }
+html[dir="rtl"] .p-menu--edge .p-menu__list { left: calc(100% + 6px); }
+html:not([dir="rtl"]) .p-menu--edge { left: auto; right: 0; }
+html:not([dir="rtl"]) .p-menu--edge .p-menu__list { left: auto; right: calc(100% + 6px); }
+/* over the film: out of the way while it plays, back when the pointer moves */
+body[data-mode="main"]:not(.p-awake) .p-menu:not([open]), body[data-mode="branch"]:not(.p-awake) .p-menu:not([open]) { opacity: 0; pointer-events: none; }

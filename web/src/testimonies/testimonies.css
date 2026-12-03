@@ -270,7 +270,6 @@ html[dir="rtl"] .t-years { justify-content: flex-end; }
 .t-play__skip:focus-visible { opacity: 1; }
 @media (max-width: 640px) { .t-play__field { height: 58vh; } }
 
-/* the link to the solo version of the film (public site only) */
-.t-watch { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 16px; margin-inline-end: 8px; background: var(--k-ink); color: var(--k-paper); text-decoration: none; font-size: 16px; font-weight: 500; }
-.t-watch:hover, .t-watch:focus-visible { outline: 2px solid var(--k-ink); outline-offset: 2px; }
+/* the links on to the other parts (public site only) */
 .t-app + .t-app { margin-top: 10px; }
+.t-app--quiet a { background: none; color: var(--k-ink); border: var(--k-rule); }

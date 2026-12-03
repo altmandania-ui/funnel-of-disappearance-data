@@ -34,5 +34,8 @@ if [ -f clips/web/404-main.mp4 ]; then
   cp web/public/film/branches/*.mp4 web/dist-pages/film/branches/
   cp web/src/film/graph.json web/dist-pages/film/graph.json
 fi
+# the front page of the public site is the guide; the data piece (index.html in the source) becomes art.html
+mv web/dist-pages/index.html web/dist-pages/art.html
+mv web/dist-pages/guide.html web/dist-pages/index.html
 touch web/dist-pages/.nojekyll
 echo "Built web/dist-pages"

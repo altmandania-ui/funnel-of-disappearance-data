@@ -16,6 +16,7 @@ import type { Lang } from "./i18n/types";
 import { createScenes } from "./scenes";
 import { Act } from "./ui/act";
 import { byId } from "./ui/dom";
+import { mountPartsMenu, PUBLIC } from "./ui/parts";
 import { Hud } from "./ui/hud";
 import { ExplainPanel } from "./ui/panel";
 import { Prologue } from "./ui/prologue";
@@ -193,3 +194,6 @@ renderChrome();
 await refresh();
 setInterval(refresh, REFRESH_MS);
 if (params.get("auto") === "1") setTimeout(() => begin(false), KIOSK_START_MS);
+
+// on the public site this page is one of three parts: the small "404" tab on the edge leads to the others
+if (PUBLIC) mountPartsMenu("art", document.body, "p-menu--edge");

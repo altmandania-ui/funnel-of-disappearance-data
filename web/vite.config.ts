@@ -55,7 +55,7 @@ export default defineConfig(({ mode }) => {
       // phone.html, control.html and screen.html belong to the live screening (src/screening on the server); they need
       // the server's socket, so the static Pages build leaves them out
       // app/index.html is the app viewers keep after the film (testimonies, their choices, HelpHub): static, in both builds
-      rollupOptions: { input: Object.fromEntries((pages ? ["index", "film", "tags", "testimonies", "app/index", "watch"] : ["index", "film", "tags", "phone", "control", "screen", "testimonies", "app/index"]).filter((name) => existsSync(fileURLToPath(new URL(`./${name}.html`, import.meta.url)))).map((name) => [name === "index" ? "main" : name.replace("/index", ""), fileURLToPath(new URL(`./${name}.html`, import.meta.url))])) },
+      rollupOptions: { input: Object.fromEntries((pages ? ["index", "film", "tags", "testimonies", "app/index", "watch", "guide"] : ["index", "film", "tags", "phone", "control", "screen", "city", "testimonies", "app/index"]).filter((name) => existsSync(fileURLToPath(new URL(`./${name}.html`, import.meta.url)))).map((name) => [name === "index" ? "main" : name.replace("/index", ""), fileURLToPath(new URL(`./${name}.html`, import.meta.url))])) },
     },
     server: { proxy: { "/api": process.env.API_ORIGIN ?? "http://localhost:3000", "/ws": { target: process.env.API_ORIGIN ?? "http://localhost:3000", ws: true } } },
   };
