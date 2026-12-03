@@ -5,7 +5,7 @@ services:
     name: human-not-found
     runtime: node
     plan: free
-    buildCommand: npm ci --include=dev && sh scripts/fetch-online.sh
+    buildCommand: npm ci --include=dev && npm run build
     startCommand: npm start
     healthCheckPath: /api/health
     envVars:

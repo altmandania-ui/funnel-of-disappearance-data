@@ -8,7 +8,7 @@
     "start": "tsx src/server.ts",
     "refresh": "tsx src/refresh.ts",
     "typecheck": "tsc --noEmit && tsc --noEmit -p web",
-    "build": "vite build web",
+    "build": "sh scripts/build.sh",
     "web:dev": "vite web",
     "exhibit": "npm run build && npm start",
     "build:pages": "sh scripts/build-pages.sh",
