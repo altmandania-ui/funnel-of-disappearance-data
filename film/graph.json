@@ -1,0 +1,105 @@
+{
+  "title": "404: Human Not Found",
+  "main": {
+    "src": "film/404-main.mp4",
+    "fps": 24,
+    "durationSec": 357.17,
+    "note": "Linear default path, Hebrew subtitles burned in. Branch clips also have subtitles burned in, same style. Ends after the survivor cards."
+  },
+  "decisions": [
+    {
+      "n": 1,
+      "key": "רדיו",
+      "atSec": 39.375,
+      "timeoutSec": 10,
+      "default": "switch",
+      "options": [
+        {
+          "id": "switch",
+          "label": "להעביר תחנה",
+          "action": "continue"
+        },
+        {
+          "id": "listen",
+          "label": "להמשיך להקשיב",
+          "action": "branch",
+          "branch": "film/branches/d1_b_listen.mp4",
+          "resumeAtSec": 45.875,
+          "subtitlesBurnedIn": true
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "key": "HelpHub",
+      "atSec": 95.45,
+      "timeoutSec": 45,
+      "helphub": true,
+      "default": "order",
+      "options": [
+        {
+          "id": "order",
+          "label": "להזמין",
+          "action": "continue"
+        },
+        {
+          "id": "close",
+          "label": "לסגור את האפליקציה",
+          "action": "continue"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "key": "סופר",
+      "atSec": 181.2,
+      "timeoutSec": 10,
+      "default": "cancel",
+      "options": [
+        {
+          "id": "cancel",
+          "label": "לבטל",
+          "action": "continue"
+        },
+        {
+          "id": "notok",
+          "label": "רגע, זה לא בסדר",
+          "action": "branch",
+          "branch": "film/branches/d3_b_notok.mp4",
+          "resumeAtSec": 181.2,
+          "subtitlesBurnedIn": true
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "key": "דרכון",
+      "atSec": 266.92,
+      "timeoutSec": 10,
+      "default": "take",
+      "options": [
+        {
+          "id": "take",
+          "label": "לקחת את הדרכון",
+          "action": "continue"
+        },
+        {
+          "id": "letin",
+          "label": "לתת לה להיכנס",
+          "action": "branch",
+          "branch": "film/branches/d4_b_letin.mp4",
+          "resumeAtSec": 271.92,
+          "subtitlesBurnedIn": true
+        }
+      ]
+    }
+  ],
+  "outro": {
+    "audio": "film/outro_ironic.m4a",
+    "durationSec": 179.5,
+    "qrUrl": "/testimonies",
+    "cardSec": 8,
+    "fadeAtSec": 94.5,
+    "fadeSec": 2
+  }
+}
