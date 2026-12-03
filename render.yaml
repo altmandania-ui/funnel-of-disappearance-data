@@ -1,0 +1,15 @@
+# The online copy of the live screening (projector, phones, control page) on render.com.
+# The film and the built site are not in git: the build step downloads them from the "online" release.
+services:
+  - type: web
+    name: human-not-found
+    runtime: node
+    plan: free
+    buildCommand: npm ci --include=dev && sh scripts/fetch-online.sh
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: CONTROL_KEY
+        generateValue: true

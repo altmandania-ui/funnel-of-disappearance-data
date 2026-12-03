@@ -65,7 +65,7 @@ function lanAddress(): string | null {
 
 /** The address phones open. PUBLIC_URL (a tunnel) wins; otherwise the laptop's address on the network. */
 function publicBase(port: number): string {
-  const set = process.env.PUBLIC_URL?.replace(/\/+$/, "");
+  const set = (process.env.PUBLIC_URL ?? process.env.RENDER_EXTERNAL_URL)?.replace(/\/+$/, "");
   if (set) return set;
   return `http://${lanAddress() ?? "localhost"}:${port}`;
 }

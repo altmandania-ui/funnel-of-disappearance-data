@@ -38,11 +38,13 @@ function voices() {
 
 export default defineConfig(({ mode }) => {
   const pages = mode === "pages";
+  // OPEN_FONTS=1: the server build for the online copy, which must not carry the licensed fonts
+  const openFonts = pages || process.env.OPEN_FONTS === "1";
   return {
     base: pages ? "/funnel-of-disappearance-data/" : "/story/",
     plugins: [voices()],
     define: { __STATIC_DATA__: JSON.stringify(pages) },
-    resolve: pages
+    resolve: openFonts
       ? { alias: [{ find: /^\.\.?\/styles\/fonts\.css$/, replacement: fileURLToPath(new URL("./src/styles/fonts.open.css", import.meta.url)) }] }
       : {},
     build: {
@@ -53,7 +55,7 @@ export default defineConfig(({ mode }) => {
       // phone.html, control.html and screen.html belong to the live screening (src/screening on the server); they need
       // the server's socket, so the static Pages build leaves them out
       // app/index.html is the app viewers keep after the film (testimonies, their choices, HelpHub): static, in both builds
-      rollupOptions: { input: Object.fromEntries((pages ? ["index", "film", "tags", "testimonies", "app/index"] : ["index", "film", "tags", "phone", "control", "screen", "testimonies", "app/index"]).map((name) => [name === "index" ? "main" : name.replace("/index", ""), fileURLToPath(new URL(`./${name}.html`, import.meta.url))])) },
+      rollupOptions: { input: Object.fromEntries((pages ? ["index", "film", "tags", "testimonies", "app/index"] : ["index", "film", "tags", "phone", "control", "screen", "sea", "testimonies", "app/index"]).map((name) => [name === "index" ? "main" : name.replace("/index", ""), fileURLToPath(new URL(`./${name}.html`, import.meta.url))])) },
     },
     server: { proxy: { "/api": process.env.API_ORIGIN ?? "http://localhost:3000", "/ws": { target: process.env.API_ORIGIN ?? "http://localhost:3000", ws: true } } },
   };
