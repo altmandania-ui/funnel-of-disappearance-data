@@ -504,6 +504,7 @@ function render(d: Data) {
   app.innerHTML = `
   <header class="t-top">
     <p class="t-brand">404 · ${t("אדם לא נמצא", "Human Not Found")}</p>
+    ${__STATIC_DATA__ ? `<a class="t-watch" href="${e(`${import.meta.env.BASE_URL}watch.html`)}">▶ ${t("לצפות בסרט", "Watch the film")}</a>` : ""}
     <p class="t-langs">${(["he", "en"] as Lang[]).map((l) => `<button data-lang="${l}" lang="${l}"${l === lang ? ' aria-current="true"' : ""}>${l === "he" ? "עברית" : "English"}</button>`).join("")}</p>
   </header>
 
@@ -574,6 +575,7 @@ function render(d: Data) {
       <li><a href="https://www.walkfree.org/global-slavery-index/" target="_blank" rel="noopener">Walk Free · Global Slavery Index</a><span>${t("אומדנים לפי מדינה.", "Estimates by country.")}</span></li>
       <li><a href="https://www.ctdatacollaborative.org/" target="_blank" rel="noopener">CTDC</a><span>${t("מאגר הנתונים הפתוח על נפגעי סחר שזוהו.", "The open dataset on identified victims of trafficking.")}</span></li>
     </ul>
+    ${__STATIC_DATA__ ? `<p class="t-app"><a href="${e(`${import.meta.env.BASE_URL}watch.html`)}">${t("לצפות בסרט: 404: אדם לא נמצא (8 דקות, עם קול)", "Watch the film: 404: Human Not Found (8 minutes, Hebrew, with sound)")}</a></p>` : ""}
     <p class="t-app"><a href="${e(`${import.meta.env.BASE_URL}app/?lang=${lang}${hash}`)}">${t("האפליקציה של ההקרנה: הבחירות שלך ו־HelpHub", "The screening's app: your choices and HelpHub")}</a></p>
   </section>`;
 
