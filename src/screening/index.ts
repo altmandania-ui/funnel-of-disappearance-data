@@ -18,7 +18,8 @@ const ROOM_TTL_MS = 6 * 60 * 60 * 1000;
 const LETTERS = "ABCDEFGHJKLMNPQRSTUVWXYZ"; // no I or O: they read as 1 and 0 on a projector
 
 /** Only the presenter's laptop may run the room. The key is printed in the terminal at start. */
-const KEY = process.env.CONTROL_KEY ?? randomBytes(4).toString("hex");
+// an empty CONTROL_KEY counts as none: an empty password would let anyone in
+const KEY = process.env.CONTROL_KEY?.trim() || randomBytes(4).toString("hex");
 
 const GRAPH_FILE = fileURLToPath(new URL("../../web/src/film/graph.json", import.meta.url));
 /** The film, its alternative clips and the song. Not in git: the footage stays on the laptop. */
