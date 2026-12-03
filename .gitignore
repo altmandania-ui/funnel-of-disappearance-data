@@ -7,4 +7,15 @@ dist/
 web/src/assets/fonts/*.otf
 web/public/sounds/*.mp3
 web/dist-pages/
-web/public/data/
+web/public/data/*
+# figures about Israel, entered by hand with their sources (not a snapshot of the API)
+!web/public/data/israel.json
+# licensed files for the screening mode: copy them in on the machine that runs it
+web/public/fonts/
+web/public/helphub/img/
+# the film's video files (placeholders come from `npm run clips`; real footage stays off GitHub)
+clips/
+# the final film: too large for GitHub (one file is 283 MB) and not for the public site
+web/public/film/*.mp4
+web/public/film/*.m4a
+web/public/film/branches/

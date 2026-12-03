@@ -4,12 +4,14 @@ import { readFileSync } from "node:fs";
 import { relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { serve } from "@hono/node-server";
+import { WebSocketServer } from "ws";
 import { serveStatic } from "@hono/node-server/serve-static";
 import { Hono, type Context } from "hono";
 import { isStale, readHealth } from "./cache.ts";
 import { CAVEATS, DOJ_BACKFILL_YEARS, ESTIMATES, REFRESH_MS, SOURCE_INFO, type SourceId } from "./constants.ts";
 import { COUNTRY_TABLE } from "./countries.ts";
 import { startScheduler } from "./runner.ts";
+import { mountScreening } from "./screening/index.ts";
 import { getCases, type DojCase } from "./sources/doj.ts";
 import { getNews, getTimeline } from "./sources/gdelt.ts";
 import { getCountryRecords, getDetected } from "./sources/sdg.ts";
@@ -349,6 +351,10 @@ app.get("/story", (c) => c.redirect("/story/"));
 app.use("/story/*", serveStatic({ root: WEB_DIST, rewriteRequestPath: (path) => path.replace(/^\/story/, "") }));
 app.get("/story/*", (c) => c.text("The site has not been built yet. Run: npm run build", 503));
 
+// The interactive screening (projector + phones). See src/screening/.
+const port = Number(process.env.PORT ?? 3000);
+const screening = mountScreening(app, WEB_DIST, port);
+
 app.notFound((c) => c.json({ error: "not found", sources: [], caveats: [] }, 404));
 app.onError((err, c) => {
   console.error("[server]", err);
@@ -359,8 +365,8 @@ app.onError((err, c) => {
 process.on("unhandledRejection", (err) => console.error("[unhandledRejection]", err));
 process.on("uncaughtException", (err) => console.error("[uncaughtException]", err));
 
-const port = Number(process.env.PORT ?? 3000);
-serve({ fetch: app.fetch, port }, () => {
+serve({ fetch: app.fetch, port, websocket: { server: new WebSocketServer({ noServer: true }) } }, () => {
+  screening.announce();
   console.log(`Funnel data layer on http://localhost:${port}  (debug page at /, API under /api)`);
   if (process.env.NO_REFRESH === "1") console.log("[scheduler] NO_REFRESH=1 — serving from cache only");
   else startScheduler();

@@ -25,5 +25,7 @@ fetch origins   "/api/origins"
 date -u +"%Y-%m-%dT%H:%M:%SZ" > "$OUT/snapshot.txt"
 
 npx vite build web --mode pages
+# the film itself is not for the public site, and one file is larger than GitHub allows
+rm -rf web/dist-pages/film/*.mp4 web/dist-pages/film/*.m4a web/dist-pages/film/branches
 touch web/dist-pages/.nojekyll
 echo "Built web/dist-pages"

@@ -1,0 +1,29 @@
+/* The presenter's page. Plain and dark: it sits on the laptop, not on the projector. */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; background: #0a0a0a; }
+.c-body { color: #e8e6df; font-family: "Atlas", "Heebo", system-ui, -apple-system, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+.c-page { max-width: 980px; margin: 0 auto; padding: 24px; display: grid; grid-template-columns: 280px 1fr; gap: 32px; align-items: start; }
+.c-join { display: grid; gap: 12px; }
+.c-join__qr { background: #e8e6df; padding: 8px; }
+.c-join__qr svg { display: block; width: 100%; height: auto; }
+.c-join__url { margin: 0; font-family: "Atlas", system-ui, sans-serif; font-size: 13px; direction: ltr; text-align: left; overflow-wrap: anywhere; color: #a3a198; }
+.c-join__code { margin: 0; font-family: "Index Mono", Menlo, monospace; font-size: 48px; letter-spacing: 0.2em; direction: ltr; text-align: left; }
+.c-warn { margin: 0; padding: 8px 12px; border: 1px solid #ff7a00; color: #ff7a00; font-size: 13px; line-height: 1.5; }
+.c-main { display: grid; gap: 24px; }
+.c-stats { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid #3a3a38; }
+.c-stat { padding: 12px 14px; }
+.c-stat + .c-stat { border-inline-start: 1px solid #3a3a38; }
+.c-stat__label { display: block; font-size: 12px; color: #a3a198; margin-bottom: 6px; }
+.c-stat__value { font-family: "Index Mono", Menlo, monospace; font-size: 28px; font-variant-numeric: tabular-nums; }
+.c-group { display: grid; gap: 8px; }
+.c-group__title { margin: 0; font-size: 12px; color: #a3a198; }
+.c-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+.c-button { height: 44px; padding: 0 18px; border: 1px solid #77756e; background: none; color: inherit; font: inherit; font-size: 15px; cursor: pointer; }
+.c-button:hover { border-color: #e8e6df; }
+.c-button:disabled { opacity: 0.3; cursor: default; }
+.c-button--main { background: #e8e6df; color: #0a0a0a; border-color: #e8e6df; font-weight: 500; }
+.c-button--now { border-color: #ff7a00; color: #ff7a00; }
+.c-button--danger { border-color: #5a2a2a; color: #c98080; }
+.c-vote { margin: 0; font-family: "Index Mono", Menlo, monospace; font-size: 15px; line-height: 1.8; }
+.c-problem { grid-column: 1 / -1; font-size: 20px; }
+@media (max-width: 760px) { .c-page { grid-template-columns: 1fr; } }

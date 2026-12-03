@@ -175,7 +175,10 @@
       "image_rights_note": null,
       "verified_public": true,
       "needs_review": false,
-      "review_notes": "Her own written congressional testimony (PDF). No image in the document."
+      "review_notes": "Her own written congressional testimony (PDF). No image in the document.",
+      "film_line_he": "״בישלה, ניקתה, טיפלה בילדים.״",
+      "quote_he": "נהייתי שפחה בת זמננו, לא רחוק מבניין הקפיטול של ארצות הברית.",
+      "quote_he_note": "תרגום שלנו"
     },
     {
       "id": "flor-molina",
@@ -239,7 +242,10 @@
       "image_rights_note": null,
       "verified_public": true,
       "needs_review": false,
-      "review_notes": "REPLACEMENT SOURCE: the supplied document (2017 annual report of the US Advisory Council on Human Trafficking) only lists her as a council member (\"Ima Matul Maisaroh ... Survivor Coordinator, CAST\") and tells no story. Supplied URL: https://respect.international/wp-content/uploads/2019/07/usac_human_trafficking_2017.pdf . Name is given as CNN writes it, \"Ima Matul\"; the council report writes \"Ima Matul Maisaroh\". CNN says \"domestic slavery\", not \"labor trafficking\". IMAGE WITHHELD: CNN's image is only in page metadata with the credit \"courtesy ima matu\" and no visible caption: https://media.cnn.com/api/v1/images/stellar/prod/131121163738-ima-matul.png?q=w_2000,h_1296,x_0,y_0,c_fill . Type evidence on page: \"trapped in domestic slavery in Los Angeles for three years\". Public evidence: \"spoke at the 2016 Democratic National Convention\"."
+      "review_notes": "REPLACEMENT SOURCE: the supplied document (2017 annual report of the US Advisory Council on Human Trafficking) only lists her as a council member (\"Ima Matul Maisaroh ... Survivor Coordinator, CAST\") and tells no story. Supplied URL: https://respect.international/wp-content/uploads/2019/07/usac_human_trafficking_2017.pdf . Name is given as CNN writes it, \"Ima Matul\"; the council report writes \"Ima Matul Maisaroh\". CNN says \"domestic slavery\", not \"labor trafficking\". IMAGE WITHHELD: CNN's image is only in page metadata with the credit \"courtesy ima matu\" and no visible caption: https://media.cnn.com/api/v1/images/stellar/prod/131121163738-ima-matul.png?q=w_2000,h_1296,x_0,y_0,c_fill . Type evidence on page: \"trapped in domestic slavery in Los Angeles for three years\". Public evidence: \"spoke at the 2016 Democratic National Convention\".",
+      "film_line_he": "״עבודה כמטפלת בניו יורק. 3,000 דולר בחודש. חדר פרטי.״",
+      "quote_he": "כל יום אני שומעת סיפורים בדיוק כמו שלי.",
+      "quote_he_note": "תרגום שלנו"
     },
     {
       "id": "fainess-lipenga",
@@ -255,7 +261,10 @@
       "image_rights_note": "John Jay College of Criminal Justice; no photographer credited. Caption: \"Fainess Lipenga telling her story\". Linked from the source; not downloaded or edited.",
       "verified_public": true,
       "needs_review": false,
-      "review_notes": ""
+      "review_notes": "",
+      "film_line_he": "״קמתי בארבע.״",
+      "quote_he": "שרדתי עבדות מודרנית. אני מנהיגה שיש לה סיפור לספר.",
+      "quote_he_note": "תרגום שלנו"
     },
     {
       "id": "maria-suarez",
@@ -543,7 +552,10 @@
       "image_rights_note": null,
       "verified_public": true,
       "needs_review": false,
-      "review_notes": "IMAGE WITHHELD: the page image is one composite of two people and the caption does not say who is on which side: https://www.castla.org/wp-content/uploads/2020/08/Untitled-1-2.jpg (Photos courtesy of CAST Los Angeles). Quote is the opening clause of a longer sentence. Same page as Jayson De Guzman."
+      "review_notes": "IMAGE WITHHELD: the page image is one composite of two people and the caption does not say who is on which side: https://www.castla.org/wp-content/uploads/2020/08/Untitled-1-2.jpg (Photos courtesy of CAST Los Angeles). Quote is the opening clause of a longer sentence. Same page as Jayson De Guzman.",
+      "film_line_he": "״לא מכיר אף אחד פה.״",
+      "quote_he": "אנחנו לא מכירים פה אף אחד, אנחנו לא יודעים לאן ללכת",
+      "quote_he_note": "תרגום שלנו"
     },
     {
       "id": "udaya-kanthi-salgadu",
@@ -575,7 +587,10 @@
       "image_rights_note": null,
       "verified_public": true,
       "needs_review": false,
-      "review_notes": "Her full name appears once on the page; after that she is \"Lydia\". The only photo is a group shot, so no image."
+      "review_notes": "Her full name appears once on the page; after that she is \"Lydia\". The only photo is a group shot, so no image.",
+      "film_line_he": "״אני שומרת לך עליו. את יודעת כמה דברים הולכים לאיבוד?״",
+      "quote_he": "ברגע שהגעתי, לקחו לי את הדרכון.",
+      "quote_he_note": "תרגום שלנו"
     },
     {
       "id": "judith-dulaz",
@@ -591,7 +606,10 @@
       "image_rights_note": null,
       "verified_public": true,
       "needs_review": false,
-      "review_notes": "SPELLING: this page writes \"Dulaz\"; other sources write \"Daluz\". Confirm before publishing."
+      "review_notes": "SPELLING: this page writes \"Dulaz\"; other sources write \"Daluz\". Confirm before publishing.",
+      "film_line_he": "״משכורת? אני שומרת לה בצד.״",
+      "quote_he": "לא צריך לפחד מזה; צריך לדבר.",
+      "quote_he_note": "תרגום שלנו"
     },
     {
       "id": "eric-harris",

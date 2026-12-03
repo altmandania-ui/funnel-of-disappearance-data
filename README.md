@@ -269,6 +269,135 @@ and published again. It uses open-licence fonts (Cousine and Heebo, in `web/src/
 instead of the licensed ones, and includes the sound recordings. The built folder is published by
 pushing it to the `gh-pages` branch.
 
+## Live screening mode (in progress)
+
+A film on the projector, with every viewer's phone following along. The server owns one room per
+screening; phones join by QR and only draw what the room tells them. Seats are anonymous numbers
+held in memory: no names, nothing stored.
+
+```
+npm run exhibit                    # build, then start the server on :3000
+```
+
+The terminal prints two addresses: the presenter's page (`/control?key=…`, keep it on the laptop)
+and the address phones join at. Phones must be able to reach the laptop:
+
+- **Tunnel (recommended).** `cloudflared tunnel --url http://localhost:3000`, then start the server
+  with `PUBLIC_URL=https://<the address it prints> npm run exhibit`. It gives an https address, which
+  phones need to keep their screen on and to keep the testimonies readable offline.
+- **Phone hotspot.** Connect the laptop and the phones to one hotspot; the QR then carries the
+  laptop's address on that network. School Wi-Fi often blocks phones from reaching a laptop, and
+  over plain http viewers must switch off auto-lock themselves.
+
+The terminal also prints the projector's page (`/film?key=…`). Click it once so the film may play
+with sound, then:
+
+| Key | Does |
+|---|---|
+| Enter | starts the film |
+| `1` / `2` | choose for the room while a vote is open |
+| Space | pauses and resumes the film |
+| `S` | closes the vote now (majority wins; a tie or no votes gives the default) |
+
+If the page loses its line to the server, the keys still close a vote and move the film on, and the
+page tells the server what it chose when the line is back. The film itself comes from the same
+server, so if the server has stopped altogether there is nothing to play: restart it and reload.
+
+### The film
+
+The film is **one file** that plays straight through (`web/public/film/404-main.mp4`, Hebrew
+subtitles are part of the picture). `web/src/film/graph.json` says where it stops and what each
+answer does:
+
+```json
+{ "n": 1, "key": "רדיו", "atSec": 39.375, "timeoutSec": 10, "default": "switch",
+  "options": [
+    { "id": "switch", "label": "להעביר תחנה", "action": "continue" },
+    { "id": "listen", "label": "להמשיך להקשיב", "action": "branch",
+      "branch": "film/branches/d1_b_listen.mp4", "resumeAtSec": 45.875 } ] }
+```
+
+At `atSec` the film freezes on that frame and the room votes. `"continue"` lets the film go on;
+`"branch"` plays the short clip on top of it (its subtitles are part of its picture too) and then returns to the main film at `resumeAtSec`. Every path ends in the same place.
+
+- **Files** live in `web/public/film/` (the alternative clips in `branches/`). The video and sound files are not in git and are removed from the GitHub Pages
+  build: the main film is larger than GitHub accepts.
+- **To change a time or a label**, edit the graph. No rebuild: the server reads it when a screening
+  starts or is reset, and reports mistakes in plain words, in the terminal and on the projector.
+- **After the film** the song (`outro.audio`) starts in the same instant and the closing cards run:
+  the room's votes, the room next to real figures, lines from the film next to the figure they
+  quote, Israel, and the code to `/testimonies`. `outro.cardSec` is how long a card stays;
+  `outro.fadeAtSec` / `fadeSec` is where the song fades. No figure is typed into the cards: they are
+  read from the data server, `web/src/data/facts.ts` and `web/public/data/israel.json`.
+- **The code at the end** points to this laptop's `/testimonies` page. Once that page is on the
+  public site, start the server with `TESTIMONIES_URL=<its address>` so the code keeps working
+  after the screening.
+- **The presenter's page** (`/control?key=…`) shows the time in the film, the next decision and the
+  live count, and can force either answer, skip a vote, and restart from any decision.
+- The question text and the English wording are in `src/screening/protocol.ts` and
+  `web/src/screening/en.ts`.
+
+### Languages
+
+The first card on the phone asks: עברית or English. The choice is kept in that browser tab only and covers
+the cards, the four decisions and HelpHub. English is our translation, kept as one list of phrases in
+`web/src/screening/en.ts`; a Hebrew text with no entry there stays in Hebrew. The projector is in Hebrew.
+
+### Rehearsal: a class without the class
+
+```
+npm run rehearsal -- --key <key> --phones 40 --base https://<tunnel address>
+```
+
+Pretend phones join, the film is driven from the script, and every phone votes at the four stops:
+a clear majority, an exact tie, nobody voting, and phones that change their mind. It checks that
+every phone is told about each vote, that the server's count equals the votes sent, that the result
+is the majority (or the default), that a phone that drops comes back with its seat, and that the
+app's address answers. Without `--base` it tests this laptop; with the tunnel address it goes the
+way real phones do. It resets the room, so do not run it during a screening.
+
+### The app viewers keep
+
+When the film ends, the phone offers one button: open the app. The app is a static page
+(`web/app/index.html`, code in `web/src/app/`) that is part of the public GitHub Pages copy, so it
+keeps working after the laptop is closed, can be added to the home screen, and works offline after
+one visit (`web/public/app/sw.js`).
+
+It opens as **HelpHub**, with nothing to say it is not a real delivery app: a welcome screen that
+asks for the language, then home, search, categories, profiles, basket, orders and account. The
+viewer can browse for up to three minutes. On the way, real figures slide in as notifications
+(`NUDGES` in `web/src/helphub/data.ts`, each with its source). Then the app stops, with a jolt:
+when the viewer presses "pay", when the three minutes are up, or when they press the small `404`
+tab at the edge. The paper card takes over and shows:
+
+- **What they did**: their time inside, how many people they opened, whether they filled a basket.
+  Counted on the phone, sent nowhere.
+- **What is real**: five published figures with their sources (ILO, Walk Free, the US State
+  Department), read from `web/src/data/facts.ts` and `data/us_funnel.json`.
+- **Testimonies**: six real people, each next to the line of the film their story stands behind.
+  They come from `data/survivors.json` at build time, through the same consent rule as the API
+  (`needs_review: false` and `verified_public: true`), and `review_notes` never reach the browser.
+  The Hebrew quotes are our translation and are labelled so.
+- **Your choices**: the viewer's four answers and the room's. The phone hands them over in the part
+  of the address after `#`, which is not sent to any server; they are kept on that phone only and
+  can be erased there.
+
+After that first visit the app opens on the paper card; HelpHub can be opened again from it.
+`?limit=20` on the address shortens the three minutes, for rehearsals.
+
+The button points at `APP_URL` (default: the app on this project's GitHub Pages site). For a local
+test: `APP_URL=http://localhost:3000/story/app/ npm run exhibit`. The app reaches the public only
+when `web/dist-pages` is built and pushed to `gh-pages`; HelpHub's photos go with it.
+
+Built so far: the room, the presenter's page, the phone's join, waiting and decision cards, the
+projector's decision card with live tally marks, HelpHub (`web/src/helphub/`, the delivery app the
+phone turns into at decision 2; `/p/helphub` opens it alone), the film player, and the app viewers
+keep. Still to come: the projector's summary screen.
+
+HelpHub's photos (`web/public/helphub/img/`) and the Ploni Round font (`web/public/fonts/`,
+`PloniRoundAAA-{Regular,Medium,DemiBold,Bold,UltraBold}.woff2`) are licensed and not committed. The
+screening itself needs the server, so the GitHub Pages copy has only the app above.
+
 ## API
 
 Every response includes `sources: [{id, name, url, fetchedAt, stale}]`, `caveats: string[]`
