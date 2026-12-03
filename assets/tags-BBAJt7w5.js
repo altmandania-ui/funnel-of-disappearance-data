@@ -1,9 +1,0 @@
-import{b as l,e as n}from"./dom-Xx6LenrA.js";/* empty css               */import{q as c}from"./qrcode-QMPRWlhW.js";const t=new URLSearchParams(location.search).get("lang")!=="en";document.documentElement.lang=t?"he":"en";document.documentElement.dir=t?"rtl":"ltr";const h=[{he:["קפה","שקית קפה או ספל, עם בובה בפנים"],en:["Coffee","a coffee bag or a mug, with a doll inside"]},{he:["חולצה","חולצה על קולב, עם בובות מחוברות בסיכות"],en:["Shirt","a shirt on a hanger, with dolls pinned on"]},{he:["ביצים · דג","תבנית ביצים עם ראשי בובות"],en:["Eggs · fish","an egg carton with doll heads"]},{he:["שוקולד","קופסת שוקולד עם ראשי בובות בתאים"],en:["Chocolate","a chocolate box with doll heads in it"]},{he:["תכשיטים","שרשרת או קופסת תכשיטים עם בובות"],en:["Jewellery","a necklace or jewellery box with dolls"]},{he:["טלפון","טלפון ישן עם בובה מודבקת מאחור"],en:["Phone","an old phone with a doll taped to the back"]},{he:["בובה","ערימת בובות, או בובה אחת לבד"],en:["Doll","a pile of dolls, or one doll alone"]}];function r(a){const e=c(0,"H");return e.addData(a),e.make(),e.createSvgTag({cellSize:8,margin:2,scalable:!0})}l("help").textContent=t?"הדפיסו, גזרו לפי הקו, נקבו חור וקשרו כל תווית לחפץ שלה. בכיתה: פתחו film.html?table=1, והראו תווית למצלמת המחשב (או לחצו על המספר שלה).":"Print, cut along the line, punch the hole and tie each tag to its object. In class: open film.html?table=1 and show a tag to the laptop camera (or press its number).";l("sheet").innerHTML=h.map((a,e)=>{const[o,s]=t?a.he:a.en;return`
-    <article class="t-tag">
-      <span class="t-tag__hole"></span>
-      <p class="t-tag__number" dir="ltr">${e+1}</p>
-      <h2 class="t-tag__name">${n(o)}</h2>
-      <p class="t-tag__made">${t?"נעשה על ידי:":"made by:"} <span dir="ltr">404</span></p>
-      <div class="t-tag__code">${r(`404:${e+1}`)}</div>
-      <p class="t-tag__object">${n(s)}</p>
-    </article>`}).join("");
