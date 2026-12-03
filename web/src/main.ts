@@ -34,7 +34,10 @@ const audio = new AudioEngine();
 const hud = new Hud();
 let dict = dictionary(initialLang());
 let data: Derived | null = null;
-let explanationShown = true;
+// The piece opens as picture and sound only, with one line saying what each scene is. The full
+// explanation is one button away ("What am I seeing?"); with it open, each scene waits to be read.
+// The unattended exhibition mode (?auto=1) keeps the explanation open, as before.
+let explanationShown = params.get("auto") === "1";
 let voice: Survivor | null = null; // the figure pressed in the Voices scene
 
 const narrator = new Narrator();
@@ -59,6 +62,7 @@ const timeline = new Timeline(createScenes({ voice: (v) => { voice = v; if (v) h
   onEnd: () => { closing(); return true; },
   readout: hud.readout,
 });
+timeline.waitForViewer = explanationShown;
 if (params.get("auto") === "1") timeline.autoStartSeconds = KIOSK_READING_SECONDS;
 
 // ---- rendering of everything that depends on language / scene
@@ -71,10 +75,10 @@ function renderScene() {
   if (!scene || !env) return;
   const number = String(timeline.scenes.indexOf(scene) + 1).padStart(2, "0");
   const name = dict.sceneName[scene.id];
-  hud.setScene(`${number} · ${name}`);
+  hud.setScene(`${number} · ${name}`, explanationShown ? "" : scene.explain(env).title);
   ticks.build(timeline.scenes, dict.sceneName);
   renderVoice();
-  panel.render(`${number} · ${name}`, scene.explain(env), { source: dict.ui.source, start: dict.ui.start }, timeline.isWaiting);
+  panel.render(`${number} · ${name}`, scene.explain(env), { source: dict.ui.source, start: dict.ui.start, more: dict.ui.more }, timeline.isWaiting);
 }
 function renderPause() {
   byId("pause").textContent = timeline.isPaused ? dict.ui.resume : dict.ui.pause;

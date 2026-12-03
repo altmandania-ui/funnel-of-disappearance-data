@@ -46,6 +46,11 @@
 .c-hud--scene { top: var(--space-4); inset-inline-start: var(--space-4); color: var(--color-text); }
 .c-hud--status { top: var(--space-4); inset-inline-end: var(--space-4); text-align: end; }
 .c-hud--readout { bottom: var(--space-4); inset-inline-start: var(--space-4); }
+/* the one line that says what the scene is, while the explanation is closed */
+.c-hud__headline { display: block; margin-top: var(--space-1); font-family: var(--font-sans); font-size: var(--text-lg); font-weight: 400; line-height: 1.25; letter-spacing: 0; text-transform: none; white-space: normal; max-width: 22em; color: var(--color-text); }
+/* with the explanation closed the stage is only the piece: no data-freshness note, no rewind button */
+.l-app--solo .c-hud--status { display: none; }
+body:has(.l-app--solo) #back { display: none; }
 
 /* ---- Button ---- */
 .c-button {
@@ -132,6 +137,9 @@
 .c-panel__figure { font-family: var(--font-mono); font-weight: 500; text-align: end; direction: ltr; unicode-bidi: isolate; }
 .c-panel__label { color: var(--color-text-dim); }
 .c-panel__caveat { margin: 0 0 var(--space-3); padding-inline-start: var(--space-3); border-inline-start: var(--border-accent) solid var(--color-line); font-size: var(--text-sm); color: var(--color-text-dim); }
+.c-panel__more { margin: var(--space-4) 0 var(--space-3); }
+.c-panel__more summary { cursor: pointer; font-size: var(--text-sm); color: var(--color-text-dim); }
+.c-panel__more summary:hover, .c-panel__more[open] summary { color: var(--color-text); }
 .c-panel__source { margin: 0; font-size: var(--text-xs); color: var(--color-text-faint); }
 
 /* ---- Title card: entry gate ---- */

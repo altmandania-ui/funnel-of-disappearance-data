@@ -51,6 +51,8 @@ export interface Dictionary {
     enter: string;
     warning: string;
     explain: string;
+    /** opens the folded part of the explanation: every figure, and the caveat */
+    more: string;
     start: string;
     prompt: string;
     pause: string;
