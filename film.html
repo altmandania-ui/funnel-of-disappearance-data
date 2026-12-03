@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>404: אדם לא נמצא · הסיפור</title>
+    <script type="module" crossorigin src="/funnel-of-disappearance-data/assets/film-Cqcg7bbe.js"></script>
+    <link rel="modulepreload" crossorigin href="/funnel-of-disappearance-data/assets/dom-Xx6LenrA.js">
+    <link rel="modulepreload" crossorigin href="/funnel-of-disappearance-data/assets/derive-BHxcXCCq.js">
+    <link rel="modulepreload" crossorigin href="/funnel-of-disappearance-data/assets/facts-D8hU4qwT.js">
+    <link rel="stylesheet" crossorigin href="/funnel-of-disappearance-data/assets/dom-DCNIwDiN.css">
+    <link rel="stylesheet" crossorigin href="/funnel-of-disappearance-data/assets/film-BcUE4fub.css">
+    <link rel="stylesheet" crossorigin href="/funnel-of-disappearance-data/assets/tokens-B4pfQNc5.css">
+  </head>
+  <body class="f-body">
+    <main class="f-screen" id="screen">
+      <div class="f-backdrop" id="backdrop" aria-hidden="true"></div>
+      <img class="f-video" id="video" alt="" />
+      <p class="f-by" id="by" dir="auto"></p>
+      <div class="f-grade" aria-hidden="true"></div>
+      <!-- three layers over each shot, one at a time: the story, the number, the real person -->
+      <div class="f-caption f-layer" id="layer-story">
+        <p class="f-caption__line" id="line" dir="auto"></p>
+      </div>
+      <div class="f-number f-layer" id="layer-number" hidden>
+        <canvas class="f-number__field" id="field"></canvas>
+        <p class="f-number__figure" id="figure" dir="ltr"></p>
+        <p class="f-number__text" id="figure-text" dir="auto"></p>
+        <p class="f-number__unit" id="figure-unit" dir="auto"></p>
+        <p class="f-stamp" id="stamp" dir="auto" hidden></p>
+      </div>
+      <aside class="f-real f-layer" id="layer-person" hidden></aside>
+      <nav class="f-layers" id="layers" hidden></nav>
+      <ol class="f-dots" id="dots" aria-hidden="true"></ol>
+      <div class="f-cut" id="cut" aria-hidden="true"></div>
+    </main>
+
+    <div class="f-cover" id="cover">
+      <p class="f-cover__kicker" dir="auto" data-t="kicker"></p>
+      <h1 class="f-cover__title" dir="auto" data-t="title"></h1>
+      <form class="f-cover__form" id="form">
+        <input class="f-cover__name" id="name" maxlength="24" autocomplete="off" dir="auto" />
+        <button class="f-button f-button--primary" id="enter" dir="auto" data-t="enter"></button>
+      </form>
+      <p class="f-cover__note" dir="auto" data-t="note"></p>
+    </div>
+
+    <!-- table mode (?table=1): real objects on a table, each with a tag; show one to the camera -->
+    <div class="f-idle" id="idle" hidden>
+      <p class="f-idle__line" dir="auto" id="idle-line"></p>
+      <p class="f-idle__sub" dir="auto" id="idle-sub"></p>
+    </div>
+    <video class="f-cam" id="cam" muted playsinline hidden></video>
+
+    <div class="f-end" id="end" hidden>
+      <p class="f-end__line" dir="auto" data-t="end1"></p>
+      <p class="f-end__line f-end__line--strong" dir="auto" id="end2"></p>
+      <ul class="f-end__people" id="people"></ul>
+      <p class="f-end__source" dir="auto" data-t="source"></p>
+      <div class="f-end__actions">
+        <a class="f-button f-button--primary" id="data" dir="auto" data-t="data"></a>
+        <button class="f-button" id="again" dir="auto" data-t="again"></button>
+      </div>
+    </div>
+
+  </body>
+</html>

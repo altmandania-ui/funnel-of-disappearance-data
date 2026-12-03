@@ -1,0 +1,13 @@
+{
+  "migrant_workers_total": { "value": 227044, "year": 2025, "source": "Population and Immigration Authority via Jerusalem Post", "url": "https://www.jpost.com/middle-east/article-882372" },
+  "migrant_workers_quota_pct": { "value": 3.3, "year": 2024, "source": "Government decision, May 2024 (Jerusalem Post)", "url": "https://www.jpost.com/middle-east/article-882372" },
+  "migrant_workers_by_sector_pct": { "caregiving": 38.8, "construction": 33.4, "agriculture": 20.8, "source": "Ynet", "url": "https://www.ynetnews.com/article/hjmi8fbgbg" },
+  "recruitment_fee_filipino_usd": { "value": 12000, "year": 2016, "source": "US State Dept TIP Report 2016 (citing Philippine Embassy)", "url": "https://www.ecoi.net/en/document/1138798.html" },
+  "labor_trafficking_prosecutions": { "text": "No labor trafficking prosecution initiated in four consecutive years, among ~137,000 foreign workers", "year": 2025, "source": "US State Dept TIP Report 2025", "url": "https://www.ecoi.net/en/document/2130624.html" },
+  "recognized_trafficking_victims": { "value": 90, "prev": 115, "year": 2025, "source": "US State Dept TIP Report 2026 (Jerusalem Post)", "url": "https://jpost.com/israel-news/article-911106" },
+  "trafficking_investigations": { "total": 42, "sex": 33, "forced_labor": 9, "year": 2025, "source": "US State Dept TIP Report 2026", "url": "https://jpost.com/israel-news/article-911106" },
+  "prostitution_total": { "value": 12000, "pct_women": 95, "minors": 1300, "avg_entry_age": "13-14", "year": 2014, "source": "State Comptroller special report, July 2026 (citing Welfare Ministry survey)", "url": "https://library.mevaker.gov.il/sites/DigitalLibrary/Documents/2026/Prostitution-and-Human-Trafficking/2026-Prostitution-and-Human-Trafficking-001-EN.pdf" },
+  "prostitution_minors_new_estimate": { "value": 3000, "source": "Anti-trafficking task force estimate (Ynet)", "url": "https://www.ynetnews.com/magazine/article/hyjbg7gajx" },
+  "gsi_prevalence_per_1000": { "value": 3.8, "year": 2021, "source": "Walk Free, Global Slavery Index 2023", "url": "https://cdn.walkfree.org/content/uploads/2023/09/29081552/GSI-Snapshot-Israel.pdf",
+    "note": "The GSI snapshot states both 3.8 per 1,000 and '5,000 people'; these don't match the population. Show ONLY the per-1,000 rate and flag this to Dania." }
+}
