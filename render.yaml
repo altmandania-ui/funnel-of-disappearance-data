@@ -5,6 +5,7 @@ services:
     name: human-not-found
     runtime: node
     plan: free
+    region: frankfurt   # the closest region to Israel: a vote crosses in tens of milliseconds, not hundreds
     buildCommand: npm ci --include=dev && npm run build
     startCommand: npm start
     healthCheckPath: /api/health
