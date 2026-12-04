@@ -500,7 +500,6 @@ function notes() {
   if (graphWrong.length) { text = `graph.json:\n${graphWrong.join("\n")}`; loud = true; }
   else if (trouble) { text = trouble; loud = true; }
   else if (second()) { text = "עמוד הקרנה נוסף פתוח. הקול מגיע רק מהראשון: סגרו את הלשונית הזאת."; loud = true; }
-  else if (SOLO && innerHeight > innerWidth * 1.1) text = "סובבו את הטלפון לרוחב · Turn your phone sideways";
   else if (SOLO && s?.phase === "join") text = [...clips.values()].some((c) => !c.ready) ? "הסרט נטען… · Loading…" : "";
   else if (s?.phase === "join" && [...clips.values()].some((c) => !c.ready)) text = "הקליפים החלופיים עוד נטענים…";
   else if (s?.phase === "join") text = navigator.userActivation?.hasBeenActive ? "Enter מתחיל את הסרט" : "לחצו כאן פעם אחת כדי שיהיה קול. Enter מתחיל את הסרט.";
@@ -670,10 +669,27 @@ if (SOLO) {
   app.addEventListener("keydown", (event) => { if (event.key === "Enter" && (event.target as Element).matches?.("[data-pick]")) { event.stopPropagation(); act(event.target); } });
 }
 
+/**
+ * The solo film on an upright phone: the picture sits across the top, and the card takes the rest
+ * of the screen below it, redrawn narrow (560 wide instead of 1100) so its words stay readable.
+ */
+const upright = () => SOLO && innerHeight > innerWidth * 1.1;
 function fit() {
+  const up = upright();
+  document.documentElement.toggleAttribute("data-upright", up);
   const el = document.getElementById("fit");
-  if (el) el.style.scale = String(Math.min(innerWidth / 1240, innerHeight / 860));
+  if (!el) return;
+  if (up) {
+    const room = innerHeight - (innerWidth * 9) / 16, wide = 560;
+    el.style.width = `${wide}px`;
+    el.style.height = `${(wide * room) / innerWidth}px`;
+    el.style.scale = String(innerWidth / wide);
+  } else {
+    el.style.width = el.style.height = "";
+    el.style.scale = String(Math.min(innerWidth / 1240, innerHeight / 860));
+  }
 }
+fit();
 addEventListener("resize", fit);
 
 function tick() {
