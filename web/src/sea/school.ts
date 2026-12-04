@@ -115,15 +115,17 @@ export class School {
       const f = this.fish[i]!;
       if (f.state === "gone" || f.ink <= 0) continue;
       const s = (f.heavy ? green : sheets)[f.size]!, bend = Math.floor(((f.beat % 6.2832) / 6.2832) * BENDS), [sx, sy] = cell(s, f.kind, f.many, boil + i, bend);
-      // the stamp has its nose to the left; turned to its heading, and kept belly-down when it swims to the right
-      const a = Math.atan2(f.vy, f.vx) + Math.PI, co = Math.cos(a) * scale, si = Math.sin(a) * scale, flip = f.vx > 0 ? -1 : 1;
-      ctx.setTransform(co, si, -si * flip, co * flip, f.x * scale, f.y * scale);
+      // the stamp faces left and stands upright; it is turned over to face the way it runs, and leans a little uphill or down
+      const flip = f.vx > 0 ? -1 : 1, t = Math.max(-0.25, Math.min(0.25, f.vy * 0.06)) * -flip, co = Math.cos(t) * scale, si = Math.sin(t) * scale;
+      ctx.setTransform(co * flip, si * flip, -si, co, f.x * scale, f.y * scale);
       ctx.globalAlpha = depth[f.size]! * f.ink;
       ctx.drawImage(s.sheet, sx, sy, s.cw, s.ch, -s.cw / s.scale * 0.5, -s.ch / s.scale / 2, s.cw / s.scale, s.ch / s.scale);
     }
     ctx.globalAlpha = 1;
   }
 
+  /** a sudden fright at a point: everyone who can run, runs from it */
+  scare(x: number, y: number) { for (const f of this.fish) if (!f.heavy && f.state === "swim") { const dx = f.x - x, dy = f.y - y, d = Math.hypot(dx, dy) || 1, k = Math.max(0.25, 1 - d / 900); f.fear = 1; f.vx += (dx / d) * 5 * k; f.vy += (dy / d) * 5 * k; } }
   /** the heavy fish nearest a point, within `reach` */
   heavyNear(x: number, y: number, reach: number): Fish | null {
     let best: Fish | null = null, bd = reach;

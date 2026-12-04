@@ -13,6 +13,7 @@ web/public/data/*
 # the Global Slavery Index 2023 country table (built by scripts/gsi2023.py from data/sources) and the hand-entered figures used for scale
 !web/public/data/gsi2023.json
 !web/public/data/scale.json
+!web/public/data/gsi-imports.json
 # licensed files for the screening mode: copy them in on the machine that runs it
 web/public/fonts/
 web/public/helphub/img/

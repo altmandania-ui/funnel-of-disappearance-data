@@ -1,0 +1,768 @@
+{
+ "source": {
+  "name": "Walk Free — Global Slavery Index 2023 Dataset",
+  "credit": "Global Slavery Index 2023 Dataset, Minderoo Foundation, available from: www.globalslaveryindex.org",
+  "citation": "Walk Free 2023, The Global Slavery Index 2023, Minderoo Foundation. Available from: https://www.walkfree.org/global-slavery-index/downloads/",
+  "url": "https://www.walkfree.org/global-slavery-index/downloads/",
+  "file": "2023-Global-Slavery-Index-Data.xlsx, sheet \"G20 Importing Risk\"",
+  "licence": "Global Slavery Index Data Licence (Minderoo Foundation). Provided without warranty; no connection with or endorsement by Minderoo Foundation is implied.",
+  "downloaded": "2026-12-03",
+  "year": 2023,
+  "referenceYear": 2021,
+  "populationSource": "United Nations, World Population Prospects 2019, rounded to the nearest thousand (as given in the dataset)",
+  "tradeData": "BACI world trade database (2015), as described in the dataset's codebook"
+ },
+ "note": "For each of 19 G20 countries the dataset lists only its five largest at-risk products by import value, with the countries they come from. The totals here are sums of those rows, so they are lower bounds for each product, not all trade in it.",
+ "method": "Copied from the dataset by scripts/gsi2023.py: the value column (thousands of US$) is multiplied by 1,000 and summed by product. Nothing is estimated.",
+ "built": "2026-12-04",
+ "totalUsd": 468257858943,
+ "products": [
+  {
+   "product": "electronics",
+   "valueUsd": 243646170273,
+   "origins": [
+    {
+     "country": "China",
+     "iso3": "CHN",
+     "valueUsd": 240629726250
+    },
+    {
+     "country": "Malaysia",
+     "iso3": "MYS",
+     "valueUsd": 3016444023
+    }
+   ],
+   "importers": [
+    {
+     "country": "United States of America",
+     "iso3": "USA",
+     "valueUsd": 107585086125
+    },
+    {
+     "country": "Japan",
+     "iso3": "JPN",
+     "valueUsd": 29127739883
+    },
+    {
+     "country": "Germany",
+     "iso3": "DEU",
+     "valueUsd": 20471331500
+    },
+    {
+     "country": "United Kingdom",
+     "iso3": "GBR",
+     "valueUsd": 14750429902
+    },
+    {
+     "country": "Canada",
+     "iso3": "CAN",
+     "valueUsd": 11279671281
+    },
+    {
+     "country": "South Korea",
+     "iso3": "KOR",
+     "valueUsd": 9290599875
+    },
+    {
+     "country": "Australia",
+     "iso3": "AUS",
+     "valueUsd": 8886726688
+    },
+    {
+     "country": "Russia",
+     "iso3": "RUS",
+     "valueUsd": 8724199504
+    },
+    {
+     "country": "India",
+     "iso3": "IND",
+     "valueUsd": 7777894594
+    },
+    {
+     "country": "Mexico",
+     "iso3": "MEX",
+     "valueUsd": 5731919422
+    },
+    {
+     "country": "Italy",
+     "iso3": "ITA",
+     "valueUsd": 4111556592
+    },
+    {
+     "country": "Turkey",
+     "iso3": "TUR",
+     "valueUsd": 3182237033
+    },
+    {
+     "country": "Indonesia",
+     "iso3": "IDN",
+     "valueUsd": 2997431477
+    },
+    {
+     "country": "France",
+     "iso3": "FRA",
+     "valueUsd": 2623440670
+    },
+    {
+     "country": "South Africa",
+     "iso3": "ZAF",
+     "valueUsd": 2440286761
+    },
+    {
+     "country": "Saudi Arabia",
+     "iso3": "SAU",
+     "valueUsd": 2173061844
+    },
+    {
+     "country": "Argentina",
+     "iso3": "ARG",
+     "valueUsd": 1269641578
+    },
+    {
+     "country": "Brazil",
+     "iso3": "BRA",
+     "valueUsd": 1222915546
+    }
+   ]
+  },
+  {
+   "product": "garments",
+   "valueUsd": 147908797853,
+   "origins": [
+    {
+     "country": "China",
+     "iso3": "CHN",
+     "valueUsd": 81324918125
+    },
+    {
+     "country": "Bangladesh",
+     "iso3": "BGD",
+     "valueUsd": 28409681316
+    },
+    {
+     "country": "Vietnam",
+     "iso3": "VNM",
+     "valueUsd": 27534416619
+    },
+    {
+     "country": "India",
+     "iso3": "IND",
+     "valueUsd": 9998465629
+    },
+    {
+     "country": "Malaysia",
+     "iso3": "MYS",
+     "valueUsd": 587213150
+    },
+    {
+     "country": "Brazil",
+     "iso3": "BRA",
+     "valueUsd": 45108722
+    },
+    {
+     "country": "Argentina",
+     "iso3": "ARG",
+     "valueUsd": 8994292
+    }
+   ],
+   "importers": [
+    {
+     "country": "United States of America",
+     "iso3": "USA",
+     "valueUsd": 52391368322
+    },
+    {
+     "country": "Germany",
+     "iso3": "DEU",
+     "valueUsd": 18402280925
+    },
+    {
+     "country": "Japan",
+     "iso3": "JPN",
+     "valueUsd": 17626022530
+    },
+    {
+     "country": "United Kingdom",
+     "iso3": "GBR",
+     "valueUsd": 10056129466
+    },
+    {
+     "country": "South Korea",
+     "iso3": "KOR",
+     "valueUsd": 8413164615
+    },
+    {
+     "country": "France",
+     "iso3": "FRA",
+     "valueUsd": 7698695271
+    },
+    {
+     "country": "Australia",
+     "iso3": "AUS",
+     "valueUsd": 6388902511
+    },
+    {
+     "country": "Canada",
+     "iso3": "CAN",
+     "valueUsd": 5674934469
+    },
+    {
+     "country": "Russia",
+     "iso3": "RUS",
+     "valueUsd": 4694576963
+    },
+    {
+     "country": "Italy",
+     "iso3": "ITA",
+     "valueUsd": 4615953846
+    },
+    {
+     "country": "Saudi Arabia",
+     "iso3": "SAU",
+     "valueUsd": 3188015324
+    },
+    {
+     "country": "Mexico",
+     "iso3": "MEX",
+     "valueUsd": 2155337804
+    },
+    {
+     "country": "China",
+     "iso3": "CHN",
+     "valueUsd": 1656055225
+    },
+    {
+     "country": "South Africa",
+     "iso3": "ZAF",
+     "valueUsd": 1395602805
+    },
+    {
+     "country": "India",
+     "iso3": "IND",
+     "valueUsd": 1281456645
+    },
+    {
+     "country": "Brazil",
+     "iso3": "BRA",
+     "valueUsd": 840734914
+    },
+    {
+     "country": "Indonesia",
+     "iso3": "IDN",
+     "valueUsd": 708607956
+    },
+    {
+     "country": "Turkey",
+     "iso3": "TUR",
+     "valueUsd": 576978242
+    },
+    {
+     "country": "Argentina",
+     "iso3": "ARG",
+     "valueUsd": 143980020
+    }
+   ]
+  },
+  {
+   "product": "palm oil",
+   "valueUsd": 19672059898,
+   "origins": [
+    {
+     "country": "Indonesia",
+     "iso3": "IDN",
+     "valueUsd": 12253366625
+    },
+    {
+     "country": "Malaysia",
+     "iso3": "MYS",
+     "valueUsd": 7418693273
+    }
+   ],
+   "importers": [
+    {
+     "country": "India",
+     "iso3": "IND",
+     "valueUsd": 7603543750
+    },
+    {
+     "country": "China",
+     "iso3": "CHN",
+     "valueUsd": 6335195875
+    },
+    {
+     "country": "Italy",
+     "iso3": "ITA",
+     "valueUsd": 1186043625
+    },
+    {
+     "country": "Russia",
+     "iso3": "RUS",
+     "valueUsd": 902296623
+    },
+    {
+     "country": "Turkey",
+     "iso3": "TUR",
+     "valueUsd": 883647875
+    },
+    {
+     "country": "Saudi Arabia",
+     "iso3": "SAU",
+     "valueUsd": 849576938
+    },
+    {
+     "country": "South Korea",
+     "iso3": "KOR",
+     "valueUsd": 827315125
+    },
+    {
+     "country": "South Africa",
+     "iso3": "ZAF",
+     "valueUsd": 553663383
+    },
+    {
+     "country": "Brazil",
+     "iso3": "BRA",
+     "valueUsd": 530776705
+    }
+   ]
+  },
+  {
+   "product": "solar panels",
+   "valueUsd": 14759169379,
+   "origins": [
+    {
+     "country": "China",
+     "iso3": "CHN",
+     "valueUsd": 14759169379
+    }
+   ],
+   "importers": [
+    {
+     "country": "India",
+     "iso3": "IND",
+     "valueUsd": 3820664000
+    },
+    {
+     "country": "Brazil",
+     "iso3": "BRA",
+     "valueUsd": 2771296500
+    },
+    {
+     "country": "Germany",
+     "iso3": "DEU",
+     "valueUsd": 2425414250
+    },
+    {
+     "country": "Japan",
+     "iso3": "JPN",
+     "valueUsd": 1887657875
+    },
+    {
+     "country": "Australia",
+     "iso3": "AUS",
+     "valueUsd": 1302216250
+    },
+    {
+     "country": "South Korea",
+     "iso3": "KOR",
+     "valueUsd": 1003782562
+    },
+    {
+     "country": "Mexico",
+     "iso3": "MEX",
+     "valueUsd": 498915062
+    },
+    {
+     "country": "Turkey",
+     "iso3": "TUR",
+     "valueUsd": 374514875
+    },
+    {
+     "country": "France",
+     "iso3": "FRA",
+     "valueUsd": 362405812
+    },
+    {
+     "country": "South Africa",
+     "iso3": "ZAF",
+     "valueUsd": 256757188
+    },
+    {
+     "country": "Argentina",
+     "iso3": "ARG",
+     "valueUsd": 55545004
+    }
+   ]
+  },
+  {
+   "product": "textiles",
+   "valueUsd": 12691244250,
+   "origins": [
+    {
+     "country": "China",
+     "iso3": "CHN",
+     "valueUsd": 12691244250
+    }
+   ],
+   "importers": [
+    {
+     "country": "United States of America",
+     "iso3": "USA",
+     "valueUsd": 4752875500
+    },
+    {
+     "country": "Japan",
+     "iso3": "JPN",
+     "valueUsd": 1805444000
+    },
+    {
+     "country": "Germany",
+     "iso3": "DEU",
+     "valueUsd": 1620893125
+    },
+    {
+     "country": "Indonesia",
+     "iso3": "IDN",
+     "valueUsd": 663425375
+    },
+    {
+     "country": "United Kingdom",
+     "iso3": "GBR",
+     "valueUsd": 538295312
+    },
+    {
+     "country": "Italy",
+     "iso3": "ITA",
+     "valueUsd": 533454812
+    },
+    {
+     "country": "Canada",
+     "iso3": "CAN",
+     "valueUsd": 482486250
+    },
+    {
+     "country": "Mexico",
+     "iso3": "MEX",
+     "valueUsd": 476470812
+    },
+    {
+     "country": "Australia",
+     "iso3": "AUS",
+     "valueUsd": 469839375
+    },
+    {
+     "country": "France",
+     "iso3": "FRA",
+     "valueUsd": 434278375
+    },
+    {
+     "country": "Russia",
+     "iso3": "RUS",
+     "valueUsd": 420059469
+    },
+    {
+     "country": "Brazil",
+     "iso3": "BRA",
+     "valueUsd": 269508906
+    },
+    {
+     "country": "South Africa",
+     "iso3": "ZAF",
+     "valueUsd": 142187719
+    },
+    {
+     "country": "Argentina",
+     "iso3": "ARG",
+     "valueUsd": 82025219
+    }
+   ]
+  },
+  {
+   "product": "timber",
+   "valueUsd": 7398967570,
+   "origins": [
+    {
+     "country": "Russia",
+     "iso3": "RUS",
+     "valueUsd": 4478994220
+    },
+    {
+     "country": "Brazil",
+     "iso3": "BRA",
+     "valueUsd": 2865556695
+    },
+    {
+     "country": "Peru",
+     "iso3": "PER",
+     "valueUsd": 54416655
+    }
+   ],
+   "importers": [
+    {
+     "country": "China",
+     "iso3": "CHN",
+     "valueUsd": 3923492062
+    },
+    {
+     "country": "United States of America",
+     "iso3": "USA",
+     "valueUsd": 2665511365
+    },
+    {
+     "country": "United Kingdom",
+     "iso3": "GBR",
+     "valueUsd": 483349308
+    },
+    {
+     "country": "Mexico",
+     "iso3": "MEX",
+     "valueUsd": 326614835
+    }
+   ]
+  },
+  {
+   "product": "fish",
+   "valueUsd": 6303716063,
+   "origins": [
+    {
+     "country": "China",
+     "iso3": "CHN",
+     "valueUsd": 3471933406
+    },
+    {
+     "country": "Thailand",
+     "iso3": "THA",
+     "valueUsd": 1392645166
+    },
+    {
+     "country": "Indonesia",
+     "iso3": "IDN",
+     "valueUsd": 721068072
+    },
+    {
+     "country": "Taiwan",
+     "iso3": "TWN",
+     "valueUsd": 675814917
+    },
+    {
+     "country": "Ghana",
+     "iso3": "GHA",
+     "valueUsd": 42254501
+    }
+   ],
+   "importers": [
+    {
+     "country": "Japan",
+     "iso3": "JPN",
+     "valueUsd": 2668878932
+    },
+    {
+     "country": "United States of America",
+     "iso3": "USA",
+     "valueUsd": 2238273620
+    },
+    {
+     "country": "South Korea",
+     "iso3": "KOR",
+     "valueUsd": 704627575
+    },
+    {
+     "country": "Australia",
+     "iso3": "AUS",
+     "valueUsd": 386951423
+    },
+    {
+     "country": "United Kingdom",
+     "iso3": "GBR",
+     "valueUsd": 304984513
+    }
+   ]
+  },
+  {
+   "product": "gold",
+   "valueUsd": 5175872125,
+   "origins": [
+    {
+     "country": "Peru",
+     "iso3": "PER",
+     "valueUsd": 4241369000
+    },
+    {
+     "country": "Burkina Faso",
+     "iso3": "BFA",
+     "valueUsd": 934503125
+    }
+   ],
+   "importers": [
+    {
+     "country": "India",
+     "iso3": "IND",
+     "valueUsd": 3078469875
+    },
+    {
+     "country": "Canada",
+     "iso3": "CAN",
+     "valueUsd": 2097402250
+    }
+   ]
+  },
+  {
+   "product": "cattle",
+   "valueUsd": 4370765570,
+   "origins": [
+    {
+     "country": "Brazil",
+     "iso3": "BRA",
+     "valueUsd": 4037033820
+    },
+    {
+     "country": "Paraguay",
+     "iso3": "PRY",
+     "valueUsd": 333731750
+    }
+   ],
+   "importers": [
+    {
+     "country": "China",
+     "iso3": "CHN",
+     "valueUsd": 3907805000
+    },
+    {
+     "country": "Russia",
+     "iso3": "RUS",
+     "valueUsd": 462960570
+    }
+   ]
+  },
+  {
+   "product": "sugarcane",
+   "valueUsd": 2530290812,
+   "origins": [
+    {
+     "country": "Brazil",
+     "iso3": "BRA",
+     "valueUsd": 2530290812
+    }
+   ],
+   "importers": [
+    {
+     "country": "China",
+     "iso3": "CHN",
+     "valueUsd": 1408718250
+    },
+    {
+     "country": "Canada",
+     "iso3": "CAN",
+     "valueUsd": 427597500
+    },
+    {
+     "country": "Indonesia",
+     "iso3": "IDN",
+     "valueUsd": 353740094
+    },
+    {
+     "country": "Saudi Arabia",
+     "iso3": "SAU",
+     "valueUsd": 340234969
+    }
+   ]
+  },
+  {
+   "product": "coffee",
+   "valueUsd": 1601236297,
+   "origins": [
+    {
+     "country": "Brazil",
+     "iso3": "BRA",
+     "valueUsd": 1601236297
+    }
+   ],
+   "importers": [
+    {
+     "country": "Germany",
+     "iso3": "DEU",
+     "valueUsd": 1064742500
+    },
+    {
+     "country": "Italy",
+     "iso3": "ITA",
+     "valueUsd": 477026406
+    },
+    {
+     "country": "Argentina",
+     "iso3": "ARG",
+     "valueUsd": 59467391
+    }
+   ]
+  },
+  {
+   "product": "cocoa",
+   "valueUsd": 954553555,
+   "origins": [
+    {
+     "country": "Côte d'Ivoire",
+     "iso3": "CIV",
+     "valueUsd": 705724453
+    },
+    {
+     "country": "Ghana",
+     "iso3": "GHA",
+     "valueUsd": 248829102
+    }
+   ],
+   "importers": [
+    {
+     "country": "France",
+     "iso3": "FRA",
+     "valueUsd": 634965188
+    },
+    {
+     "country": "Turkey",
+     "iso3": "TUR",
+     "valueUsd": 319588367
+    }
+   ]
+  },
+  {
+   "product": "rice",
+   "valueUsd": 812366062,
+   "origins": [
+    {
+     "country": "India",
+     "iso3": "IND",
+     "valueUsd": 812366062
+    }
+   ],
+   "importers": [
+    {
+     "country": "Saudi Arabia",
+     "iso3": "SAU",
+     "valueUsd": 812366062
+    }
+   ]
+  },
+  {
+   "product": "coal",
+   "valueUsd": 432649236,
+   "origins": [
+    {
+     "country": "China",
+     "iso3": "CHN",
+     "valueUsd": 432649000
+    },
+    {
+     "country": "Pakistan",
+     "iso3": "PAK",
+     "valueUsd": 236
+    }
+   ],
+   "importers": [
+    {
+     "country": "Indonesia",
+     "iso3": "IDN",
+     "valueUsd": 432649236
+    }
+   ]
+  }
+ ]
+}

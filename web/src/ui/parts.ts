@@ -16,8 +16,8 @@ export const PARTS: { id: Exclude<Part, "guide">; n: string; he: string; en: str
   { id: "testimonies", n: "2", he: "העדויות והנתונים", en: "Testimonies & data", file: "testimonies.html" },
   { id: "art", n: "3", he: "היצירה", en: "The data piece", file: "art.html" },
 ];
-/** A fourth page, after the three: the plate of animals. It is in the lists of links; the guide's map still draws the three. */
-const ANIMALS = { n: "4", he: "החיות", en: "The animals", file: "sea.html" };
+/** A fourth page, after the three: the crowd (it began as a plate of animals, hence the id). It is in the lists of links; the guide's map still draws the three. */
+const ANIMALS = { n: "4", he: "הקהל", en: "The crowd", file: "sea.html" };
 export const partUrl = (id: Part, lang?: L) => `${BASE}${id === "guide" ? "" : id === "animals" ? ANIMALS.file : PARTS.find((p) => p.id === id)!.file}${lang ? `?lang=${lang}` : ""}`;
 
 /** A row of links for a page on paper (the guide's own colours): the guide, then the three parts, the current one marked. */

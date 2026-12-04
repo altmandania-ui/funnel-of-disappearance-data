@@ -81,4 +81,33 @@ def main():
     json.dump(doc, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(len(out), "countries,", sum(1 for c in out if c["prevalencePer1000"] is not None), "with a prevalence estimate ->", os.path.relpath(OUT))
 
+    # ---- the second table: products at risk of forced labour imported by G20 countries, also copied as given
+    risk = sheet(book, "G20 Importing Risk")
+    start = next(i for i, r in enumerate(risk) if r and r[0] == "product")
+    assert risk[start][:4] == ["product", "origin_country", "Value (thousands US$)", "importer"], risk[start][:4]
+    iso = {c["country"].lower(): c["iso3"] for c in out}
+    iso.update({"us": "USA", "united states": "USA", "uk": "GBR", "south korea": "KOR", "russia": "RUS", "viet nam": "VNM", "vietnam": "VNM", "turkey": "TUR", "dr congo": "COD", "cote d'ivoire": "CIV", "côte d'ivoire": "CIV"})
+    code = lambda name: ALIAS.get(name) or iso.get(name.strip().lower()) or table.get(name.strip().lower())
+    products = {}
+    for r in risk[start + 1:]:
+        if not r or not r[0] or len(r) < 4 or not r[3]: continue
+        name, origin, value, importer = r[0].strip(), r[1].strip(), float(r[2]) * 1000, r[3].strip()
+        p = products.setdefault(name, {"product": name, "valueUsd": 0, "origins": {}, "importers": {}})
+        p["valueUsd"] += value
+        p["origins"][origin] = p["origins"].get(origin, 0) + value
+        p["importers"][importer] = p["importers"].get(importer, 0) + value
+    rows = []
+    for p in sorted(products.values(), key=lambda p: -p["valueUsd"]):
+        top = lambda d: [{"country": k, "iso3": code(k), "valueUsd": round(v)} for k, v in sorted(d.items(), key=lambda kv: -kv[1])]
+        rows.append({"product": p["product"], "valueUsd": round(p["valueUsd"]), "origins": top(p["origins"]), "importers": top(p["importers"])})
+    imports = {
+        "source": {**doc["source"], "file": "2023-Global-Slavery-Index-Data.xlsx, sheet \"G20 Importing Risk\"", "tradeData": "BACI world trade database (2015), as described in the dataset's codebook"},
+        "note": "For each of 19 G20 countries the dataset lists only its five largest at-risk products by import value, with the countries they come from. The totals here are sums of those rows, so they are lower bounds for each product, not all trade in it.",
+        "method": "Copied from the dataset by scripts/gsi2023.py: the value column (thousands of US$) is multiplied by 1,000 and summed by product. Nothing is estimated.",
+        "built": doc["built"], "totalUsd": round(sum(p["valueUsd"] for p in rows)), "products": rows,
+    }
+    out2 = os.path.join(HERE, "..", "web", "public", "data", "gsi-imports.json")
+    json.dump(imports, open(out2, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print(len(rows), "at-risk products, US$", f"{imports['totalUsd']:,}", "->", os.path.relpath(out2))
+
 main()
