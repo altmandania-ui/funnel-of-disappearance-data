@@ -1,7 +1,8 @@
 /* The projector: black, with one paper card in the middle when the film stops. */
 html, body { height: 100%; overflow: hidden; }
 .s-body { margin: 0; background: #0a0a0a; color: var(--k-paper); font-family: var(--k-label); -webkit-font-smoothing: antialiased; cursor: none; }
-.s-stage { position: fixed; inset: 0; display: grid; place-items: center; }
+/* place-content too: the card is laid out at its full size and scaled down, so on a small screen it is larger than the stage and must still sit in the middle */
+.s-stage { position: fixed; inset: 0; display: grid; place-items: center; place-content: center; }
 .s-status { position: fixed; inset: auto 0 28px; margin: 0; text-align: center; font-family: var(--k-typed); font-size: 14px; letter-spacing: 0.2em; color: #4a4a47; }
 
 /* the card is drawn at 1100 x 760 and scaled to the screen by screen.ts */
@@ -119,3 +120,48 @@ html[data-solo] .s-stage .s-card { pointer-events: auto; }
 /* decision 2: the HelpHub app in a phone-sized frame over the frozen film (the transform makes the app's fixed layout stay inside it) */
 .s-phone { position: fixed; z-index: 6; inset: 0; margin: auto; width: min(390px, 100vw); height: min(780px, 100dvh); transform: translateZ(0); overflow: hidden; border-radius: 28px; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6); background: #fff; cursor: auto; }
 @media (max-width: 480px), (max-height: 480px) { .s-phone { border-radius: 0; width: 100vw; height: 100dvh; } }
+
+/* ---- the solo film on an upright phone (see fit() in screen.ts): the picture across the top, the card under it,
+   drawn 560 wide. Everything inside the card is brought down to that width here. */
+html[data-upright] .s-video { inset: 0 0 auto 0; height: 56.25vw; }
+html[data-upright] .s-body[data-card] .s-video { filter: none; }
+html[data-upright] .s-stage { inset: 56.25vw 0 0 0; }
+html[data-upright] .s-card { padding: 12px; box-shadow: none; rotate: 0deg !important; }
+html[data-upright] .s-head { padding: 12px 16px; }
+html[data-upright] .s-head__title { font-size: 15px; }
+html[data-upright] .s-head__no { font-size: 64px; }
+html[data-upright] .s-cell { padding: 10px 16px 12px; }
+html[data-upright] .s-value { font-size: 22px; }
+html[data-upright] .s-value--question { font-size: 30px; line-height: 1.3; }
+html[data-upright] .s-option { padding: 10px 14px 12px; min-height: 150px; }
+html[data-upright] .s-option__text { font-size: 28px; padding: 6px 10px; }
+html[data-upright] .s-foot { padding: 8px 16px; font-size: 12px; }
+html[data-upright] .s-foot__brand { letter-spacing: 0.2em; }
+html[data-upright] .s-go { font-size: 22px; padding: 12px 20px; }
+html[data-upright] .s-solo__en { font-size: 17px; }
+html[data-upright] .s-join { grid-template-columns: 190px 1fr; }
+html[data-upright] .s-join__qr { padding: 14px; }
+html[data-upright] .s-value--url { font-size: 15px; }
+html[data-upright] .o-vote { grid-template-columns: 96px 1fr 1fr; }
+html[data-upright] .o-vote > * { padding: 8px 10px; }
+html[data-upright] .o-vote__key p { font-size: 17px; }
+html[data-upright] .o-side { gap: 8px; }
+html[data-upright] .o-side__text { font-size: 16px; padding: 4px 6px; max-width: 78%; }
+html[data-upright] .o-line .s-value { font-size: 24px; }
+html[data-upright] .o-half .s-value { font-size: 20px; }
+html[data-upright] .o-grid { grid-template-columns: repeat(25, 12px); gap: 5px; }
+html[data-upright] .o-grid .o-dot { width: 12px; height: 12px; }
+html[data-upright] .o-bar span { font-size: 15px; }
+/* the bars keep their true proportion to each other: both are narrowed by the same factor (980 px to the card's 508) */
+html[data-upright] .o-bar b { transform-origin: 100% 50%; transform: scaleX(0.518); }
+html[data-upright] .o-source { font-size: 12px; }
+html[data-upright] .o-figure { font-size: 72px; }
+html[data-upright] .o-fact .s-value { font-size: 22px; }
+html[data-upright] .o-close .s-value { font-size: 32px; }
+html[data-upright] .o-step { grid-template-columns: 150px 1fr; gap: 12px; padding: 7px 0; }
+html[data-upright] .o-step__n { font-size: 34px; }
+html[data-upright] .o-step .s-value { font-size: 17px; }
+html[data-upright] .o-step .o-source { font-size: 11px; }
+
+/* the HelpHub app has the whole phone: the small menu steps aside so the app can be closed */
+body:has(.s-phone) .p-menu { display: none; }

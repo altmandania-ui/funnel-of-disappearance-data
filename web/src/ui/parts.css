@@ -30,3 +30,6 @@ html:not([dir="rtl"]) .p-menu--edge { left: auto; right: 0; }
 html:not([dir="rtl"]) .p-menu--edge .p-menu__list { left: auto; right: calc(100% + 6px); }
 /* over the film: out of the way while it plays, back when the pointer moves */
 body[data-mode="main"]:not(.p-awake) .p-menu:not([open]), body[data-mode="branch"]:not(.p-awake) .p-menu:not([open]) { opacity: 0; pointer-events: none; }
+
+/* a phone: the data piece's tab moves to the top edge, clear of the title and the opening statements */
+@media (max-width: 700px) { .p-menu--edge { top: 8px; } .p-menu summary { min-height: 34px; padding: 0 9px; font-size: 12px; } }

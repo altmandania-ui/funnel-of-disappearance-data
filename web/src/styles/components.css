@@ -326,3 +326,12 @@ body:has(.l-app--solo) #back { display: none; }
 [dir="rtl"] .c-act__item-link, [dir="rtl"] .c-act__bits { text-align: right; }
 .c-act__done { grid-column: 1 / -1; justify-self: start; padding: 0 var(--space-8); }
 @media (max-width: 900px) { .c-act { grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--space-8); padding: var(--space-8) var(--space-6); } }
+
+/* ---- a phone: the bar must hold everything, above all the way to the explanation and back */
+@media (max-width: 700px) {
+  .c-bar { gap: 2px; padding: 0 6px; }
+  .c-bar .c-button { padding: 0 7px; font-size: 11px; letter-spacing: 0; flex: none; }
+  .c-bar #back, .c-bar [data-lang][aria-pressed="true"] { display: none; }
+  .c-ticks { min-width: 24px; }
+  .c-hud__headline { font-size: var(--text-md); max-width: 15em; }
+}
