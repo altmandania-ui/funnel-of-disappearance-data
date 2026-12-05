@@ -1,20 +1,39 @@
 # 404: אדם לא נמצא · 404: Human Not Found
 
-A data art installation on human trafficking, built for a school exhibition.
+A film, a live screening, an app, a website and a data artwork about human trafficking and modern
+slavery, made by **Dania Altman** for a school exhibition.
 
 **Live:** https://altmandania-ui.github.io/funnel-of-disappearance-data/ (`?lang=en` for English) · Contains loud sound and flicker.
 
-**[עברית ↓](#he)**
+**[עברית ↓](#he)** · **[The making of ↓](#making-of)** · **[Technical documentation ↓](#technical-documentation)**
 
-## Concept
+## The idea
 
-An estimated 50 million people are in modern slavery; a small fraction are ever identified, and fewer
-see a conviction. The piece treats this as a funnel in which people disappear at every stage.
+An estimated 50 million people live in modern slavery. A small fraction of them are ever
+identified, fewer see a case opened, and fewer still a conviction. The work treats this as a funnel
+in which people disappear at every stage, and asks the viewer to stay with the ones who disappear.
 
-Following Ryoji Ikeda, figures are encoded as image and sound rather than charts. Exact values,
-sources and caveats sit behind an **Explanation** panel beside each scene.
+Two rules run through every part: **no number without a source**, and **no person's words unless
+they chose to speak publicly under their own name.**
 
-## Structure
+## The parts
+
+| Part | What it is | Where |
+|---|---|---|
+| **The film** | A short film in Hebrew that stops four times. Each time, the viewer decides what the main character does. | [`watch.html`](https://altmandania-ui.github.io/funnel-of-disappearance-data/watch.html) alone; in class, on the projector with the room voting from their phones |
+| **The live screening** | The class watches together. Phones join by QR code, vote at each stop, and the film plays the room's choice. At the end, the room's votes are set beside the real figures. | runs from a laptop (`npm run exhibit`) |
+| **HelpHub** | At the second stop the phones turn into a delivery app for home help. It looks real. It is not what it seems. | [`app/`](https://altmandania-ui.github.io/funnel-of-disappearance-data/app/) |
+| **Testimonies and data** | The real people behind the lines of the film, in their own words, and the numbers with their sources, with a section on Israel. | [`testimonies.html`](https://altmandania-ui.github.io/funnel-of-disappearance-data/testimonies.html) |
+| **The data piece** | An installation in the spirit of Ryoji Ikeda: the figures become picture and sound. | [`art.html`](https://altmandania-ui.github.io/funnel-of-disappearance-data/art.html) |
+| **The crowd** | The last screen after the film: nine drawn views of people, each showing other data, each answering the mouse in its own way. | [`sea.html`](https://altmandania-ui.github.io/funnel-of-disappearance-data/sea.html) |
+| **The guide** | The front page: a hand-drawn map of the parts, in the recommended order. | [home page](https://altmandania-ui.github.io/funnel-of-disappearance-data/) |
+
+<table>
+<tr><td width="50%"><img src="docs/process/01-guide.jpg" alt="The guide"><br><sub>The guide: the front page of the site</sub></td><td width="50%"><img src="docs/process/02-film-start.jpg" alt="The film"><br><sub>The film: four stops, four decisions</sub></td></tr>
+<tr><td width="50%"><img src="docs/process/04-testimonies-crowd.jpg" alt="Testimonies and data"><br><sub>Testimonies and data: Israel, 1,000 residents to push away</sub></td><td width="50%"><img src="docs/process/21-israel.jpg" alt="The crowd: Israel"><br><sub>The crowd: Israel as a full stadium in the dark</sub></td></tr>
+</table>
+
+## The data piece
 
 | Part | Content |
 |---|---|
@@ -27,9 +46,9 @@ sources and caveats sit behind an **Explanation** panel beside each scene.
 | 06 Voices | Survivors who spoke publicly under their own name; their words read aloud on request |
 | Closing | The viewer's own visit in numbers, then a pledge and four verified actions |
 
-## Storyboard
+### Storyboard
 
-One frame from each step of a visit, in order (Hebrew version; frames from the live build).
+One frame from each step of a visit to the data piece, in order (Hebrew version; frames from the live build).
 
 <table>
 <tr><td width="33%"><img src="docs/storyboard/00-entrance.jpg" alt="Entrance"><br><sub>Entrance</sub></td><td width="33%"><img src="docs/storyboard/01-opening-estimate.jpg" alt="Opening 1 · 50 million"><br><sub>Opening 1 · 50 million</sub></td><td width="33%"><img src="docs/storyboard/02-opening-children.jpg" alt="Opening 2 · children, 0/1 flowers"><br><sub>Opening 2 · children, 0/1 flowers</sub></td></tr>
@@ -38,19 +57,122 @@ One frame from each step of a visit, in order (Hebrew version; frames from the l
 <tr><td width="33%"><img src="docs/storyboard/09-scene-voices.jpg" alt="06 · Voices (one selected)"><br><sub>06 · Voices (one selected)</sub></td><td width="33%"><img src="docs/storyboard/10-closing.jpg" alt="Closing"><br><sub>Closing</sub></td><td width="33%"><img src="docs/storyboard/11-act.jpg" alt="Pledge and actions"><br><sub>Pledge and actions</sub></td></tr>
 </table>
 
-## Process
+<a name="making-of"></a>
+## The making of
 
-Developed iteratively over a week, each version tested and revised:
+The whole work was made in about two weeks, in rounds: build a version, look at it, say what is
+wrong, change it. Most versions were thrown away. This is the path, in order, with what was kept and
+what was not, and why.
 
-- **Form:** a chart-based first version was replaced by generative scenes, then restructured as a
-  multi-file app with a design system and Hebrew/English support.
-- **Pacing:** scenes wait for the viewer instead of a countdown; the piece was later cut from
-  eleven opening screens and ten scenes to three and six after feedback that it was too long.
-- **Sound:** moved from synthesis to field recordings (radio static, a schoolyard), removing
-  elements that read as clichéd or irritating.
-- **Content:** added historical testimony (1789–1853), country-of-origin data, a summary scene and
-  a closing call to action.
-- **Identity:** title changed to *404: Human Not Found*; accent changed from red to sodium orange.
+### 1. The data first (24 November)
+
+Before anything was drawn, a small server was built to collect the numbers and keep them up to date:
+detected victims per country from the UN (SDG indicator 16.2.2), US federal cases from the
+Department of Justice, and news about trafficking from GDELT, refreshed every few minutes. From the
+start the idea was a funnel: how many people there are, how many are found, how many cases reach a
+court. Every figure the server hands out carries its source, its year and what it cannot show.
+
+### 2. The data piece (30 November – 1 December)
+
+- **Charts were not enough.** The first version was a scrolling page of headline numbers and bar
+  charts. It was rejected as "nothing like art from data". The reference became Ryoji Ikeda:
+  black and white, pixel noise, barcodes, scan lines, with the numbers hidden behind a button and
+  the picture and sound carrying the feeling. A single-file page was then rebuilt as a real website,
+  with a design system and Hebrew and English.
+- **Sound.** The piece is meant to be hard to sit through, felt in the body: sub-bass, noise,
+  impacts. The first sounds were shrill and simply annoying, so they were replaced with depth and
+  dissonance. A heartbeat was removed as a cliché. Synthesized sound gave way to recordings: radio
+  static under the scenes, and children playing in a schoolyard under the screens about children.
+- **Colour and name.** Blood red was rejected as too typical; the accent became sodium orange, the
+  colour of street lights. The working title was dropped for *404: Human Not Found*, a dark joke
+  aimed at the trade, never at the victims.
+- **Length.** The feedback was that it was too long. The opening went from eleven screens to three, the
+  scenes from ten to six. A countdown between scenes made people feel rushed, so every scene now
+  waits for the viewer.
+- **Honesty.** Figures that could not be sourced were cut, even good ones (an average age, "mostly
+  from poor countries"). Lines that are ours, not a source's, are labelled as ours on screen.
+
+### 3. The film and the live screening (3 December)
+
+The film became the centre. It plays as one file on the projector and stops four times. At each
+stop the whole room votes from their phones, and the film plays what the room chose:
+
+| Stop | The question | The choices |
+|---|---|---|
+| 1 · Radio | The radio is talking about human trafficking. What does she do? | Change the station · Keep listening |
+| 2 · HelpHub | Scroll. Choose. Order, or close. | Order · Close the app |
+| 3 · Supermarket | "She complained she has no passport." What does she answer? | Cancel · Wait, this is not right |
+| 4 · Passport | The new worker is at the door, with one bag. What does she do? | Take the passport · Let her in |
+
+Whatever the room chooses, every path ends in the same place. At the second stop the phones turn
+into **HelpHub**, a delivery app for home help that looks completely real, until it stops. After the
+film a song plays and closing cards run: the room's votes beside the real figures, lines from the
+film beside the real figure they quote, Israel, and a QR code to the testimonies. One card says it
+plainly: every line in the film was fiction; every one of them has also been said in reality.
+
+The screening was rehearsed without a class: a script makes forty pretend phones join and vote,
+including ties, nobody voting and phones that change their mind, and checks every count.
+
+### 4. Testimonies and data (3 – 4 December)
+
+The page the film ends on holds the real people: survivors who told their story publicly, under
+their own name, each beside the line of the film their story stands behind. Nobody appears without
+a public source and a manual approval.
+
+Its section on Israel went through many rounds. Text was "just text, no fun". A guessing game, dot
+grids and stick figures were called lame: Dania is a painter and wanted drawing with real
+infographic sense. Generated images were tried and dropped: the drawing had to be made, not
+generated. Interaction through questions and sliders was rejected: the viewer should touch the
+drawing itself. Pictures that only appeared on a tap were "a drawing next to text, not data". What
+stayed is a crowd of a thousand painted people that the hand pushes off the paper, where the few
+who cannot leave are the figure.
+
+### 5. The public website (4 December)
+
+So the work can be seen outside the classroom: a front page drawn as a hand-made map of the parts in
+the recommended order, a solo version of the film where one viewer makes all four choices, the
+data piece opening as picture and sound with the explanation one button away, and everything fitted
+to a phone.
+
+### 6. The last screen (3 – 5 December)
+
+The screen that opens after the film took the most rounds of all. Each version was built, shown,
+and judged.
+
+<table>
+<tr><td width="33%"><img src="docs/process/10-sea.jpg" alt="The Sea"><br><sub><b>The Sea.</b> An engraved school of fish on paper. Some cannot flee the mouse.</sub></td><td width="33%"><img src="docs/process/11-city.jpg" alt="The City"><br><sub><b>The City.</b> A night street; each building a country, 1,000 windows each. Judged ugly, unreadable, boring and the wrong idea.</sub></td><td width="33%"><img src="docs/process/12-city-window.jpg" alt="Inside a window"><br><sub>Inside a cold window: a survivor's words.</sub></td></tr>
+<tr><td width="33%"><img src="docs/process/13-sheets.jpg" alt="Four sheets"><br><sub><b>Four sheets.</b> Dania's idea: the world, then Israel, then those in slavery, then those found, until nobody is left. Too hard to read.</sub></td><td width="33%"><img src="docs/process/14-stadium-light.jpg" alt="Teddy Stadium"><br><sub><b>For scale.</b> Israel's 32,831 as a full Teddy Stadium. The layout looked like a template.</sub></td><td width="33%"><img src="docs/process/15-room-263.jpg" alt="A room of 263"><br><sub>A room of 263 residents of Israel: one is in modern slavery.</sub></td></tr>
+<tr><td width="33%"><img src="docs/process/16-animals-birds.jpg" alt="Animals"><br><sub><b>Animals.</b> The fish came back on a dark ground, with birds and ants. But what do animals have to do with trafficking?</sub></td><td width="33%"><img src="docs/process/17-people-same.jpg" alt="People, same motion"><br><sub><b>People, same motion.</b> The same three pictures with people. "The same thing, with people."</sub></td><td width="33%"><img src="docs/process/22-debt.jpg" alt="Debt"><br><sub><b>Each view its own creation.</b> Debt: people held by strings that pull them back.</sub></td></tr>
+</table>
+
+The turning point was the last row: each button had to be **a different creation**, with its own
+picture and its own way of answering the hand, fitting what it shows. After that came the numbers
+written on the drawing itself, each with a line to what it counts; Hebrew wording that sounds like
+Hebrew and not like a translation; a full Hebrew version and a full English version, never mixed;
+and more data, more fun: every view answers a click, and soft sounds can be turned on.
+
+The nine views now on the last screen:
+
+<table>
+<tr><td width="33%"><img src="docs/process/20-world.jpg" alt="The world"><br><sub><b>The world.</b> A crowd that flows and scatters; the coloured ones cannot get away: their documents were taken.</sub></td><td width="33%"><img src="docs/process/21-israel.jpg" alt="Israel"><br><sub><b>Israel.</b> A full stadium in the dark, one mark per person. The mouse is a lamp. The 66 identified are lit.</sub></td><td width="33%"><img src="docs/process/22-debt.jpg" alt="Debt"><br><sub><b>Debt.</b> A hundred people; 39 held by strings.</sub></td></tr>
+<tr><td width="33%"><img src="docs/process/23-money.jpg" alt="Money"><br><sub><b>Money.</b> Coins falling at the rate forced labour earns: $7,478 a second.</sub></td><td width="33%"><img src="docs/process/24-routes.jpg" alt="Routes"><br><sub><b>Routes.</b> People walking from where they came from to where they were exploited.</sub></td><td width="33%"><img src="docs/process/25-children.jpg" alt="Children"><br><sub><b>Children.</b> A line of people under sacks; one in eight is a child, with the same sack.</sub></td></tr>
+<tr><td width="33%"><img src="docs/process/26-goods.jpg" alt="Goods"><br><sub><b>Goods.</b> The things in every home, sized by what the largest economies pay for them.</sub></td><td width="33%"><img src="docs/process/27-control.jpg" alt="Control"><br><sub><b>Control.</b> Seven bars, each as thick as the share of victims held that way.</sub></td><td width="33%"><img src="docs/process/28-countries.jpg" alt="Countries"><br><sub><b>Countries.</b> A field, one stalk per country.</sub></td></tr>
+</table>
+
+*Children* was redrawn with a new, fully drawn figure. *Control* and *Countries* are still to be
+redrawn the same way.
+
+### What the process taught
+
+- **The picture has to explain itself.** Whenever the meaning lived in small captions, the result was
+  "just a drawing". The numbers belong on the artwork, attached to what they count.
+- **Sizes people know beat ratios.** "3.8 per 1,000" is forgotten; a full football stadium is not.
+- **Different data needs a different picture.** The same mechanic with a new skin does not count.
+- **The hand has to change something.** Uncovering a picture is not interaction; the data itself has
+  to answer the hand, at once, without waiting.
+- **Every number keeps its source.** It can be small, but it is always there, and nothing is ever
+  filled in when the data is missing: a missing figure says "no data".
+- **One language at a time.** A page is either Hebrew or English, with a switch.
 
 Full history: [commits](https://github.com/altmandania-ui/funnel-of-disappearance-data/commits/master).
 
@@ -58,19 +180,22 @@ Full history: [commits](https://github.com/altmandania-ui/funnel-of-disappearanc
 
 - No unsourced figures; derived numbers and editorial lines are labelled as such.
 - Survivors appear only if they spoke publicly under their own name and were approved manually.
-- Each scene states what its data cannot show (e.g. detections reflect enforcement, not prevalence).
-- No personal data is stored or sent.
+- Each view states what its data cannot show (for example: detections reflect enforcement, not how
+  many people there are).
+- No personal data is stored or sent. The screening counts votes in memory and keeps no names.
 
 ## Sources
 
 ILO, Walk Free & IOM, *Global Estimates of Modern Slavery* (2022) · ILO, *Profits and Poverty* (2024) ·
-UNODC via UN SDG indicator 16.2.2 · CTDC Global Synthetic Dataset v2026 · published survivor testimony
-([`data/survivors.json`](data/survivors.json)) · sound: Pixabay ([credits](web/public/sounds/CREDITS.md)).
+Global Slavery Index 2023 Dataset, Minderoo Foundation, available from: www.globalslaveryindex.org ·
+UNODC via UN SDG indicator 16.2.2 · CTDC Global Synthetic Dataset v2026 · US Department of State,
+*Trafficking in Persons Report* · US Department of Justice press releases · GDELT · published survivor
+testimony ([`data/survivors.json`](data/survivors.json)) · sound: Pixabay ([credits](web/public/sounds/CREDITS.md)).
 
 ## Built with
 
 TypeScript, Vite, Canvas, Web Audio API, Hono. Code written with Claude (Anthropic) in Claude Code;
-concept, art direction and content decisions by Dania Altman.
+concept, art direction and every content decision by Dania Altman.
 
 ---
 
@@ -79,19 +204,32 @@ concept, art direction and content decisions by Dania Altman.
 
 # 404: אדם לא נמצא
 
-מיצב אמנות נתונים על סחר בבני אדם, שנבנה לתערוכה בבית הספר.
+סרט, הקרנה חיה, אפליקציה, אתר ויצירת אמנות נתונים על סחר בבני אדם ועבדות מודרנית. עבודה של **דניה אלטמן** לתערוכה בבית הספר.
 
 **לצפייה:** https://altmandania-ui.github.io/funnel-of-disappearance-data/ · כולל צליל חזק והבהובים.
 
 ## הרעיון
 
-לפי ההערכות, כ־50 מיליון בני אדם חיים היום בעבדות מודרנית; רק חלק קטן מהם מזוהים, ומעטים עוד יותר
-מגיעים להרשעה. היצירה מציגה זאת כמשפך שבכל שלב שלו בני אדם נעלמים.
+לפי ההערכות, כ־50 מיליון בני אדם חיים היום בעבדות מודרנית. רק חלק קטן מהם מזוהים אי פעם, על מעטים
+עוד יותר נפתח תיק, ומעטים מאוד מגיעים להרשעה. העבודה מציגה את זה כמשפך שבכל שלב שלו בני אדם נעלמים,
+ומבקשת מהצופים להישאר עם מי שנעלמו.
 
-בהשראת Ryoji Ikeda, הנתונים מוצגים כתמונה וכצליל ולא כגרפים. הערכים המדויקים, המקורות וההסתייגויות
-נמצאים בחלונית **הסבר** שליד כל סצנה.
+שני כללים עוברים בכל החלקים: **אין מספר בלי מקור**, ו**אין מילים של אדם אמיתי אלא אם בחר לספר את
+סיפורו בפומבי ובשמו.**
 
-## מבנה
+## החלקים
+
+| חלק | מה זה | איפה |
+|---|---|---|
+| **הסרט** | סרט קצר בעברית שנעצר ארבע פעמים. בכל עצירה הצופים מחליטים מה הדמות הראשית עושה. | [`watch.html`](https://altmandania-ui.github.io/funnel-of-disappearance-data/watch.html) לצפייה לבד; בכיתה, על המקרן, כשכל החדר מצביע מהטלפון |
+| **ההקרנה החיה** | הכיתה צופה יחד. הטלפונים מצטרפים בקוד QR, מצביעים בכל עצירה, והסרט ממשיך לפי מה שהחדר בחר. בסוף, ההצבעות של החדר מוצגות ליד הנתונים האמיתיים. | רצה ממחשב נייד |
+| **HelpHub** | בעצירה השנייה הטלפונים הופכים לאפליקציית משלוחים של עזרה לבית. היא נראית אמיתית לגמרי. היא לא מה שהיא נראית. | [`app/`](https://altmandania-ui.github.io/funnel-of-disappearance-data/app/) |
+| **העדויות והנתונים** | האנשים האמיתיים שמאחורי המשפטים בסרט, במילים שלהם, והמספרים עם המקורות, כולל פרק על ישראל. | [`testimonies.html`](https://altmandania-ui.github.io/funnel-of-disappearance-data/testimonies.html) |
+| **היצירה** | מיצב ברוח Ryoji Ikeda: המספרים הופכים לתמונה ולצליל. | [`art.html`](https://altmandania-ui.github.io/funnel-of-disappearance-data/art.html) |
+| **הקהל** | המסך האחרון אחרי הסרט: תשעה ציורים של בני אדם, כל אחד מראה נתונים אחרים ומגיב לעכבר בדרך משלו. | [`sea.html`](https://altmandania-ui.github.io/funnel-of-disappearance-data/sea.html) |
+| **המדריך** | עמוד הבית: מפה מצוירת ביד של החלקים, לפי הסדר המומלץ. | [עמוד הבית](https://altmandania-ui.github.io/funnel-of-disappearance-data/) |
+
+## היצירה
 
 | חלק | תוכן |
 |---|---|
@@ -104,9 +242,9 @@ concept, art direction and content decisions by Dania Altman.
 | 06 קולות | שורדות ושורדים שדיברו בפומבי בשמם; דבריהם מוקראים לפי בקשה |
 | סיום | הביקור של הצופה במספרים, ואחריו הבטחה לחתימה וארבע פעולות מאומתות |
 
-## סטוריבורד
+### סטוריבורד
 
-פריים אחד מכל שלב בביקור, לפי הסדר.
+פריים אחד מכל שלב בביקור ביצירה, לפי הסדר.
 
 <table>
 <tr><td width="33%"><img src="docs/storyboard/00-entrance.jpg" alt="כניסה"><br><sub>כניסה</sub></td><td width="33%"><img src="docs/storyboard/01-opening-estimate.jpg" alt="פתיחה 1 · 50 מיליון"><br><sub>פתיחה 1 · 50 מיליון</sub></td><td width="33%"><img src="docs/storyboard/02-opening-children.jpg" alt="פתיחה 2 · ילדים, פרחים של 0 ו־1"><br><sub>פתיחה 2 · ילדים, פרחים של 0 ו־1</sub></td></tr>
@@ -115,15 +253,108 @@ concept, art direction and content decisions by Dania Altman.
 <tr><td width="33%"><img src="docs/storyboard/09-scene-voices.jpg" alt="06 · קולות (אחד נבחר)"><br><sub>06 · קולות (אחד נבחר)</sub></td><td width="33%"><img src="docs/storyboard/10-closing.jpg" alt="סיום"><br><sub>סיום</sub></td><td width="33%"><img src="docs/storyboard/11-act.jpg" alt="הבטחה ופעולות"><br><sub>הבטחה ופעולות</sub></td></tr>
 </table>
 
-## תהליך העבודה
+## איך זה נעשה
 
-היצירה פותחה בסבבים במשך שבוע; כל גרסה נבדקה ותוקנה:
+כל העבודה נעשתה בערך בשבועיים, בסבבים: לבנות גרסה, להסתכל עליה, להגיד מה לא עובד, לשנות. רוב
+הגרסאות נזרקו. זו הדרך, לפי הסדר: מה נשאר, מה לא, ולמה.
 
-- **צורה:** גרסה ראשונה מבוססת גרפים הוחלפה בסצנות גנרטיביות, ואז נבנתה מחדש כאתר מלא עם מערכת עיצוב ותמיכה בעברית ובאנגלית.
-- **קצב:** כל סצנה מחכה לצופה במקום ספירה לאחור; בעקבות משוב שהיצירה ארוכה מדי, היא קוצרה מאחד־עשר מסכי פתיחה ועשר סצנות לשלושה ושש.
-- **צליל:** מעבר מצליל מסונתז להקלטות אמיתיות (רעש רדיו, חצר בית ספר), והסרת רכיבים שנשמעו קלישאתיים או מעצבנים.
-- **תוכן:** נוספו עדויות היסטוריות (1789–1853), נתוני מדינות מוצא, סצנת סיכום וקריאה לפעולה בסוף.
-- **זהות:** השם שונה ל־*404: אדם לא נמצא*; צבע ההדגשה שונה מאדום לכתום של פנסי רחוב.
+### 1. קודם הנתונים (24 בנובמבר)
+
+עוד לפני שצויר משהו, נבנה שרת קטן שאוסף את המספרים ומעדכן אותם: קורבנות שזוהו בכל מדינה, מהאו״ם
+(מדד SDG 16.2.2); תיקים פדרליים בארצות הברית, ממשרד המשפטים האמריקאי; וחדשות על סחר בבני אדם,
+מ־GDELT, שמתעדכנות כל כמה דקות. מההתחלה הרעיון היה משפך: כמה בני אדם יש, כמה מהם נמצאים, כמה
+תיקים מגיעים לבית משפט. כל מספר שהשרת מוסר מגיע עם המקור שלו, השנה שלו, ומה הוא לא יכול להראות.
+
+### 2. היצירה (30 בנובמבר – 1 בדצמבר)
+
+- **גרפים לא הספיקו.** הגרסה הראשונה הייתה עמוד גלילה עם מספרים גדולים וגרפי עמודות, והיא נפסלה:
+  זה לא נראה כמו אמנות מנתונים. ההשראה הפכה להיות Ryoji Ikeda: שחור ולבן, רעש של פיקסלים, ברקודים,
+  קווי סריקה. המספרים עצמם עברו מאחורי כפתור, והתמונה והצליל נושאים את התחושה. עמוד של קובץ אחד
+  נבנה מחדש כאתר אמיתי, עם מערכת עיצוב, בעברית ובאנגלית.
+- **צליל.** היצירה אמורה להיות קשה לצפייה, להרגיש אותה בגוף: בס עמוק, רעש, חבטות. הצלילים הראשונים
+  היו צורמים ופשוט מעצבנים, ולכן הוחלפו בעומק ובדיסוננס. דופק לב הוסר כי היה קלישאה. הצליל המסונתז
+  פינה מקום להקלטות: רעש של רדיו מתחת לסצנות, וילדים משחקים בחצר בית ספר מתחת למסכים על ילדים.
+- **צבע ושם.** אדום של דם נפסל, כי הוא צפוי מדי; צבע ההדגשה הפך לכתום של פנסי רחוב. שם העבודה
+  הוחלף ל־*404: אדם לא נמצא*, הומור שחור שמכוון אל התעשייה, אף פעם לא אל הקורבנות.
+- **אורך.** היה משוב שזה ארוך מדי. הפתיחה ירדה מאחד־עשר מסכים לשלושה, והסצנות מעשר לשש. ספירה
+  לאחור בין הסצנות גרמה לאנשים להרגיש לחץ, ולכן עכשיו כל סצנה מחכה לצופה.
+- **יושר.** מספרים שלא היה להם מקור נמחקו, גם כשהיו טובים (גיל ממוצע, ״רובם ממדינות עניות״).
+  משפטים שהם שלנו ולא של מקור מסומנים על המסך כשלנו.
+
+### 3. הסרט וההקרנה החיה (3 בדצמבר)
+
+הסרט הפך למרכז. הוא מוקרן כקובץ אחד ונעצר ארבע פעמים. בכל עצירה כל החדר מצביע מהטלפון, והסרט
+ממשיך לפי מה שהחדר בחר:
+
+| עצירה | השאלה | הבחירות |
+|---|---|---|
+| 1 · רדיו | ברדיו מדברים על סחר בבני אדם. מה היא עושה? | להעביר תחנה · להמשיך להקשיב |
+| 2 · HelpHub | גללו. בחרו. הזמינו, או סגרו. | להזמין · לסגור את האפליקציה |
+| 3 · סופר | ״היא התלוננה שאין לה דרכון.״ מה היא עונה? | לבטל · רגע, זה לא בסדר |
+| 4 · דרכון | העובדת החדשה בדלת. תיק אחד. מה היא עושה? | לקחת את הדרכון · לתת לה להיכנס |
+
+לא משנה מה החדר בוחר, כל הדרכים נגמרות באותו מקום. בעצירה השנייה הטלפונים הופכים ל־**HelpHub**,
+אפליקציית משלוחים של עזרה לבית שנראית אמיתית לגמרי, עד שהיא נעצרת. אחרי הסרט מתנגן שיר וכרטיסי
+הסיום עוברים: ההצבעות של החדר ליד הנתונים האמיתיים, משפטים מהסרט ליד המספר האמיתי שהם מצטטים,
+ישראל, וקוד QR לעדויות. אחד הכרטיסים אומר את זה בפשטות: כל משפט בסרט היה בדיה. כל אחד מהם נאמר גם
+במציאות.
+
+ההקרנה עברה חזרה גנרלית בלי כיתה: סקריפט מצרף ארבעים טלפונים מדומים שמצביעים, כולל תיקו, אף אחד
+שלא מצביע וטלפונים שמשנים את דעתם, ובודק כל ספירה.
+
+### 4. העדויות והנתונים (3 – 4 בדצמבר)
+
+בעמוד שהסרט נגמר בו נמצאים האנשים האמיתיים: שורדות ושורדים שסיפרו את סיפורם בפומבי ובשמם, כל אחד
+ליד המשפט מהסרט שהסיפור שלו עומד מאחוריו. אף אחד לא מופיע בלי מקור פומבי ובלי אישור ידני.
+
+הפרק על ישראל עבר הרבה סבבים. טקסט היה ״רק טקסט, אין בזה כיף״. משחק ניחושים, נקודות ודמויות מקלות
+נפסלו כחלשים: דניה ציירת, ורצתה ציור עם חוש אמיתי לאינפוגרפיקה. ניסינו תמונות שנוצרו במחשב והן
+ירדו: הציור צריך להיות מצויר, לא מחולל. אינטראקציה דרך שאלות וסליידרים נפסלה: הצופה צריך לגעת
+בציור עצמו. ציורים שרק נחשפים בלחיצה היו ״ציור ליד טקסט, לא נתונים״. מה שנשאר הוא קהל של אלף
+דמויות מצוירות שהיד דוחפת מהדף, ומעטים שלא יכולים ללכת הם המספר.
+
+### 5. האתר הציבורי (4 בדצמבר)
+
+כדי שאפשר יהיה לראות את העבודה גם מחוץ לכיתה: עמוד בית שמצויר כמפה של החלקים לפי הסדר המומלץ,
+גרסה של הסרט לצופה אחד שמחליט לבד בכל ארבע העצירות, היצירה שנפתחת כתמונה וצליל וההסבר במרחק
+כפתור אחד, והכול מותאם לטלפון.
+
+### 6. המסך האחרון (3 – 5 בדצמבר)
+
+המסך שנפתח אחרי הסרט עבר יותר סבבים מכל חלק אחר. כל גרסה נבנתה, הוצגה ונשפטה.
+
+<table>
+<tr><td width="33%"><img src="docs/process/10-sea.jpg" alt="הים"><br><sub><b>הים.</b> להקת דגים חרוטה על נייר. חלק מהדגים לא מצליחים לברוח מהעכבר.</sub></td><td width="33%"><img src="docs/process/11-city.jpg" alt="העיר"><br><sub><b>העיר.</b> רחוב בלילה; כל בניין הוא מדינה, 1,000 חלונות בכל אחד. נפסלה: מכוערת, לא קריאה, משעממת, והרעיון לא נכון.</sub></td><td width="33%"><img src="docs/process/12-city-window.jpg" alt="בתוך חלון"><br><sub>בתוך חלון קר: המילים של שורדת.</sub></td></tr>
+<tr><td width="33%"><img src="docs/process/13-sheets.jpg" alt="ארבעה דפים"><br><sub><b>ארבעה דפים.</b> הרעיון של דניה: העולם, אחר כך ישראל, אחר כך מי שבעבדות, אחר כך מי שנמצאו, עד שלא נשאר אף אחד. קשה מדי להבין.</sub></td><td width="33%"><img src="docs/process/14-stadium-light.jpg" alt="אצטדיון טדי"><br><sub><b>קנה מידה.</b> 32,831 בני האדם בישראל כאצטדיון טדי מלא. העימוד נראה כמו תבנית.</sub></td><td width="33%"><img src="docs/process/15-room-263.jpg" alt="חדר של 263"><br><sub>בחדר של 263 תושבי ישראל, אחד חי בעבדות מודרנית.</sub></td></tr>
+<tr><td width="33%"><img src="docs/process/16-animals-birds.jpg" alt="חיות"><br><sub><b>חיות.</b> הדגים חזרו על רקע כהה, עם ציפורים ונמלים. אבל מה הקשר בין חיות לסחר בבני אדם?</sub></td><td width="33%"><img src="docs/process/17-people-same.jpg" alt="אנשים, אותה תנועה"><br><sub><b>אנשים, אותה תנועה.</b> אותם שלושה ציורים עם בני אדם. ״אותו דבר, רק עם אנשים.״</sub></td><td width="33%"><img src="docs/process/22-debt.jpg" alt="חוב"><br><sub><b>כל תצוגה יצירה משלה.</b> חוב: בני אדם קשורים בחוטים שמושכים אותם חזרה.</sub></td></tr>
+</table>
+
+נקודת המפנה הייתה השורה האחרונה: כל כפתור צריך להיות **יצירה אחרת**, עם ציור משלו ודרך משלו להגיב
+ליד, שמתאימים למה שהוא מראה. אחרי זה באו המספרים שנכתבים על הציור עצמו, כל אחד עם קו אל מה שהוא
+סופר; ניסוחים בעברית שנשמעים כמו עברית ולא כמו תרגום; גרסה מלאה בעברית וגרסה מלאה באנגלית, אף
+פעם לא מעורבבות; ועוד נתונים ועוד כיף: כל תצוגה מגיבה ללחיצה, ואפשר להפעיל צלילים שקטים.
+
+תשע התצוגות שעל המסך האחרון עכשיו:
+
+<table>
+<tr><td width="33%"><img src="docs/process/20-world.jpg" alt="העולם"><br><sub><b>העולם.</b> קהל שזורם ומתפזר; הצבועים לא מצליחים לברוח: לקחו להם את המסמכים.</sub></td><td width="33%"><img src="docs/process/21-israel.jpg" alt="ישראל"><br><sub><b>ישראל.</b> אצטדיון מלא בחושך, סימן אחד לכל אדם. העכבר הוא פנס. 66 שזוהו מוארים.</sub></td><td width="33%"><img src="docs/process/22-debt.jpg" alt="חוב"><br><sub><b>חוב.</b> מאה בני אדם; 39 קשורים בחוטים.</sub></td></tr>
+<tr><td width="33%"><img src="docs/process/23-money.jpg" alt="כסף"><br><sub><b>כסף.</b> מטבעות שנופלים בקצב שעבודת כפייה מרוויחה: 7,478 דולר בכל שנייה.</sub></td><td width="33%"><img src="docs/process/24-routes.jpg" alt="מסלולים"><br><sub><b>מסלולים.</b> בני אדם הולכים מהמקום שבאו ממנו אל המקום שבו נוצלו.</sub></td><td width="33%"><img src="docs/process/25-children.jpg" alt="ילדים"><br><sub><b>ילדים.</b> שורה של אנשים מתחת לשקים; אחד מכל שמונה הוא ילד, עם אותו שק.</sub></td></tr>
+<tr><td width="33%"><img src="docs/process/26-goods.jpg" alt="סחורות"><br><sub><b>סחורות.</b> דברים שיש בכל בית, בגודל של מה שהכלכלות הגדולות משלמות עליהם.</sub></td><td width="33%"><img src="docs/process/27-control.jpg" alt="שליטה"><br><sub><b>שליטה.</b> שבעה סורגים, כל אחד בעובי של חלק הקורבנות שהוחזקו כך.</sub></td><td width="33%"><img src="docs/process/28-countries.jpg" alt="מדינות"><br><sub><b>מדינות.</b> שדה, גבעול אחד לכל מדינה.</sub></td></tr>
+</table>
+
+*ילדים* צויר מחדש עם דמות חדשה, מצוירת עד הסוף. *שליטה* ו*מדינות* עוד יצוירו מחדש באותה דרך.
+
+### מה התהליך לימד
+
+- **הציור צריך להסביר את עצמו.** בכל פעם שהמשמעות ישבה בכיתוביות קטנות, התוצאה הייתה ״סתם ציור״.
+  המספרים שייכים לציור, מחוברים למה שהם סופרים.
+- **גדלים שמכירים עדיפים על יחסים.** ״3.8 מכל 1,000״ נשכח; אצטדיון כדורגל מלא לא נשכח.
+- **נתונים אחרים צריכים ציור אחר.** אותה תנועה עם תחפושת חדשה לא נחשבת.
+- **היד צריכה לשנות משהו.** לחשוף תמונה זה לא אינטראקציה; הנתונים עצמם צריכים לענות ליד, מיד, בלי
+  לחכות.
+- **כל מספר שומר על המקור שלו.** הוא יכול להיות קטן, אבל הוא תמיד שם, ושום דבר לא ממולא כשאין נתון:
+  מספר חסר כתוב ״אין נתון״.
+- **שפה אחת בכל פעם.** עמוד הוא או בעברית או באנגלית, עם כפתור להחלפה.
 
 ההיסטוריה המלאה: [commits](https://github.com/altmandania-ui/funnel-of-disappearance-data/commits/master).
 
@@ -131,19 +362,21 @@ concept, art direction and content decisions by Dania Altman.
 
 - אין מספר בלי מקור; חישובים ומשפטים שלנו מסומנים ככאלה.
 - שורדים מופיעים רק אם דיברו בפומבי בשמם ואושרו ידנית.
-- כל סצנה מציינת מה הנתונים שלה אינם יכולים להראות (למשל: זיהויים משקפים אכיפה, לא את היקף התופעה).
-- שום מידע אישי אינו נשמר או נשלח.
+- כל תצוגה אומרת מה הנתונים שלה לא יכולים להראות (למשל: זיהויים משקפים אכיפה, לא כמה אנשים יש).
+- שום מידע אישי לא נשמר ולא נשלח. ההקרנה סופרת קולות בזיכרון בלבד ולא שומרת שמות.
 
 ## מקורות
 
 ILO, Walk Free ו־IOM, *Global Estimates of Modern Slavery* ‏(2022) · ILO, *Profits and Poverty* ‏(2024) ·
-UNODC דרך מדד SDG 16.2.2 של האו״ם · CTDC Global Synthetic Dataset v2026 · עדויות שורדים שפורסמו
+Global Slavery Index 2023 Dataset, Minderoo Foundation, available from: www.globalslaveryindex.org ·
+UNODC דרך מדד SDG 16.2.2 של האו״ם · CTDC Global Synthetic Dataset v2026 · משרד החוץ האמריקאי,
+*Trafficking in Persons Report* · הודעות משרד המשפטים האמריקאי · GDELT · עדויות שורדים שפורסמו
 ([`data/survivors.json`](data/survivors.json)) · צליל: Pixabay ([קרדיטים](web/public/sounds/CREDITS.md)).
 
 ## כלים
 
 TypeScript, ‏Vite, ‏Canvas, ‏Web Audio API, ‏Hono. הקוד נכתב בעזרת Claude ‏(Anthropic) ב־Claude Code;
-הרעיון, הכיוון האמנותי וההחלטות על התוכן — של דניה אלטמן.
+הרעיון, הכיוון האמנותי וכל ההחלטות על התוכן — של דניה אלטמן.
 
 </div>
 
@@ -397,6 +630,17 @@ keep. Still to come: the projector's summary screen.
 HelpHub's photos (`web/public/helphub/img/`) and the Ploni Round font (`web/public/fonts/`,
 `PloniRoundAAA-{Regular,Medium,DemiBold,Bold,UltraBold}.woff2`) are licensed and not committed. The
 screening itself needs the server, so the GitHub Pages copy has only the app above.
+
+### The last screen — `web/src/sea/` → `/story/sea.html`
+
+After the code card, a click (or `C`) on the projector opens the last screen over it; `Shift+Escape`
+returns to the code. It is also its own page, `sea.html`, on the public site (as "4 · the crowd").
+Nine views share one plate; each is a file: `school.ts` (the world), `stadium.ts` + `plan.ts`
+(Israel), `strings.ts` (debt), `money.ts`, `routes.ts`, `children.ts` (with the drawn figure in
+`figure.ts`), `goods.ts`, `cage.ts` (control) and `field.ts` (countries). `main.ts` reads every
+figure from the data files and the API, writes them on the drawing, and prints in the console which
+field drives what. `?lang=en` gives the English version, `?animal=<view>` opens a view directly,
+`?debug` shows the frame time. Sounds (`sound.ts`) are made in the browser and can be turned off.
 
 ## API
 
