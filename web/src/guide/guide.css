@@ -29,28 +29,32 @@ html[dir="rtl"] .g-ink { transform: scaleX(-1); }
 .g-reveal { fill: none; stroke: #fff; stroke-width: 70; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: g-walk 2.4s 0.3s cubic-bezier(0.45, 0.05, 0.3, 1) forwards; }
 @keyframes g-walk { to { stroke-dashoffset: 0; } }
 
-.g-say { position: absolute; inset-inline-start: 1rem; top: 10.6rem; width: 23.5rem; }
+.g-say { position: absolute; inset-inline-start: 1rem; top: 6.6rem; width: 23.5rem; }
 .g-title { margin: 0; font-weight: 800; font-size: 4.9rem; line-height: 0.95; letter-spacing: -0.035em; }
-.g-lead { margin: 1.3rem 0 0; font-size: 1.32rem; font-weight: 400; line-height: 1.4; }
+.g-lead { margin: 1.1rem 0 0; font-size: 1.16rem; font-weight: 400; line-height: 1.42; }
+.g-count { display: flex; gap: 1.2rem; margin: 1.1rem 0 0; font-size: 0.92rem; font-weight: 400; line-height: 1.2; }
+.g-count span { display: grid; max-width: 7rem; }
+.g-count b { font-size: 2.3rem; font-weight: 800; line-height: 1; letter-spacing: -0.03em; }
+.g-line--thin { stroke-width: 1.3; }
 .g-hint { display: inline-block; margin: 1.2rem 0 0; font-size: 1rem; font-weight: 300; font-style: italic; color: var(--k-soft); rotate: -3deg; }
 html[dir="rtl"] .g-hint { rotate: 3deg; }
 .g-404 { position: absolute; inset-inline-start: var(--x); top: var(--y); font-size: 0.85rem; font-weight: 300; color: var(--k-soft); rotate: -6deg; }
 
-.g-stop { position: absolute; inset-inline-start: calc(var(--x) - 7.5rem); top: calc(var(--y) - 3.1rem); width: 15rem; display: grid; justify-items: center; gap: 0.1rem; text-align: center; color: inherit; text-decoration: none; }
+.g-stop { position: absolute; inset-inline-start: calc(var(--x) - 6.6rem); top: calc(var(--y) - 3.1rem); width: 13.2rem; display: grid; justify-items: center; gap: 0.1rem; text-align: center; color: inherit; text-decoration: none; }
 .g-stop__draw { position: relative; width: 7.2rem; }
 .g-doodle { display: block; width: 100%; overflow: visible; filter: url(#boil1); }
 .g-stop__pen { position: absolute; inset: -0.4rem -0.9rem; pointer-events: none; }
 .g-stop__pen .k-pen { inset: 0; width: 100%; height: 100%; }
 .g-stop__n { margin-top: 0.5rem; font-size: 0.95rem; font-weight: 300; color: var(--k-soft); }
-.g-stop__name { font-size: 1.85rem; font-weight: 700; line-height: 1.1; letter-spacing: -0.015em; }
-.g-stop__what { margin-top: 0.25rem; font-size: 1rem; font-weight: 400; line-height: 1.38; }
+.g-stop__name { font-size: 1.7rem; font-weight: 700; line-height: 1.1; letter-spacing: -0.015em; }
+.g-stop__what { margin-top: 0.25rem; font-size: 0.94rem; font-weight: 400; line-height: 1.34; }
 .g-stop__facts { margin-top: 0.15rem; font-size: 0.86rem; font-weight: 300; color: var(--k-soft); }
 .g-stop:focus-visible { outline: 2px solid var(--k-ink); outline-offset: 0.5rem; }
 /* the lines of the drawing under the pointer start to move, as if being redrawn */
 .g-stop:hover .g-doodle, .g-stop:focus-visible .g-doodle { animation: g-boil 0.42s steps(1) infinite; }
 @keyframes g-boil { 0% { filter: url(#boil2); } 33% { filter: url(#boil3); } 66% { filter: url(#boil1); } }
 .g-stop:hover .g-stop__name, .g-stop:focus-visible .g-stop__name { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.3rem; }
-.g-note { margin: 0; height: 2.5rem; display: grid; place-items: center; font-size: 0.86rem; font-weight: 300; color: var(--k-soft); text-align: center; }
+.g-note { margin: 0; height: 2.5rem; display: grid; place-items: center; font-size: 0.82rem; font-weight: 300; color: var(--k-soft); text-align: center; }
 
 /* ---- an upright screen: the same walk from top to bottom, drawn 390 x 760, still one screen */
 @media (max-aspect-ratio: 1/1) {
@@ -62,14 +66,16 @@ html[dir="rtl"] .g-hint { rotate: 3deg; }
   .g-ink, .g-404 { display: none; }
   .g-say { position: static; width: auto; }
   .g-title { font-size: 2.9rem; }
-  .g-lead { margin-top: 0.6rem; font-size: 1.02rem; }
+  .g-lead { margin-top: 0.5rem; font-size: 0.86rem; line-height: 1.35; }
+  .g-count { margin-top: 0.4rem; font-size: 0.72rem; gap: 0.9rem; } .g-count b { font-size: 1.3rem; }
+  .g-stop__facts { display: none; }
   .g-hint { margin-top: 0.4rem; font-size: 0.9rem; }
-  .g-stop { position: relative; inset: auto; width: auto; flex: 1; grid-template-columns: 5.4rem 1fr; align-content: center; justify-items: start; column-gap: 1rem; text-align: start; padding-top: 1.1rem; }
-  .g-stop::before { content: ""; position: absolute; inset-inline-start: 2.65rem; top: 0; height: 1rem; border-inline-start: 2px dotted var(--k-ink); }
-  .g-stop__draw { grid-row: 1 / span 4; width: 5.4rem; align-self: center; }
+  .g-stop { position: relative; inset: auto; width: auto; flex: 1; grid-template-columns: 4.6rem 1fr; align-content: center; justify-items: start; column-gap: 1rem; text-align: start; padding-top: 0.7rem; }
+  .g-stop::before { content: ""; position: absolute; inset-inline-start: 2.25rem; top: 0; height: 0.6rem; border-inline-start: 2px dotted var(--k-ink); }
+  .g-stop__draw { grid-row: 1 / span 3; width: 4.6rem; align-self: center; }
   .g-stop__n { margin-top: 0; font-size: 0.85rem; }
-  .g-stop__name { font-size: 1.45rem; }
-  .g-stop__what { font-size: 0.92rem; margin-top: 0.1rem; }
+  .g-stop__name { font-size: 1.3rem; }
+  .g-stop__what { font-size: 0.84rem; margin-top: 0; line-height: 1.3; }
   .g-stop__facts { font-size: 0.8rem; }
   .g-note { height: auto; padding: 0.5rem 0 0.7rem; font-size: 0.74rem; text-align: start; place-items: start; flex: none; }
 }

@@ -9,8 +9,8 @@ import { lang, rememberLang, setLang, type Lang } from "../ui/lang";
 import { PARTS, partUrl } from "../ui/parts";
 
 /**
- * The front page of the public site, as a hand-drawn map on the project's paper. The three parts
- * are three ink drawings in an open field; one dashed line walks between them in the recommended
+ * The front page of the public site, as a hand-drawn map on the project's paper. The four parts
+ * are four ink drawings in an open field; one dashed line walks between them in the recommended
  * order, and each can be entered directly. Around them stand a few brushed people, the same figures
  * the testimonies page counts with, and one of them is only an outline: the one who is not found.
  * Everything is drawn here in code; nothing on this page is a figure or a claim.
@@ -69,25 +69,33 @@ const DOODLE: Record<string, () => string> = {
     }
     return out;
   },
+  // a few people, two of them hanging from strings: the crowd you move with the mouse
+  animals: () => {
+    let out = "";
+    [[6, 30, 0.62], [30, 24, 0.7], [56, 30, 0.62], [80, 26, 0.66], [100, 32, 0.58]].forEach(([x, y, k], i) => { out += `<path class="g-dot" d="${person(60 + i * 7, x!, y!, k!)}"/>`; });
+    out += line(hand([[43, 0], [43, 27]], 61, 0.4), "g-line--thin") + line(hand([[93, 0], [93, 29]], 62, 0.4), "g-line--thin");
+    return out;
+  },
 };
 
 const TEXT: Record<string, { what: [string, string]; facts: [string, string] }> = {
   film: { what: ["סרט קצר שנעצר ארבע פעמים. בכל פעם אתם מחליטים מה היא עושה.", "A short film that stops four times. Each time, you decide what she does."], facts: ["כ־8 דקות, בעברית, עם קול", "About 8 minutes, in Hebrew, with sound"] },
   testimonies: { what: ["האנשים האמיתיים שמאחורי המשפטים בסרט, במילים שלהם. והמספרים, עם המקורות.", "The real people behind the lines in the film, in their own words. And the numbers, with their sources."], facts: ["קריאה, בקצב שלכם", "Reading, at your own pace"] },
   art: { what: ["מיצב נתונים חי: המספרים הופכים לתמונה ולצליל.", "A live data installation: the numbers become image and sound."], facts: ["קול חזק והבהובים", "Loud sound and flicker"] },
+  animals: { what: ["תשעה ציורים חיים שמזיזים עם העכבר. כל אחד מראה נתונים אחרים.", "Nine living drawings you move with the mouse. Each shows other data."], facts: ["משחק, בלי מילים מיותרות", "To play with, few words"] },
 };
 
 // ---- the map, in a field 1200 wide and 600 tall (drawn for left-to-right; mirrored for Hebrew).
 // The whole page is one screen: guide.css scales this field to whatever the window is.
-const STOPS: Record<string, Pt> = { film: [560, 150], testimonies: [820, 300], art: [1060, 150] };
+const STOPS: Record<string, Pt> = { film: [520, 120], testimonies: [700, 340], art: [880, 120], animals: [1060, 340] };
 const walk = (a: Pt, c: Pt, b: Pt, seed: number) => {
   const pts = bend(a, c, b);
   const [px, py] = pts[pts.length - 3]!, [ex, ey] = b;
   const ang = Math.atan2(ey - py, ex - px), tip = (da: number): Pt => [ex - Math.cos(ang + da) * 16, ey - Math.sin(ang + da) * 16];
   return line(hand(pts, seed, 1.6), "g-line--walk") + line(hand([tip(0.5), b, tip(-0.5)], seed + 50, 0.6), "g-line--tip");
 };
-const PEOPLE: [number, number, number][] = [[110, 40, 0.6], [300, 70, 0.48], [70, 500, 0.55], [240, 520, 0.62], [400, 505, 0.46], [520, 440, 0.5], [640, 500, 0.6], [1010, 470, 0.52], [1150, 420, 0.6], [1120, 520, 0.45], [920, 28, 0.42]];
-const MISSING: [number, number, number] = [770, 34, 0.74];
+const PEOPLE: [number, number, number][] = [[110, 40, 0.6], [300, 70, 0.48], [470, 500, 0.5], [560, 470, 0.42], [1160, 40, 0.6], [1170, 180, 0.45], [910, 480, 0.5], [1000, 28, 0.42]];
+const MISSING: [number, number, number] = [690, 30, 0.74];
 /** the one who is not found: the same size as the others, and only an outline */
 const gone = (x: number, y: number, k: number) => {
   const at = (pts: Pt[]): Pt[] => pts.map(([px, py]) => [x + px * k, y + py * k]);
@@ -96,11 +104,11 @@ const gone = (x: number, y: number, k: number) => {
 };
 const field = `<svg class="g-ink" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
   <defs>${[1, 2, 3].map((i) => `<filter id="boil${i}" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="${i * 7}"/><feDisplacementMap in="SourceGraphic" scale="${i === 1 ? 2.2 : 3.4}"/></filter>`).join("")}
-    <mask id="reveal"><path class="g-reveal" pathLength="1" d="M392 196 Q410 96 492 140 L626 146 Q770 150 812 236 L872 258 Q900 150 992 148" /></mask></defs>
+    <mask id="reveal"><path class="g-reveal" pathLength="1" d="M392 190 Q410 80 466 110 L566 140 Q640 200 664 300 L746 320 Q800 180 846 140 L924 140 Q1000 200 1024 300" /></mask></defs>
   <g class="g-people" filter="url(#boil1)">${PEOPLE.map(([x, y, k], i) => `<path d="${person(31 + i * 5, x, y, k)}"/>`).join("")}
     ${gone(...MISSING)}</g>
   <g mask="url(#reveal)" filter="url(#boil1)">
-    ${walk([392, 196], [410, 96], [492, 140], 1)}${walk([626, 146], [770, 150], [812, 236], 2)}${walk([872, 258], [900, 150], [992, 148], 3)}</g>
+    ${walk([392, 190], [410, 80], [466, 110], 1)}${walk([566, 140], [640, 200], [664, 300], 2)}${walk([746, 320], [800, 180], [846, 140], 3)}${walk([924, 140], [1000, 200], [1024, 300], 4)}</g>
 </svg>`;
 
 const stop = (p: (typeof PARTS)[number], i: number) => `<a class="g-stop g-stop--${p.id}" href="${partUrl(p.id, lang)}" style="--x:${(STOPS[p.id]![0] / 16).toFixed(3)}rem;--y:${(STOPS[p.id]![1] / 16).toFixed(3)}rem">
@@ -120,13 +128,14 @@ byId("app").innerHTML = `
     ${field}
     <div class="g-say">
       <h1 class="g-title">${t("אדם לא נמצא", "Human Not Found")}</h1>
-      <p class="g-lead">${t("עבודה על סחר בבני אדם, בשלושה חלקים. הקו מסמן את הסדר המומלץ, אבל אפשר להתחיל מכל מקום.", "A work about human trafficking, in three parts. The line marks the recommended order, but you can start anywhere.")}</p>
+      <p class="g-lead">${t("עבודה על סחר בבני אדם ועבדות מודרנית: סרט שאתם מכוונים, אפליקציה שהיא לא מה שהיא נראית, העדויות של האנשים האמיתיים, מיצב נתונים, ותשעה ציורים שזזים עם היד. כל מספר עם המקור שלו.", "A work about human trafficking and modern slavery: a film you steer, an app that is not what it seems, the testimonies of the real people, a data installation, and nine drawings that move with your hand. Every number with its source.")}</p>
+      <p class="g-count">${[["4", "עצירות בסרט", "stops in the film"], ["6", "סצנות במיצב", "scenes in the installation"], ["9", "ציורים חיים", "living drawings"]].map(([n, he, en]) => `<span><b>${n}</b> ${t(he!, en!)}</span>`).join("")}</p>
       <p class="g-hint">${t("מומלץ להתחיל בסרט", "Best to start with the film")}</p>
     </div>
     <span class="g-404" style="--x:${((MISSING[0] + 48) / 16).toFixed(2)}rem;--y:${((MISSING[1] + 14) / 16).toFixed(2)}rem">404</span>
     ${PARTS.map(stop).join("")}
   </div>
-  <p class="g-note">${t("העבודה עוסקת בסחר בבני אדם ובעבדות מודרנית. אין בה תמונות קשות.", "The work deals with human trafficking and modern slavery. It contains no graphic images.")}</p>`;
+  <p class="g-note">${t("אפשר לצפות לבד, או בכיתה: בהקרנה החיה כל החדר מצביע מהטלפון. העבודה עוסקת בסחר בבני אדם ובעבדות מודרנית; אין בה תמונות קשות.", "Watch alone, or as a class: at the live screening the whole room votes from their phones. The work deals with human trafficking and modern slavery; it contains no graphic images.")}</p>`;
 
 for (const el of document.querySelectorAll<HTMLButtonElement>("[data-lang]")) el.addEventListener("click", () => setLang(el.dataset.lang as Lang));
 // the pen circles the drawing under the pointer, or the one the keyboard is on
