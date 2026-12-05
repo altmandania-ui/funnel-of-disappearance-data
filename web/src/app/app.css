@@ -50,7 +50,7 @@ html[dir="ltr"] .a-arrow--back::before { content: "←"; }
 .k-page:has(.a-bar) { justify-content: space-between; }
 
 /* ---- the archive (archive.ts): real cases and routes, to dig through */
-.r-tabs { display: grid; grid-template-columns: 1fr 1fr; }
+.r-tabs { display: grid; grid-template-columns: 1.3fr 1fr 1fr; }
 .r-tab { padding: 12px 10px; background: none; border: 0; font-family: var(--k-typed); font-size: 16px; color: var(--k-ink); cursor: pointer; }
 .r-tab + .r-tab { border-inline-start: var(--k-rule); }
 .r-tab[aria-pressed="true"] { background: var(--k-ink); color: var(--k-paper); }
@@ -86,3 +86,32 @@ html[dir="rtl"] .r-route__bar i { margin-inline-start: 0; }
 .r-route__n { display: inline-block; width: 64px; text-align: end; font-family: var(--k-typed); font-size: 13px; }
 .r-none { padding: 18px 0; }
 .r-src { margin: 12px 0 0 !important; }
+
+.r-country { display: grid; grid-template-columns: 1fr; width: 100%; padding: 0; background: none; border: 0; text-align: start; color: var(--k-ink); cursor: pointer; }
+.r-country__name { font-size: 15px; margin-bottom: 4px; }
+.r-list li:has(.r-country) { padding: 10px 14px 12px; border-bottom: 1px solid var(--k-pencil); }
+.r-backlink, .r-inline { padding: 0; background: none; border: 0; color: var(--k-ink); font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.r-backlink { margin: 12px 0 4px; font-size: 14px; text-decoration: none; }
+.r-cname { margin: 4px 0 0; font-family: var(--k-typed); font-weight: 400; font-size: 30px; line-height: 1.1; }
+.r-block { padding: 12px 0; border-top: var(--k-rule); margin-top: 12px; }
+.r-block .a-plain { margin-top: 4px; }
+.k-value.r-big { margin: 4px 0 0; font-size: 40px; line-height: 1; }
+html[dir="rtl"] .r-big { text-align: right; }
+.r-years--still { margin: 10px 0 4px; }
+.r-years--still .r-year { cursor: default; }
+.r-sup { background: repeating-linear-gradient(45deg, var(--k-pencil) 0 2px, transparent 2px 5px) !important; height: 30px !important; }
+.r-purp { font-size: 14px; }
+.r-ratio { margin-top: 10px !important; font-weight: 500; }
+
+/* ---- one person's road (road.ts) */
+.r-map { display: block; width: calc(100% + 28px); margin: 0 -14px; height: auto; background: rgba(38, 38, 36, 0.03); }
+.r-map__frame { fill: none; stroke: var(--k-ink); stroke-width: 0.6; }
+.r-map__grid line { stroke: var(--k-pencil); stroke-width: 0.35; }
+.r-map__grid .r-eq { stroke-dasharray: 2 2; stroke-width: 0.5; }
+.r-map__road { fill: none; stroke: var(--k-ink); stroke-width: 1.4; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: r-road 2.2s 0.3s ease-in-out forwards; }
+@keyframes r-road { to { stroke-dashoffset: 0; } }
+.r-map__from { fill: none; stroke: var(--k-ink); stroke-width: 1.4; }
+.r-map__to { fill: var(--k-ink); }
+.r-map text { font-family: var(--k-label); font-size: 8.5px; fill: var(--k-ink); }
+.r-km { margin: 6px 0 0 !important; }
+@media (prefers-reduced-motion: reduce) { .r-map__road { animation: none; stroke-dashoffset: 0; } }

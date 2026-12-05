@@ -77,6 +77,54 @@ export const TRACK = [
   { title: "נמסרה", text: "" },
 ];
 
+/**
+ * FICTION, written for the app so it reads like a real one: each worker's reviews (with "helpful"
+ * counts and the app's own cheerful replies) and the questions buyers ask. Every line is invented;
+ * none is a quote. Each review can be turned over (backs.ts) to a real court case.
+ */
+export interface Review { stars: number; text: string; by: string; helpful: number; reply: string | null }
+export const WORKER_REVIEWS: Record<string, Review[]> = {
+  maria: [
+    { stars: 5, text: "שקטה, לא מבקשת כלום. ממליצה.", by: "מיכל, מנהטן", helpful: 48, reply: null },
+    { stars: 5, text: "הילדים כבר קוראים לה ״מריה של הבית״. מושלמת.", by: "רונית, ברוקלין", helpful: 31, reply: "תודה רונית! שמחים שהיא חלק מהמשפחה 💛" },
+    { stars: 4, text: "מצוינת, רק מתקשרת הביתה יותר מדי. ביקשנו מהסוכן לטפל.", by: "אורית, קווינס", helpful: 22, reply: null },
+    { stars: 3, text: "ביקשה את הדרכון ״רק לרגע״. לא הבנתי למה.", by: "נועה, הובוקן", helpful: 9, reply: "אנחנו שומרים על המסמכים בשבילך. אין צורך לדאוג." },
+  ],
+  olena: [
+    { stars: 5, text: "לא מדברת אנגלית, אז אין ויכוחים.", by: "דפנה, ברוקלין", helpful: 57, reply: null },
+    { stars: 4, text: "מעולה, רק בכתה בהתחלה. עבר אחרי שבוע.", by: "שני, מנהטן", helpful: 40, reply: null },
+    { stars: 5, text: "הגיעה מהר מהצפוי. יש מלאי.", by: "טל, ניו ג׳רזי", helpful: 18, reply: "בגלל המצב, יש לנו הרבה זמינות כרגע!" },
+    { stars: 2, text: "שאלה מתי תקבל משכורת. לא נעים.", by: "עדי, סטטן איילנד", helpful: 6, reply: null },
+  ],
+  blessing: [
+    { stars: 5, text: "מחיר מעולה. החוב שלה מכסה את רוב העלות.", by: "יעל, ניוארק", helpful: 44, reply: null },
+    { stars: 4, text: "עובדת קשה, אבל עייפה בבוקר.", by: "מירב, ברונקס", helpful: 15, reply: null },
+    { stars: 1, text: "ביקשה יום חופש. החזרתי.", by: "אורית, קווינס", helpful: 61, reply: "מצטערים! החלפנו לך תוך 7 ימים, כמו שהבטחנו." },
+    { stars: 5, text: "הסוכן רוני זמין תמיד. שירות מעולה.", by: "שירן, מנהטן", helpful: 12, reply: "רוני מודה לך! ⭐" },
+  ],
+  thuy: [
+    { stars: 5, text: "צעירה ולומדת מהר.", by: "הדס, קווינס", helpful: 27, reply: null },
+    { stars: 5, text: "לא מכירה אף אחד בעיר, אז תמיד בבית.", by: "ליאת, ברוקלין", helpful: 33, reply: null },
+    { stars: 4, text: "חמודה. שאלה אם אפשר להתקשר לאמא.", by: "ענבל, מנהטן", helpful: 11, reply: "אפשר להגדיר זמני שיחה באפליקציה 🙂" },
+    { stars: 5, text: "חדשה בפלטפורמה ועדיין במחיר השקה.", by: "גלית, ג׳רזי סיטי", helpful: 8, reply: null },
+  ],
+  jose: [
+    { stars: 5, text: "עשה שיפוץ שלם בשבועיים. בלי הפסקות.", by: "אבי, ברוקלין", helpful: 39, reply: null },
+    { stars: 4, text: "שעות נוספות כלולות באמת. לא האמנתי.", by: "יוסי, לונג איילנד", helpful: 25, reply: null },
+    { stars: 3, text: "נפצע ביד וביקש רופא. זה עיכב את העבודה.", by: "רמי, קווינס", helpful: 7, reply: "אנחנו שולחים מחליף תוך 24 שעות." },
+    { stars: 5, text: "ישן במחסן, לא מפריע לאף אחד.", by: "דני, ניו ג׳רזי", helpful: 20, reply: null },
+  ],
+};
+export const WORKER_QA: Record<string, { q: string; a: string }[]> = {
+  maria: [{ q: "אפשר שתעבוד גם בשבת?", a: "כן. כל הימים כלולים במחיר." }, { q: "יש לה טלפון?", a: "לא כלול. אפשר להוסיף בתשלום." }],
+  olena: [{ q: "היא מבינה עברית?", a: "לא. זה חלק מהיתרון." }, { q: "אפשר לבחור את החדר שלה?", a: "מזרן אישי כלול. חדר לא." }],
+  blessing: [{ q: "מתי החוב שלה ייסגר?", a: "המערכת מעדכנת אוטומטית. בדרך כלל בעוד כמה שנים." }, { q: "היא יכולה לצאת מהבית?", a: "לא מומלץ. לטובתה." }],
+  thuy: [{ q: "היא יודעת לבשל?", a: "לומדת. אפשר להוסיף קורס בתשלום." }, { q: "אפשר להחליף אם לא מתאים?", a: "כן, תוך 7 ימים." }],
+  jose: [{ q: "יש לו ביטוח?", a: "ביטוח בריאות זמין כתוספת." }, { q: "כמה שעות ביום?", a: "כמה שצריך." }],
+};
+/** the share of each star rating on a profile (fiction, like the ratings themselves) */
+export const STAR_SHARES = [86, 9, 3, 1, 1];
+
 export const RATE_CHIPS = ["שקטה", "יעילה", "לא מתלוננת", "התלוננה", "בכתה", "ביקשה את הדרכון"];
 
 export const EXPRESS = 450;

@@ -17,7 +17,7 @@ import { defineConfig } from "vite";
  * paired with a line from the film, and never the internal review_notes.
  */
 const VOICE_ORDER = ["lydia-catina-amaya", "ima-matul", "angela-guanzon", "judith-dulaz", "fainess-lipenga", "evelyn-chumbow"];
-const VOICE_FIELDS = ["id", "name", "one_line_he", "quote_en", "quote_he", "quote_he_note", "film_line_he", "source_title", "source_url", "source_publisher", "source_date"];
+const VOICE_FIELDS = ["id", "name", "one_line_he", "quote_en", "quote_he", "quote_he_note", "film_line_he", "source_title", "source_url", "source_publisher", "source_date", "origin_country", "held_in"];
 function voices() {
   const id = "virtual:voices";
   const file = fileURLToPath(new URL("../data/survivors.json", import.meta.url));

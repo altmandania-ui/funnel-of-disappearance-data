@@ -1,5 +1,6 @@
 import { escapeHtml as e } from "../ui/dom";
 import { lang } from "../ui/lang";
+import { countryName } from "../testimonies/iso";
 
 /**
  * The archive behind the 404: the real records the piece is built on, to dig through for as long as
@@ -9,6 +10,8 @@ import { lang } from "../ui/lang";
  *    The summary line (how many, how many sentenced, the middle sentence) is counted here, from the
  *    filtered list, and says so.
  *  - routes: where identified victims came from and where they were held (CTDC, /api/origins).
+ *  - countries: one country at a time: the Global Slavery Index estimate (Walk Free, gsi2023.json),
+ *    the victims its authorities identified (UNODC, /api/detected), and the CTDC records.
  * Nothing is typed in by hand. Headlines that describe violence in detail are not shown (the record
  * and its link are); the piece is shown to school classes.
  */
@@ -18,14 +21,21 @@ const num = (n: number) => n.toLocaleString("en-US");
 
 interface Case { url: string; title: string; date: string; stage: string | null; type: string | null; district: string | null; sentence: { text: string; months: number | null; life: boolean } | null }
 interface Flow { from: string; to: string; count: number }
-interface Origins { flows: Flow[]; records: number; years: [number, number]; source: { name: string }; caveats?: string[] }
+interface Origins { flows: Flow[]; origins: { iso3: string; count: number }[]; destinations: { iso3: string; count: number }[]; records: number; years: [number, number]; source: { name: string }; caveats?: string[] }
+export interface Gsi { country: string; iso3: string; region: string; population: number; prevalencePer1000: number | null; estimatedPeople: number | null }
+interface Point { year: number; value: number | null; suppressed: boolean }
+export interface Detected { iso3: string; country: string; latest: Point | null; timeSeries: Point[]; byPurpose: Record<string, Point[]> }
+let gsi: Gsi[] = [], gsiSource: { name: string; credit: string; year: number; referenceYear: number } | null = null, detected = new Map<string, Detected>();
 
 let cases: Case[] = [], since = "", origins: Origins | null = null, ready: Promise<void> | null = null;
 const get = async <T>(url: string): Promise<T | null> => { try { const r = await fetch(url); return r.ok ? ((await r.json()) as T) : null; } catch { return null; } };
 export function loadArchive(): Promise<void> {
   const at = (file: string, api: string) => (__STATIC_DATA__ ? `${import.meta.env.BASE_URL}data/${file}.json` : api);
   ready ??= (async () => {
-    const [c, o] = await Promise.all([get<{ cases: Case[]; backfillSince?: string }>(at("cases", "/api/cases?limit=2000")), get<Origins>(at("origins", "/api/origins"))]);
+    const [c, o, g, d] = await Promise.all([get<{ cases: Case[]; backfillSince?: string }>(at("cases", "/api/cases?limit=2000")), get<Origins>(at("origins", "/api/origins")),
+      get<{ source: { name: string; credit: string; year: number; referenceYear: number }; countries: Gsi[] }>(`${import.meta.env.BASE_URL}data/gsi2023.json`), get<{ countries: Detected[] }>(at("detected", "/api/detected"))]);
+    gsi = g?.countries ?? []; gsiSource = g?.source ?? null;
+    detected = new Map((d?.countries ?? []).map((x) => [x.iso3, x]));
     const seen = new Set<string>();
     cases = (c?.cases ?? []).filter((x) => x.type && !seen.has(x.url) && seen.add(x.url)).sort((a, b) => b.date.localeCompare(a.date));
     since = c?.backfillSince ?? "";
@@ -44,10 +54,13 @@ const ISO: Record<string, [string, string]> = {
   GTM: ["גואטמלה", "Guatemala"], LBY: ["לוב", "Libya"], MYS: ["מלזיה", "Malaysia"], LBN: ["לבנון", "Lebanon"], POL: ["פולין", "Poland"], TUR: ["טורקיה", "Turkey"], MLI: ["מאלי", "Mali"],
   SAU: ["ערב הסעודית", "Saudi Arabia"], KAZ: ["קזחסטן", "Kazakhstan"], IND: ["הודו", "India"], THA: ["תאילנד", "Thailand"], HTI: ["האיטי", "Haiti"], SLV: ["אל סלוודור", "El Salvador"], HND: ["הונדורס", "Honduras"],
 };
-const country = (iso: string) => { const c = ISO[iso]; return c ? t(c[0], c[1]) : iso; };
+export const country = (iso: string) => { const c = ISO[iso]; return c ? t(c[0], c[1]) : countryName(iso, lang, gsi.find((x) => x.iso3 === iso)?.country ?? iso); };
+export const archiveData = () => ({ gsi, gsiSource, detected, origins });
 
 // what the viewer has chosen; kept while the app is open
-const state = { drawer: "cases" as "cases" | "routes", q: "", kind: "", stage: "", year: "", shown: 30, place: "" };
+const state = { drawer: "cases" as "cases" | "routes" | "countries", q: "", kind: "", stage: "", year: "", shown: 30, place: "", cq: "", iso: "", many: 40 };
+/** open the archive on one country (from a person's road) */
+export function showCountry(iso: string) { state.drawer = "countries"; state.iso = iso; }
 
 function filtered(): Case[] {
   const q = state.q.trim().toLowerCase();
@@ -100,7 +113,56 @@ function routesBody(): string {
     <p class="k-note r-src">${e(origins.source.name)}. ${t("הרשומות סינתטיות: נבנו מרשומות אמיתיות בשמירה על פרטיות. רק המסלולים הגדולים מוצגים.", "The records are synthetic: built from real records while protecting privacy. Only the largest routes are shown.")}</p>`;
 }
 
-export const archiveBody = () => (state.drawer === "cases" ? casesBody() : routesBody());
+// ---- countries
+const REGION: Record<string, [string, string]> = { "Arab States": ["המדינות הערביות", "Arab States"], Africa: ["אפריקה", "Africa"], Americas: ["אמריקה", "Americas"], "Asia and the Pacific": ["אסיה והאוקיינוס השקט", "Asia and the Pacific"], "Europe and Central Asia": ["אירופה ומרכז אסיה", "Europe and Central Asia"] };
+const per = (n: number | null) => (n === null ? "" : n.toFixed(1));
+function countriesBody(): string {
+  if (!gsi.length) return `<p class="a-plain">${t("לא הצלחנו לקרוא את הנתונים.", "The data could not be read.")}</p>`;
+  if (state.iso) return countryBody(state.iso);
+  const q = state.cq.trim().toLowerCase();
+  const list = gsi.filter((c) => c.prevalencePer1000 !== null && (!q || c.country.toLowerCase().includes(q) || country(c.iso3).toLowerCase().includes(q) || c.iso3.toLowerCase() === q))
+    .sort((a, b) => (b.prevalencePer1000 ?? 0) - (a.prevalencePer1000 ?? 0));
+  const most = Math.max(1, ...gsi.map((c) => c.prevalencePer1000 ?? 0));
+  return `<div class="r-tools"><label class="r-search"><span class="k-label">${t("חיפוש מדינה", "Find a country")}</span><input id="r-cq" type="search" autocomplete="off" value="${e(state.cq)}" placeholder="${t("למשל: סוריה", "e.g. Syria")}" /></label></div>
+    <div class="r-sum"><p class="a-plain">${t("כמה מכל 1,000 תושבים חיים בעבדות מודרנית, לפי מדינה (אומדן). מהגבוה לנמוך. הקישו על מדינה.", "How many in every 1,000 people live in modern slavery, by country (estimate). Highest first. Tap a country.")}</p></div>
+    <ol class="r-list">${list.slice(0, state.many).map((c) => `<li><button class="r-country" data-iso="${c.iso3}"><span class="r-country__name">${e(country(c.iso3))}</span>
+      <span class="r-route__bar"><i style="width:${(((c.prevalencePer1000 ?? 0) / most) * 100).toFixed(1)}%"></i></span><span class="r-route__n" dir="ltr">${per(c.prevalencePer1000)}</span></button></li>`).join("")}</ol>
+    ${list.length > state.many ? `<button class="r-more" data-more-countries>${t(`עוד ${num(list.length - state.many)} מדינות`, `${num(list.length - state.many)} more countries`)}</button>` : ""}
+    ${list.length ? "" : `<p class="a-plain r-none">${t("לא נמצאה מדינה כזו באומדן.", "No such country in the estimate.")}</p>`}
+    <p class="k-note r-src">${gsiSource ? e(gsiSource.credit) : ""}. ${t(`אומדן לשנת ${gsiSource?.referenceYear ?? ""}.`, `Estimate for ${gsiSource?.referenceYear ?? ""}.`)}</p>`;
+}
+function countryBody(iso: string): string {
+  const g = gsi.find((c) => c.iso3 === iso), d = detected.get(iso);
+  const name = country(iso);
+  const series = (d?.timeSeries ?? []).slice(-12), top = Math.max(1, ...series.map((p) => p.value ?? 0));
+  const latest = d?.latest ?? null;
+  const ratio = g?.estimatedPeople && latest?.value ? Math.round(g.estimatedPeople / latest.value) : null;
+  const purposes: [string, string, string][] = [["forcedLabour", "עבודת כפייה", "forced labour"], ["sexualExploitation", "ניצול מיני", "sexual exploitation"], ["otherPurposes", "מטרות אחרות", "other purposes"]];
+  const ofYear = (key: string) => d?.byPurpose?.[key]?.find((p) => p.year === latest?.year) ?? null;
+  const out = (origins?.flows ?? []).filter((f) => f.from === iso && f.to !== iso).sort((a, b) => b.count - a.count).slice(0, 3);
+  const into = (origins?.flows ?? []).filter((f) => f.to === iso && f.from !== iso).sort((a, b) => b.count - a.count).slice(0, 3);
+  const asOrigin = origins?.origins.find((x) => x.iso3 === iso)?.count, asPlace = origins?.destinations.find((x) => x.iso3 === iso)?.count;
+  return `<button class="r-backlink" data-iso=""><span class="a-arrow a-arrow--back" aria-hidden="true"></span> ${t("כל המדינות", "All countries")}</button>
+    <h3 class="r-cname">${e(name)}</h3><p class="k-note">${e(REGION[g?.region ?? ""] ? t(...REGION[g!.region]!) : g?.region ?? "")}</p>
+    <section class="r-block"><span class="k-label">${t("האומדן", "The estimate")}</span>
+      ${g?.prevalencePer1000 != null ? `<p class="k-value r-big" dir="ltr">${per(g.prevalencePer1000)}</p><p class="a-plain">${t(`מכל 1,000 תושבים חיים בעבדות מודרנית. בערך ${num(g.estimatedPeople ?? 0)} בני אדם, מתוך ${num(g.population)}.`, `in every 1,000 people live in modern slavery. About ${num(g.estimatedPeople ?? 0)} people, of ${num(g.population)}.`)}</p>`
+        : `<p class="a-plain">${t("לאומדן אין מספר למדינה הזו.", "The estimate has no figure for this country.")}</p>`}
+      <p class="k-note">${gsiSource ? e(gsiSource.credit) : ""}. ${t(`אומדן לשנת ${gsiSource?.referenceYear ?? ""}.`, `Estimate for ${gsiSource?.referenceYear ?? ""}.`)}</p></section>
+    <section class="r-block"><span class="k-label">${t("מי שהרשויות זיהו", "Whom the authorities identified")}</span>
+      ${latest?.value != null ? `<p class="k-value r-big" dir="ltr">${num(latest.value)}</p><p class="a-plain">${t(`קורבנות סחר שזוהו ב־${latest.year}.`, `trafficking victims identified in ${latest.year}.`)}</p>`
+        : `<p class="a-plain">${t("המדינה לא דיווחה לאו״ם על קורבנות שזוהו, או שהמספר חסוי.", "The country reported no identified victims to the UN, or the number is withheld.")}</p>`}
+      ${series.length ? `<div class="r-years r-years--still">${series.map((p) => `<span class="r-year"><i style="height:${p.value ? Math.max(2, Math.round((p.value / top) * 46)) : 0}px"${p.suppressed ? ' class="r-sup"' : ""}></i><span dir="ltr">${p.year}</span><small>${p.suppressed ? t("חסוי", "withheld") : p.value === null ? "–" : num(p.value)}</small></span>`).join("")}</div>` : ""}
+      ${latest ? `<p class="a-plain r-purp">${purposes.map(([k, he, en]) => { const p = ofYear(k); return p?.value != null ? `${t(he, en)}: <b dir="ltr">${num(p.value)}</b>` : ""; }).filter(Boolean).join(" · ")}</p>` : ""}
+      ${ratio ? `<p class="a-plain r-ratio">${t(`על כל קורבן שזוהה, בערך ${num(ratio)} לפי האומדן.`, `For every victim identified, about ${num(ratio)} by the estimate.`)}</p><p class="k-note">${t("חישוב שלנו: אומדן לשנת 2021 מול זיהויים בשנה אחרת. אוכלוסיות שונות; זה סדר גודל.", "Our calculation: an estimate for 2021 against identifications in another year. Different populations; an order of magnitude.")}</p>` : ""}
+      <p class="k-note">${t("UNODC, דרך מאגר ה־SDG של האו״ם (מדד 16.2.2).", "UNODC, through the UN SDG database (indicator 16.2.2).")}</p></section>
+    ${asOrigin || asPlace ? `<section class="r-block"><span class="k-label">${t("מסלולים", "Routes")}</span>
+      <p class="a-plain">${asOrigin ? t(`${num(asOrigin)} רשומות של קורבנות שהם אזרחי ${name}.`, `${num(asOrigin)} records of victims who are citizens of ${name}.`) : ""} ${asPlace ? t(`${num(asPlace)} רשומות של קורבנות שהוחזקו ב${name}.`, `${num(asPlace)} records of victims held in ${name}.`) : ""}</p>
+      ${out.length ? `<p class="a-plain">${t("נלקחו בעיקר אל: ", "Taken mostly to: ")}${out.map((f) => `<button class="r-inline" data-iso="${f.to}">${e(country(f.to))}</button> (${num(f.count)})`).join(", ")}</p>` : ""}
+      ${into.length ? `<p class="a-plain">${t("הגיעו בעיקר מ: ", "Came mostly from: ")}${into.map((f) => `<button class="r-inline" data-iso="${f.from}">${e(country(f.from))}</button> (${num(f.count)})`).join(", ")}</p>` : ""}
+      <p class="k-note">${e(origins?.source.name ?? "")}. ${t("רשומות סינתטיות.", "Synthetic records.")}</p></section>` : ""}`;
+}
+
+export const archiveBody = () => (state.drawer === "cases" ? casesBody() : state.drawer === "routes" ? routesBody() : countriesBody());
 export const archiveDrawer = () => state.drawer;
 export const archiveCount = () => cases.length;
 
@@ -114,12 +176,15 @@ export function wireArchive(root: HTMLElement, redraw: () => void) {
     if (drawer) { state.drawer = drawer.dataset.drawer as typeof state.drawer; redraw(); return; }
     const set = el.closest<HTMLElement>("[data-set]");
     if (set) { const [k, v = ""] = set.dataset.set!.split(":"); (state as Record<string, unknown>)[k!] = v; state.shown = 30; refresh(); return; }
-    if (el.closest("[data-more]")) { state.shown += 30; refresh(); }
+    if (el.closest("[data-more]")) { state.shown += 30; refresh(); return; }
+    if (el.closest("[data-more-countries]")) { state.many += 40; refresh(); return; }
+    const iso = el.closest<HTMLElement>("[data-iso]");
+    if (iso) { state.iso = iso.dataset.iso ?? ""; refresh(); root.querySelector("#r-body")?.scrollIntoView({ block: "start" }); }
   });
   root.addEventListener("input", (event) => {
     const input = event.target as HTMLInputElement;
-    if (input.id !== "r-q" && input.id !== "r-place") return;
-    if (input.id === "r-q") state.q = input.value; else state.place = input.value;
+    if (input.id !== "r-q" && input.id !== "r-place" && input.id !== "r-cq") return;
+    if (input.id === "r-q") state.q = input.value; else if (input.id === "r-cq") state.cq = input.value; else state.place = input.value;
     state.shown = 30;
     const at = input.selectionStart;
     refresh();

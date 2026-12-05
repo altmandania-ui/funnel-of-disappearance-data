@@ -10,7 +10,8 @@ import funnel from "../../../data/us_funnel.json";
 import { ILO_2022 } from "../data/facts";
 import { FACTS } from "../helphub/data";
 import { mountHelpHub, type HelpHub, type Visit } from "../helphub/app";
-import { archiveBody, archiveCount, archiveDrawer, loadArchive, wireArchive } from "./archive";
+import { archiveBody, archiveCount, archiveDrawer, loadArchive, showCountry, wireArchive } from "./archive";
+import { roadBody } from "./road";
 import { EN } from "../screening/en";
 import { drawPens, penCircle } from "../screening/pen";
 import { byId, escapeHtml as e } from "../ui/dom";
@@ -149,6 +150,8 @@ function voice(v: Voice, i: number): string {
     ${hasHe ? `<div class="k-row k-lang">${pick("source", "מקור")}${pick("he", "תרגום")}</div>` : ""}
     <div class="k-cell k-cell--grow"><span class="k-label">מקור הדברים</span>
       <p class="a-plain"><a href="${e(v.source_url)}" target="_blank" rel="noopener noreferrer">${hold(v.source_publisher)}</a>${v.source_date ? ` · <span dir="ltr">${e(v.source_date)}</span>` : ""}</p></div>
+    ${v.origin_country ? `<a class="a-rowlink a-road" href="#/road/${e(v.id)}"><span class="k-label">${lang === "en" ? "Her road" : "הדרך שלה"}</span>
+      <span class="a-rowlink__line">${lang === "en" ? "On the map, and what the records say about the same road." : "על המפה, ומה הרשומות אומרות על אותה דרך."}</span></a>` : ""}
     ${foot}</section>${bar({ href: `#/voice/${next.id}`, label: "העדות הבאה" })}`;
 }
 
@@ -174,23 +177,29 @@ function choices(): string {
 
 /** The archive behind the 404 (archive.ts): real cases and routes, to dig through. */
 function archive(): string {
-  const tab = (key: "cases" | "routes", label: string) => `<button class="r-tab" data-drawer="${key}" aria-pressed="${archiveDrawer() === key}">${label}</button>`;
+  const tab = (key: "cases" | "routes" | "countries", label: string) => `<button class="r-tab" data-drawer="${key}" aria-pressed="${archiveDrawer() === key}">${label}</button>`;
   const en = lang === "en";
   return `<section class="k-card a-archive">${head("0407")}
     <div class="k-row"><div class="k-cell"><span class="k-label">${en ? "The archive" : "הארכיון"}</span>
       <p class="k-value a-lead">${en ? "What the piece is built on. Dig." : "על מה העבודה בנויה. לחפור."}</p></div></div>
-    <div class="k-row r-tabs">${tab("cases", en ? `Cases (${archiveCount().toLocaleString("en-US")})` : `תיקים (${archiveCount().toLocaleString("en-US")})`)}${tab("routes", en ? "Routes" : "מסלולים")}</div>
+    <div class="k-row r-tabs">${tab("cases", en ? `Cases (${archiveCount().toLocaleString("en-US")})` : `תיקים (${archiveCount().toLocaleString("en-US")})`)}${tab("routes", en ? "Routes" : "מסלולים")}${tab("countries", en ? "Countries" : "מדינות")}</div>
     <div class="k-cell k-cell--grow" id="r-body">${archiveBody()}</div>${foot}</section>${bar()}`;
 }
 let archiveRead = false;
 
+function road(v: Voice, i: number): string {
+  return `<section class="k-card a-archive">${head(`06${String(i + 1).padStart(2, "0")}`)}
+    <div class="k-row">${cell(lang === "en" ? "Her road" : "הדרך שלה", `<span dir="ltr">${hold(v.name)}</span>`, "a-name")}</div>
+    <div class="k-cell k-cell--grow" id="r-body">${roadBody(v)}</div>${foot}</section>${bar({ href: `#/voice/${v.id}`, label: lang === "en" ? "Back to her words" : "חזרה לעדות" })}`;
+}
+
 function draw() {
   const [, name, arg] = location.hash.split("/");
-  if (name === "archive" && !archiveRead) {
+  if ((name === "archive" || name === "road") && !archiveRead) {
     app.hidden = false;
     hub?.destroy(); hub = null;
     paint(`<section class="k-card">${head("0407")}<div class="k-cell k-cell--grow"><p class="a-plain">${lang === "en" ? "Opening the archive…" : "פותחים את הארכיון…"}</p></div>${foot}</section>`);
-    void loadArchive().then(() => { archiveRead = true; if (location.hash.startsWith("#/archive")) draw(); });
+    void loadArchive().then(() => { archiveRead = true; if (location.hash.startsWith("#/archive") || location.hash.startsWith("#/road")) draw(); });
     return;
   }
   // the first visit opens straight into HelpHub, as if it were the app itself
@@ -202,10 +211,11 @@ function draw() {
   hub?.destroy();
   hub = null;
   app.hidden = false;
-  const i = name === "voice" ? voices.findIndex((v) => v.id === arg) : -1;
-  paint(i >= 0 ? voice(voices[i]!, i) : name === "choices" ? choices() : name === "reveal" ? reveal() : name === "archive" ? archive() : home());
+  const i = name === "voice" || name === "road" ? voices.findIndex((v) => v.id === arg) : -1;
+  paint(i >= 0 && name === "road" ? road(voices[i]!, i) : i >= 0 ? voice(voices[i]!, i) : name === "choices" ? choices() : name === "reveal" ? reveal() : name === "archive" ? archive() : home());
   const card = app.querySelector<HTMLElement>(".a-archive");
   if (card) wireArchive(card, draw);
+  for (const el of app.querySelectorAll<HTMLElement>("[data-country]")) el.addEventListener("click", () => { showCountry(el.dataset.country!); location.hash = "#/archive"; });
   drawPens(app);
   for (const el of app.querySelectorAll<HTMLElement>("[data-lang]")) el.addEventListener("click", () => setLang(el.dataset.lang as Lang));
   for (const el of app.querySelectorAll<HTMLElement>("[data-side]")) el.addEventListener("click", () => { side = el.dataset.side as typeof side; draw(); });

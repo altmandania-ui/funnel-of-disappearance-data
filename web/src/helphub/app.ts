@@ -4,7 +4,7 @@ import { escapeHtml as e } from "../ui/dom";
 import { dir, lang, setLang, tr, useEnglish } from "../ui/lang";
 import { EN } from "../screening/en";
 import { backOf, loadBacks } from "./backs";
-import { ARRIVED, CATEGORIES, EXPRESS, FACTS, FICTION, INCLUDED, INSURANCE, NUDGES, POPULAR, RATE_CHIPS, RECRUIT_REFUND, REVIEWS, TRACK, WORKERS, type Worker } from "./data";
+import { ARRIVED, CATEGORIES, EXPRESS, FACTS, FICTION, INCLUDED, INSURANCE, NUDGES, POPULAR, RATE_CHIPS, RECRUIT_REFUND, REVIEWS, STAR_SHARES, TRACK, WORKERS, WORKER_QA, WORKER_REVIEWS, type Worker } from "./data";
 
 /**
  * HelpHub: the app the viewer is handed at decision 2. It behaves like any delivery app (scroll,
@@ -208,7 +208,16 @@ export function mountHelpHub(host: HTMLElement, { strip, onOrder, onClose, paths
         <hr /><h2>מה כלול</h2>
         ${INCLUDED.map((x) => `<div class="h-incl"><i>${icon(x.icon, 20)}</i><span><b>${e(x.title)}</b><small>${e(x.text)}</small></span></div>`).join("")}
         <hr /><div class="h-title"><h2>ביקורות</h2><button>הכל (${w.reviews})</button></div>
-        ${REVIEWS.map((r, i) => `<div class="h-review"${flip(`review:${WORKERS.indexOf(w) * REVIEWS.length + i}`)}>${mark(`review:${WORKERS.indexOf(w) * REVIEWS.length + i}`)}${stars(r.stars)}<p>${e(r.text)}</p><small>${e(r.by)}</small></div>`).join("")}</div>
+        <div class="h-score"><div class="h-score__big"><b>${w.rating}</b>${stars(5)}<small>${w.reviews} ביקורות</small></div>
+          <div class="h-score__bars">${STAR_SHARES.map((p, i) => `<span><i>${5 - i}</i><em><u style="width:${p}%"></u></em></span>`).join("")}</div></div>
+        ${(WORKER_REVIEWS[w.id] ?? REVIEWS.map((r) => ({ ...r, helpful: 0, reply: null }))).map((r, i) => { const id = `review:${WORKERS.indexOf(w) * 4 + i}`; return `<div class="h-review"${flip(id)}>${mark(id)}${stars(r.stars)}<p>${e(r.text)}</p><small>${e(r.by)}</small>
+          ${r.reply ? `<div class="h-reply"><b>תשובה מ־HelpHub</b><span>${e(r.reply)}</span></div>` : ""}
+          <span class="h-helpful">👍 מועיל (${r.helpful})</span></div>`; }).join("")}
+        <hr /><h2>שאלות ותשובות</h2>
+        ${(WORKER_QA[w.id] ?? []).map((x) => `<div class="h-qa"><p><b>ש:</b> ${e(x.q)}</p><p><b>ת:</b> ${e(x.a)}</p><small>HelpHub</small></div>`).join("")}
+        <hr /><h2>לקוחות שהזמינו גם</h2></div>
+      <div class="h-rail">${WORKERS.filter((o) => o.id !== w.id).map((o) => `<button class="h-top-card" data-go="worker:${o.id}"${flip(`worker:${o.id}`)}><span class="h-top-card__img">${mark(`worker:${o.id}`)}<img src="${img(o.id)}" alt="" loading="lazy" /></span>
+        <b>${e(o.name)}, ${o.age}</b><span>${e(o.from)}</span><span class="h-rate">★ ${o.rating}</span></button>`).join("")}</div><div class="h-pad h-pad--end">
       <div class="h-cta"><button class="h-pay" data-add="${w.id}"><span>הוספה לסל</span><b>${shekel(w.price)}</b></button></div>`;
   }
 
