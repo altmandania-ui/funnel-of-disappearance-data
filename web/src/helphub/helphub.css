@@ -246,3 +246,25 @@
 .h-steps li { padding: 0 0 26px; padding-inline-start: 34px; }
 /* the 404 tab: a thin vertical slip at the edge, so it does not sit on prices or buttons */
 .h-root .h-tab, .h-root[dir="rtl"] .h-tab { inset: 42% auto auto auto; inset-inline-end: 0; writing-mode: vertical-rl; padding: 10px 4px; font-size: 11px; letter-spacing: 0.1em; opacity: 0.8; }
+
+/* ---- the hidden back (after the film): every listing can be turned over to the real thing behind it (backs.ts) */
+.h-root [data-flip] { position: relative; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+.h-root .h-holding { transition: transform 0.55s ease-in; transform: scale(0.97); }
+.h-root .h-flipmark { position: absolute; z-index: 2; top: 6px; inset-inline-end: 6px; padding: 2px 5px; background: var(--k-paper, #e8e6df); color: var(--k-ink, #262624); font-family: var(--k-typed, monospace); font-size: 9.5px; letter-spacing: 0.08em; line-height: 1.2; border: 0.8px solid currentColor; opacity: 0.78; cursor: pointer; }
+.h-root .h-flipmark:hover, .h-root .h-flipmark:focus-visible { opacity: 1; outline: 2px solid var(--k-ink, #262624); outline-offset: 1px; }
+.h-root .h-back { position: absolute; inset: 0; z-index: 30; display: grid; place-items: center; padding: 18px; background: rgba(23, 23, 28, 0.55); perspective: 1200px; }
+.h-root .h-back[hidden] { display: none; }
+.h-root .h-back__card { width: 100%; max-height: 100%; overflow: auto; background: var(--k-paper, #e8e6df); color: var(--k-ink, #262624); padding: 16px 18px 18px; border: 0.9px solid var(--k-ink, #262624); box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45); font-family: var(--k-label, system-ui); animation: h-turn 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both; transform-origin: 50% 50%; }
+@keyframes h-turn { from { transform: rotateY(-88deg); opacity: 0.2; } }
+.h-root .h-back__head { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 8px; border-bottom: 0.9px solid currentColor; font-family: var(--k-typed, monospace); }
+.h-root .h-back__head span { font-size: 26px; letter-spacing: 0.04em; }
+.h-root .h-back__head b { font-weight: 500; font-size: 13px; color: var(--k-soft, #77756e); }
+.h-root .h-back__title { margin: 12px 0 6px; font-size: 20px; font-weight: 700; line-height: 1.25; }
+.h-root .h-back__lead { margin: 0 0 10px; font-size: 15px; line-height: 1.4; }
+.h-root .h-back__fact { display: grid; gap: 2px; padding: 10px 0; border-top: 0.8px solid var(--k-pencil, #a3a198); font-size: 15.5px; line-height: 1.4; }
+.h-root .h-back__fact b { font-family: var(--k-typed, monospace); font-weight: 400; font-size: 30px; line-height: 1.05; }
+.h-root .h-back__quote { margin: 4px 0 8px; padding: 10px 12px; border-inline-start: 2px solid currentColor; font-family: var(--k-typed, monospace); font-size: 13.5px; line-height: 1.45; text-align: left; }
+.h-root .h-back__src { margin: 10px 0 0; font-size: 12px; line-height: 1.45; color: var(--k-soft, #77756e); }
+.h-root .h-back__link { display: inline-block; margin-top: 8px; font-size: 13.5px; color: inherit; }
+.h-root .h-back__close { display: block; width: 100%; margin-top: 14px; padding: 12px; background: var(--k-ink, #262624); color: var(--k-paper, #e8e6df); font-family: var(--k-typed, monospace); font-size: 15px; text-align: center; }
+@media (prefers-reduced-motion: reduce) { .h-root .h-back__card { animation: none; } .h-root .h-holding { transition: none; transform: none; } }

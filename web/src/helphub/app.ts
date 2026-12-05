@@ -3,6 +3,7 @@ import "./helphub.css";
 import { escapeHtml as e } from "../ui/dom";
 import { dir, lang, setLang, tr, useEnglish } from "../ui/lang";
 import { EN } from "../screening/en";
+import { backOf, loadBacks } from "./backs";
 import { ARRIVED, CATEGORIES, EXPRESS, FACTS, FICTION, INCLUDED, INSURANCE, NUDGES, POPULAR, RATE_CHIPS, RECRUIT_REFUND, REVIEWS, TRACK, WORKERS, type Worker } from "./data";
 
 /**
@@ -34,7 +35,7 @@ interface Options {
 }
 
 /** What one viewer did inside the app. Counted on the phone, shown to them, sent nowhere. */
-export interface Visit { why: "pay" | "time" | "tab"; seconds: number; opened: number; added: boolean }
+export interface Visit { why: "pay" | "time" | "tab"; seconds: number; opened: number; added: boolean; /** how many things the viewer turned over to see the real back */ flipped?: number }
 
 const BASE = import.meta.env.BASE_URL;
 const img = (key: string) => `${BASE}helphub/img/${key}.jpg`;
@@ -89,6 +90,12 @@ export function mountHelpHub(host: HTMLElement, { strip, onOrder, onClose, paths
   let clock = 0;
   const told = new Set<string>();
   const here = () => stack[stack.length - 1]!;
+  // the hidden back (after the film only): hold anything, or tap its small 404, and it turns over (backs.ts)
+  const flippable = Boolean(reality);
+  const flip = (id: string) => (flippable ? ` data-flip="${id}"` : "");
+  const mark = (id: string) => (flippable ? `<span class="h-flipmark" role="button" tabindex="0" data-flipnow="${id}" aria-label="${lang === "en" ? "What is behind this" : "מה מאחורי זה"}">404</span>` : "");
+  let flipped = 0, pausedMs = 0, pausedAt = 0;
+  if (flippable) void loadBacks();
   const entryPath = location.pathname + location.search;
 
   host.innerHTML = tr(`<div class="h-root" dir="${dir}">
@@ -98,7 +105,7 @@ export function mountHelpHub(host: HTMLElement, { strip, onOrder, onClose, paths
     ${exit ? `<div class="h-strip h-strip--exit"><div class="h-strip__cell"><span class="h-strip__label">404: אדם לא נמצא</span><span class="h-strip__text">HelpHub אינה אמיתית. היא חלק מהסרט.</span></div>
       <button class="h-strip__close" data-exit>✕ חזרה</button></div>` : ""}
     <div class="h-view" id="h-view"></div>
-    ${reality ? `<div class="h-push" id="h-push" hidden></div><button class="h-tab" data-break aria-label="404">404</button>` : ""}</div>`);
+    ${reality ? `<div class="h-push" id="h-push" hidden></div><button class="h-tab" data-break aria-label="404">404</button><div class="h-back" id="h-back" hidden></div>` : ""}</div>`);
   const view = host.querySelector<HTMLElement>("#h-view")!;
 
   // ---- screens
@@ -111,17 +118,17 @@ export function mountHelpHub(host: HTMLElement, { strip, onOrder, onClose, paths
     return `<div class="h-pad">
       <header class="h-top"><div><span class="h-top__label">משלוח אל</span><span class="h-top__addr">${icon("pin", 18)} דירה 12, מנהטן ▾</span></div><span class="h-logo">HelpHub</span></header>
       <button class="h-search" data-go="search">${icon("search", 20)}<span>חפשו עזרה לבית, לעסק, לחווה...</span></button>
-      <section class="h-promo"><div class="h-promo__text"><b>משלוח חינם</b><span>מכל אזורי המשבר.<br />השבוע בלבד.</span><em>קוד: NOEXIT</em></div><img src="${img("suitcase")}" alt="" /></section>
+      <section class="h-promo"${flip("promo")}>${mark("promo")}<div class="h-promo__text"><b>משלוח חינם</b><span>מכל אזורי המשבר.<br />השבוע בלבד.</span><em>קוד: NOEXIT</em></div><img src="${img("suitcase")}" alt="" /></section>
       <div class="h-dots"><i></i><i></i><i></i></div>
       <div class="h-title"><h2>קטגוריות</h2><button data-go="cat:clean">הכל</button></div>
-      <div class="h-cats">${CATEGORIES.map((c) => `<button class="h-cat" style="background:${c.tint}" data-go="cat:${c.key}"><span class="h-cat__text"><b>${e(c.name)}</b><small>${e(`${FICTION.available[c.key] ?? ""} ${c.unit}`.trim())}</small></span><img src="${img(c.key)}" alt="" loading="lazy" /></button>`).join("")}</div>
+      <div class="h-cats">${CATEGORIES.map((c) => `<button class="h-cat" style="background:${c.tint}" data-go="cat:${c.key}"${flip(`cat:${c.key}`)}>${mark(`cat:${c.key}`)}<span class="h-cat__text"><b>${e(c.name)}</b><small>${e(`${FICTION.available[c.key] ?? ""} ${c.unit}`.trim())}</small></span><img src="${img(c.key)}" alt="" loading="lazy" /></button>`).join("")}</div>
       <section class="h-why"><h2>למה HelpHub?</h2><div class="h-why__row">${stat(FACTS.people)}${stat(FACTS.profit)}${stat(FACTS.prosecutions)}</div>
         <p class="h-why__src">*${e(FACTS.people.source)} · ${e(FACTS.profit.source)} · ${e(FACTS.prosecutions.source)}</p></section>
       <div class="h-title"><h2>הכי מדורגים השבוע</h2><button data-go="cat:clean">הכל</button></div></div>
-      <div class="h-rail">${WORKERS.slice(0, 4).map((w) => `<button class="h-top-card" data-go="worker:${w.id}"><span class="h-top-card__img"><img src="${img(w.id)}" alt="" loading="lazy" /><i class="h-like${liked.has(w.id) ? " h-like--on" : ""}" data-like="${w.id}">${icon("heart", 18)}</i></span>
+      <div class="h-rail">${WORKERS.slice(0, 4).map((w) => `<button class="h-top-card" data-go="worker:${w.id}"${flip(`worker:${w.id}`)}><span class="h-top-card__img">${mark(`worker:${w.id}`)}<img src="${img(w.id)}" alt="" loading="lazy" /><i class="h-like${liked.has(w.id) ? " h-like--on" : ""}" data-like="${w.id}">${icon("heart", 18)}</i></span>
         <b>${e(w.name)}, ${w.age}</b><span>${e(w.from)}</span><span class="h-rate">★ ${w.rating} <small>(${w.reviews})</small></span><em>${e(w.tags[0] ?? "")}</em></button>`).join("")}</div>
       <div class="h-pad"><div class="h-title"><h2>הגיעו היום</h2></div>
-      ${ARRIVED.map((a) => `<button class="h-arrived" data-go="worker:${a.id}"><img src="${img(a.img)}" alt="" loading="lazy" /><span><b>${e(a.name)}</b><small>${e(a.line)}</small></span><em>זמינ/ה עכשיו</em></button>`).join("")}
+      ${ARRIVED.map((a) => `<button class="h-arrived" data-go="worker:${a.id}"${flip(`arrived:${a.img}`)}>${mark(`arrived:${a.img}`)}<img src="${img(a.img)}" alt="" loading="lazy" /><span><b>${e(a.name)}</b><small>${e(a.line)}</small></span><em>זמינ/ה עכשיו</em></button>`).join("")}
       <p class="h-winter">מבצע חורף: שעות נוספות ללא תוספת תשלום</p></div>${nav("home")}`;
   }
 
@@ -137,7 +144,7 @@ export function mountHelpHub(host: HTMLElement, { strip, onOrder, onClose, paths
   }
 
   function card(w: Worker): string {
-    return `<article class="h-worker" data-go="worker:${w.id}">
+    return `<article class="h-worker" data-go="worker:${w.id}"${flip(`worker:${w.id}`)}>${mark(`worker:${w.id}`)}
         <div class="h-worker__main"><span class="h-worker__img"><img src="${img(w.id)}" alt="" loading="lazy" />${w.badge ? `<i>${e(w.badge)}</i>` : ""}</span>
           <div class="h-worker__body"><b>${e(w.name)}, ${w.age}</b><small>${e(w.from)} · ${e(w.line)}</small><span class="h-rate">★ ${w.rating} <b>(${w.reviews} ביקורות)</b></span>
             <span class="h-tags">${w.tags.map((t) => `<i>${e(t)}</i>`).join("")}</span><small class="h-worker__fee">דמי תיווך</small><span class="h-worker__price"><b>${shekel(w.price)}</b><small>שכר: מקוזז מהחוב*</small></span></div>
@@ -201,7 +208,7 @@ export function mountHelpHub(host: HTMLElement, { strip, onOrder, onClose, paths
         <hr /><h2>מה כלול</h2>
         ${INCLUDED.map((x) => `<div class="h-incl"><i>${icon(x.icon, 20)}</i><span><b>${e(x.title)}</b><small>${e(x.text)}</small></span></div>`).join("")}
         <hr /><div class="h-title"><h2>ביקורות</h2><button>הכל (${w.reviews})</button></div>
-        ${REVIEWS.map((r) => `<div class="h-review">${stars(r.stars)}<p>${e(r.text)}</p><small>${e(r.by)}</small></div>`).join("")}</div>
+        ${REVIEWS.map((r, i) => `<div class="h-review"${flip(`review:${WORKERS.indexOf(w) * REVIEWS.length + i}`)}>${mark(`review:${WORKERS.indexOf(w) * REVIEWS.length + i}`)}${stars(r.stars)}<p>${e(r.text)}</p><small>${e(r.by)}</small></div>`).join("")}</div>
       <div class="h-cta"><button class="h-pay" data-add="${w.id}"><span>הוספה לסל</span><b>${shekel(w.price)}</b></button></div>`;
   }
 
@@ -260,7 +267,17 @@ export function mountHelpHub(host: HTMLElement, { strip, onOrder, onClose, paths
     view.scrollTop = keepScroll ? top : 0;
     if (r.name === "worker") opened.add(r.id);
     if (reality && r.name !== "welcome") {
-      if (!since) { since = Date.now(); clock = window.setTimeout(() => stop("time"), reality.limitSec * 1000); }
+      if (!since) {
+        since = Date.now(); clock = window.setTimeout(() => stop("time"), reality.limitSec * 1000);
+        // once: how to turn things over
+        window.setTimeout(() => {
+          const box = host.querySelector<HTMLElement>("#h-push");
+          if (!box || broken || !box.hidden || flipped) return;
+          box.innerHTML = lang === "en" ? `<i>404</i><span><b>Hold any listing to see what is behind it.</b><small>Or tap the small 404 in its corner.</small></span>` : `<i>404</i><span><b>החזיקו כל כרטיס כדי לראות מה מאחוריו.</b><small>או הקישו על ה־404 הקטן שבפינה שלו.</small></span>`;
+          box.hidden = false;
+          window.setTimeout(() => { box.hidden = true; }, 7000);
+        }, 3500);
+      }
       nudge(r.name);
     }
     const path = r.name === "cat" ? `c/${r.key}` : r.name === "worker" ? `w/${r.id}` : r.name === "home" ? "" : r.name;
@@ -290,7 +307,7 @@ export function mountHelpHub(host: HTMLElement, { strip, onOrder, onClose, paths
     broken = true;
     clearTimeout(clock);
     clearTimeout(pushTimer);
-    const visit: Visit = { why, seconds: since ? Math.round((Date.now() - since) / 1000) : 0, opened: opened.size, added };
+    const visit: Visit = { why, seconds: since ? Math.round((Date.now() - since) / 1000) : 0, opened: opened.size, added, flipped };
     host.querySelector(".h-root")?.classList.add("h-root--break");
     window.setTimeout(() => reality.onBreak(visit), 900);
   }
@@ -306,10 +323,67 @@ export function mountHelpHub(host: HTMLElement, { strip, onOrder, onClose, paths
     draw();
   }
 
+  // ---- turning things over
+  const backBox = () => host.querySelector<HTMLElement>("#h-back");
+  async function openBack(id: string) {
+    const box = backBox();
+    if (!box || broken || !box.hidden) return;
+    flipped++;
+    // the clock stops while the back is read
+    if (clock && reality) { clearTimeout(clock); clock = 0; pausedAt = Date.now(); }
+    box.hidden = false;
+    box.innerHTML = `<div class="h-back__card"><p class="h-back__src">…</p></div>`;
+    await loadBacks();
+    const [kind, arg] = id.split(":");
+    const name = kind === "worker" ? worker(arg ?? "").name : undefined;
+    const back = backOf(id, { name });
+    const en = lang === "en";
+    box.innerHTML = `<div class="h-back__card" role="dialog" aria-modal="true" aria-label="404">
+      <header class="h-back__head"><span>404</span><b>${en ? "Behind it" : "מאחורי זה"}</b></header>
+      ${back ? `<h2 class="h-back__title">${e(back.title)}</h2>${back.body}<p class="h-back__src">${e(back.source)}</p>${back.link ? `<a class="h-back__link" href="${e(back.link.href)}" target="_blank" rel="noopener">${e(back.link.label)}</a>` : ""}`
+        : `<p class="h-back__lead">${en ? "The data behind this could not be read right now." : "לא הצלחנו לקרוא את הנתונים שמאחורי זה כרגע."}</p>`}
+      <button class="h-back__close" data-backclose>${en ? "Turn it back" : "להפוך בחזרה"}</button></div>`;
+    box.querySelector<HTMLElement>("[data-backclose]")?.focus();
+  }
+  function closeBack() {
+    const box = backBox();
+    if (!box || box.hidden) return;
+    box.hidden = true;
+    box.innerHTML = "";
+    if (reality && pausedAt && !broken) {
+      const now = Date.now();
+      pausedMs += now - pausedAt; pausedAt = 0;
+      clock = window.setTimeout(() => stop("time"), Math.max(1500, reality.limitSec * 1000 - (now - since - pausedMs)));
+    }
+  }
+  // holding: a long press on anything that has a back
+  let hold = 0, holdAt: [number, number] = [0, 0], swallow = false;
+  const onDown = (event: PointerEvent) => {
+    const el = flippable && !broken ? (event.target as HTMLElement).closest<HTMLElement>("[data-flip]") : null;
+    if (!el) return;
+    holdAt = [event.clientX, event.clientY];
+    clearTimeout(hold);
+    el.classList.add("h-holding");
+    hold = window.setTimeout(() => { el.classList.remove("h-holding"); swallow = true; void openBack(el.dataset.flip!); }, 550);
+  };
+  const cancelHold = () => { clearTimeout(hold); host.querySelectorAll(".h-holding").forEach((x) => x.classList.remove("h-holding")); };
+  const onMoveHold = (event: PointerEvent) => { if (Math.hypot(event.clientX - holdAt[0], event.clientY - holdAt[1]) > 10) cancelHold(); };
+  const onMenu = (event: Event) => { if (flippable && (event.target as HTMLElement).closest("[data-flip]")) event.preventDefault(); };
+  const onKey = (event: KeyboardEvent) => {
+    const m = (event.target as HTMLElement).closest<HTMLElement>("[data-flipnow]");
+    if (m && (event.key === "Enter" || event.key === " ")) { event.preventDefault(); event.stopPropagation(); void openBack(m.dataset.flipnow!); }
+    else if (event.key === "Escape") closeBack();
+  };
+
   let timer = 0;
   const onClick = (event: Event) => {
     const t = event.target as HTMLElement;
     if (broken) return;
+    if (swallow) { swallow = false; event.preventDefault(); return; } // the click that ends a long press
+    if (t.closest("[data-backclose]") || t.matches("#h-back")) { closeBack(); return; }
+    if (t.closest("#h-back")) return;
+    const flipNow = t.closest<HTMLElement>("[data-flipnow]");
+    if (flipNow) { void openBack(flipNow.dataset.flipnow!); return; }
     if (t.closest("[data-exit]")) { exit?.(); return; }
     if (t.closest("[data-break]")) { stop("tab"); return; }
     if (t.closest("#h-push")) { (t.closest("#h-push") as HTMLElement).hidden = true; return; }
@@ -353,6 +427,12 @@ export function mountHelpHub(host: HTMLElement, { strip, onOrder, onClose, paths
   };
   host.addEventListener("click", onClick);
   host.addEventListener("input", onInput);
+  host.addEventListener("pointerdown", onDown);
+  host.addEventListener("pointermove", onMoveHold);
+  host.addEventListener("pointerup", cancelHold);
+  host.addEventListener("pointercancel", cancelHold);
+  host.addEventListener("contextmenu", onMenu);
+  host.addEventListener("keydown", onKey);
   draw();
 
   return {
@@ -362,6 +442,13 @@ export function mountHelpHub(host: HTMLElement, { strip, onOrder, onClose, paths
       clearTimeout(pushTimer);
       host.removeEventListener("click", onClick);
       host.removeEventListener("input", onInput);
+      host.removeEventListener("pointerdown", onDown);
+      host.removeEventListener("pointermove", onMoveHold);
+      host.removeEventListener("pointerup", cancelHold);
+      host.removeEventListener("pointercancel", cancelHold);
+      host.removeEventListener("contextmenu", onMenu);
+      host.removeEventListener("keydown", onKey);
+      clearTimeout(hold);
       host.innerHTML = "";
       if (paths) history.replaceState(null, "", entryPath.startsWith("/p/helphub") ? `/p${location.search}` : entryPath);
     },
