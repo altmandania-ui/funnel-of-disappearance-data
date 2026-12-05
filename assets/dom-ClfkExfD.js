@@ -1,1 +1,0 @@
-function o(t){const e=document.getElementById(t);if(!e)throw new Error(`#${t} is missing from index.html`);return e}const n={"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"},r=t=>String(t??"").replace(/[&<>"']/g,e=>n[e]);export{o as b,r as e};
