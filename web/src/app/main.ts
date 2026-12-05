@@ -10,6 +10,7 @@ import funnel from "../../../data/us_funnel.json";
 import { ILO_2022 } from "../data/facts";
 import { FACTS } from "../helphub/data";
 import { mountHelpHub, type HelpHub, type Visit } from "../helphub/app";
+import { archiveBody, archiveCount, archiveDrawer, loadArchive, wireArchive } from "./archive";
 import { EN } from "../screening/en";
 import { drawPens, penCircle } from "../screening/pen";
 import { byId, escapeHtml as e } from "../ui/dom";
@@ -103,6 +104,8 @@ function home(): string {
       <span class="a-rowlink__line">האפליקציה מהסרט. היא לא אמיתית.</span></a>
     <a class="a-rowlink" href="#/reveal"><span class="k-label">המספרים</span>
       <span class="a-rowlink__line">מה שכן אמיתי.</span></a>
+    <a class="a-rowlink" href="#/archive"><span class="k-label">${lang === "en" ? "The archive" : "הארכיון"}</span>
+      <span class="a-rowlink__line">${lang === "en" ? "Real court cases, and the routes people were moved along. Search and filter." : "תיקים אמיתיים בבתי משפט, והמסלולים שבהם הועברו בני אדם. לחפש ולסנן."}</span></a>
     <div class="k-cell k-cell--grow"><span class="k-label">לשמור בטלפון</span>
       <p class="k-note" style="margin:0">בתפריט הדפדפן: ״הוספה למסך הבית״. אחרי פתיחה אחת זה עובד גם בלי רשת.</p></div>${foot}</section>`;
 }
@@ -119,7 +122,7 @@ function reveal(): string {
   return `<section class="k-card">${head("0404")}
     <div class="k-row"><div class="k-cell"><span class="k-label">HelpHub</span>
       <p class="k-value a-lead">${v?.why === "pay" ? "ההזמנה לא בוצעה.<br />אין את מי לשלוח." : v?.why === "time" ? "שלוש דקות.<br />זה הספיק." : "HelpHub לא אמיתית."}</p></div></div>
-    ${v ? `<div class="k-row">${cell("הזמן שלך בפנים", `<span dir="ltr">${time}</span>`)}${cell("אנשים שפתחת", String(v.opened))}${cell("הוספת לסל", v.added ? "כן" : "לא")}</div>
+    ${v ? `<div class="k-row">${cell("הזמן שלך בפנים", `<span dir="ltr">${time}</span>`)}${cell("אנשים שפתחת", String(v.opened))}${cell("הוספת לסל", v.added ? "כן" : "לא")}${v.flipped ? cell(lang === "en" ? "Turned over" : "הפכת", String(v.flipped)) : ""}</div>
     <div class="k-row"><div class="k-cell"><p class="a-plain">${v.opened ? "דפדפת בהם כמו במוצרים. " : ""}האפליקציה הומצאה. המספרים שמתחת לא.</p></div></div>` : ""}
     <div class="k-row"><div class="k-cell" style="padding-bottom:6px"><span class="k-label">מה שכן אמיתי</span></div></div>
     ${fact("50,000,000", "בני אדם חיים בעבדות מודרנית.", FACTS.people.source)}
@@ -169,8 +172,27 @@ function choices(): string {
     ${foot}</section>${bar()}`;
 }
 
+/** The archive behind the 404 (archive.ts): real cases and routes, to dig through. */
+function archive(): string {
+  const tab = (key: "cases" | "routes", label: string) => `<button class="r-tab" data-drawer="${key}" aria-pressed="${archiveDrawer() === key}">${label}</button>`;
+  const en = lang === "en";
+  return `<section class="k-card a-archive">${head("0407")}
+    <div class="k-row"><div class="k-cell"><span class="k-label">${en ? "The archive" : "הארכיון"}</span>
+      <p class="k-value a-lead">${en ? "What the piece is built on. Dig." : "על מה העבודה בנויה. לחפור."}</p></div></div>
+    <div class="k-row r-tabs">${tab("cases", en ? `Cases (${archiveCount().toLocaleString("en-US")})` : `תיקים (${archiveCount().toLocaleString("en-US")})`)}${tab("routes", en ? "Routes" : "מסלולים")}</div>
+    <div class="k-cell k-cell--grow" id="r-body">${archiveBody()}</div>${foot}</section>${bar()}`;
+}
+let archiveRead = false;
+
 function draw() {
   const [, name, arg] = location.hash.split("/");
+  if (name === "archive" && !archiveRead) {
+    app.hidden = false;
+    hub?.destroy(); hub = null;
+    paint(`<section class="k-card">${head("0407")}<div class="k-cell k-cell--grow"><p class="a-plain">${lang === "en" ? "Opening the archive…" : "פותחים את הארכיון…"}</p></div>${foot}</section>`);
+    void loadArchive().then(() => { archiveRead = true; if (location.hash.startsWith("#/archive")) draw(); });
+    return;
+  }
   // the first visit opens straight into HelpHub, as if it were the app itself
   if (name === "helphub" || (!name && !seen())) {
     app.hidden = true;
@@ -181,7 +203,9 @@ function draw() {
   hub = null;
   app.hidden = false;
   const i = name === "voice" ? voices.findIndex((v) => v.id === arg) : -1;
-  paint(i >= 0 ? voice(voices[i]!, i) : name === "choices" ? choices() : name === "reveal" ? reveal() : home());
+  paint(i >= 0 ? voice(voices[i]!, i) : name === "choices" ? choices() : name === "reveal" ? reveal() : name === "archive" ? archive() : home());
+  const card = app.querySelector<HTMLElement>(".a-archive");
+  if (card) wireArchive(card, draw);
   drawPens(app);
   for (const el of app.querySelectorAll<HTMLElement>("[data-lang]")) el.addEventListener("click", () => setLang(el.dataset.lang as Lang));
   for (const el of app.querySelectorAll<HTMLElement>("[data-side]")) el.addEventListener("click", () => { side = el.dataset.side as typeof side; draw(); });
