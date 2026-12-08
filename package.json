@@ -12,7 +12,8 @@
     "web:dev": "vite web",
     "exhibit": "npm run build && npm start",
     "build:pages": "sh scripts/build-pages.sh",
-    "rehearsal": "node scripts/rehearsal.mjs"
+    "rehearsal": "node scripts/rehearsal.mjs",
+    "class": "sh scripts/class.sh"
   },
   "private": true,
   "type": "module",

@@ -32,6 +32,9 @@ const hubHost = document.createElement("div");
 document.body.append(hubHost);
 
 let state: RoomState | null = null;
+/** what this viewer chose on the open vote (that vote is known by its closing time), and whether they pressed "I'm in" */
+let wanted: { n: number; deadline: number | null; choice: Choice } | null = null;
+let wantIn = false;
 let screenOn: "on" | "off" | "unsupported" = "off";
 let drawn = "";
 /** the decision this phone has already buzzed for, so a redraw does not buzz again */
@@ -45,6 +48,13 @@ const link = connect({
   role: "phone",
   params: { room, seat },
   onState: (next) => {
+    // a vote or "I'm in" sent while the line was down (a locked phone, a weak network) is sent again
+    // as soon as the server answers, so it is never lost without the viewer knowing
+    if (wanted && next.phase === "decision" && next.n === wanted.n && next.deadline === wanted.deadline && next.you && next.you.votes[wanted.n - 1] !== wanted.choice) {
+      link.send({ t: "vote", n: wanted.n, choice: wanted.choice });
+      next.you.votes[wanted.n - 1] = wanted.choice;
+    }
+    if (wantIn && next.you && !next.you.entered) link.send({ t: "enter" });
     state = next;
     offline(false);
     render();
@@ -272,6 +282,7 @@ function render() {
     const n = state.n!;
     const vote = (choice: Choice) => {
       link.send({ t: "vote", n, choice });
+      wanted = { n, deadline: state?.deadline ?? null, choice };
       if (state?.you) state.you.votes[n - 1] = choice;
     };
     hub = mountHelpHub(hubHost, { strip: true, onOrder: () => vote(0), onClose: () => vote(1) });
@@ -301,6 +312,7 @@ function render() {
       if (state.you.votes[state.n - 1] === choice) return;
       hapticLabel?.click(); // inside a tap an iPhone does allow the small tap in the hand
       link.send({ t: "vote", n: state.n, choice });
+      wanted = { n: state.n, deadline: state.deadline, choice };
       // draw the circle now; the server's next state confirms it
       state.you.votes[state.n - 1] = choice;
       state.you.entered = true;
@@ -310,6 +322,7 @@ function render() {
   }
   document.getElementById("enter")?.addEventListener("click", () => {
     link.send({ t: "enter" });
+    wantIn = true;
     armHaptic();
     armSound();
     void keepAwake().then(render);

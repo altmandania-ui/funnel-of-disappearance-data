@@ -44,7 +44,8 @@ export class Room {
 
   join(client: Client) {
     if (client.role === "phone" && client.token && !this.seats.has(client.token)) {
-      this.seats.set(client.token, { number: this.seats.size + 1, entered: false, votes: blank() });
+      const top = Math.max(0, ...[...this.seats.values()].map((seat) => seat.number));
+      this.seats.set(client.token, { number: top + 1, entered: false, votes: blank() });
     }
     this.clients.add(client);
     if (client.role === "screen") {
@@ -120,6 +121,11 @@ export class Room {
         this.clock = { running: false, baseMs: 0, at: Date.now() };
         this.pos = 0; this.tallies = blank().map(() => null); this.jump = null; this.outroAt = null;
         this.defs = this.loadDefs();
+        // phones that have left are forgotten, so the next class counts from 1 again
+        {
+          const live = new Set([...this.clients].map((c) => c.token).filter(Boolean));
+          for (const token of [...this.seats.keys()]) if (!live.has(token)) this.seats.delete(token);
+        }
         for (const seat of this.seats.values()) seat.votes = blank();
         break;
     }
